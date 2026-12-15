@@ -33,6 +33,11 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Validate publisher code and source catalog
+        run: |
+          python -m py_compile scripts/daily_publish.py
+          python -m unittest discover -s tests -v
+
       - name: Generate, quality-check and publish one article
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
