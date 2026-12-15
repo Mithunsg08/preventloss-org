@@ -37,7 +37,7 @@ jobs:
 
       - name: Commit and push published article
         run: |
-          if git diff --quiet; then
+          if [ -z "$(git status --porcelain)" ]; then
             echo "No publishable article was created. Nothing to commit."
             exit 0
           fi
