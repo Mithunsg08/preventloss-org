@@ -31,8 +31,13 @@ class CuratedSourceTests(unittest.TestCase):
             self.assertTrue(item["url"].startswith("https://"))
 
     def test_three_approved_sources_pass(self):
-        ids = list(self.catalog)[:3]
-        self.assertEqual(len(daily_publish.validate_sources(self.selected(ids), self.catalog)), 3)
+        ids = ["gao-green-book", "gao-fraud-framework", "sba-manage"]
+        self.assertEqual(len(daily_publish.validate_sources(self.selected(ids), self.catalog, "Cost Control")), 3)
+
+    def test_source_must_match_article_category(self):
+        ids = ["gao-green-book", "gao-fraud-framework", "gao-inventory"]
+        with self.assertRaises(SystemExit):
+            daily_publish.validate_sources(self.selected(ids), self.catalog, "Cost Control")
 
     def test_unapproved_source_is_rejected(self):
         sources = self.selected(list(self.catalog)[:3])
