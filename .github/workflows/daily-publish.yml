@@ -5,6 +5,14 @@ on:
     # 8:30 PM India Standard Time (UTC+05:30) = 3:00 PM UTC
     - cron: "0 15 * * *"
   workflow_dispatch:
+  push:
+    branches:
+      - "fix/deterministic-editorial-sources"
+    paths:
+      - "scripts/**"
+      - "editorial/**"
+      - "tests/**"
+      - ".github/workflows/**"
   pull_request:
     paths:
       - "scripts/**"
@@ -39,7 +47,7 @@ jobs:
         run: python -m unittest discover -s tests -v
 
   publish:
-    if: github.event_name != 'pull_request'
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     needs: test
     runs-on: ubuntu-latest
     timeout-minutes: 15
