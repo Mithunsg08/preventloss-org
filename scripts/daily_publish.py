@@ -198,9 +198,23 @@ Self-review score must be 8/10 or higher. Never claim live keyword volume resear
             for section in sections
         )
     )
-    if not sections_valid:
-        print("Article section structure is incomplete; requesting one correction before validation.")
-        correction=prompt+"\n\nIMPORTANT CORRECTION: Your previous response did not meet the required H2 structure. Return a complete corrected article as JSON using the exact same schema. The sections array MUST contain 6–10 distinct sections (aim for 8). Every section MUST have a non-empty heading and at least two substantive, non-empty paragraphs. Do not count the introduction, conclusion, FAQs or references as sections. Do not omit, abbreviate or leave placeholder sections. Preserve accurate sources and all other requirements. Return JSON only."
+    sources=generated.get("sources") if isinstance(generated,dict) else None
+    invalid_sources=[]
+    if isinstance(sources,list):
+        for source in sources:
+            url=source.get("url") if isinstance(source,dict) else None
+            if not url or not source_ok(url):
+                invalid_sources.append(str(url or "(missing URL)"))
+    else:
+        invalid_sources.append("(missing sources array)")
+    if not sections_valid or invalid_sources:
+        reasons=[]
+        if not sections_valid:
+            reasons.append("incomplete H2 section structure")
+        if invalid_sources:
+            reasons.append("unreachable or untrusted source URLs: "+", ".join(invalid_sources))
+        print("Article needs correction ("+"; ".join(reasons)+"); requesting one correction before full validation.")
+        correction=prompt+"\n\nIMPORTANT CORRECTION: Return a complete corrected article as JSON using the exact same schema. The sections array MUST contain 6–10 distinct sections (aim for 8), each with a non-empty heading and at least two substantive, non-empty paragraphs. Do not count the introduction, conclusion, FAQs or references as sections. Replace these rejected source URLs with specific, directly relevant HTTPS resource pages on trusted domains that are reachable and support the article's claims: "+json.dumps(invalid_sources,ensure_ascii=False)+". Do not use a site's homepage as a substitute for a specific source. Never invent a URL or claim a source was checked if you cannot verify it; choose another trusted source instead. Preserve all other requirements and return JSON only."
         generated=api(correction)
     d=validate(generated,titles,slugs)
     path=ART/(d["slug"]+".html")
