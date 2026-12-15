@@ -13,6 +13,7 @@ LIST=ART/"index.html"
 MAP=ROOT/"sitemap.xml"
 TOPICS=ROOT/"editorial/topics.json"
 CATS={"Loss Prevention":"loss-prevention","Inventory Management":"inventory-management","Procurement":"procurement","Internal Audit":"internal-audit","Cost Control":"cost-control","Operations Excellence":"operations-excellence","Real Case Study":"real-case-study"}
+CATEGORY_SOURCE_TOPICS={"Loss Prevention":"loss-prevention","Inventory Management":"inventory","Procurement":"procurement","Internal Audit":"internal-audit","Cost Control":"cost-control","Operations Excellence":"operations"}
 ICONS={"Loss Prevention":"🛡️","Inventory Management":"📦","Procurement":"🧾","Internal Audit":"🔎","Cost Control":"📊","Operations Excellence":"⚙️","Real Case Study":"📘"}
 SOURCE_CATALOG_PATH=ROOT/"editorial/source_catalog.json"
 
@@ -33,6 +34,17 @@ def load_source_catalog():
             stop("Curated source catalog contains an invalid URL or duplicate ID.")
         by_id[item["id"]]=item
     return by_id
+
+def eligible_sources_by_category(catalog):
+    """Return only catalog entries explicitly approved for each article category."""
+    return {
+        category: [
+            {"id": item["id"], "name": item["name"], "url": item["url"], "supports": item["supports"]}
+            for item in catalog.values()
+            if required_topic in item.get("topics", [])
+        ]
+        for category, required_topic in CATEGORY_SOURCE_TOPICS.items()
+    }
 
 def stop(msg):
     print("QUALITY GATE FAILED: "+msg,file=sys.stderr); raise SystemExit(1)
@@ -79,15 +91,7 @@ def api(prompt):
 def validate_sources(sources, catalog, category=None):
     if not isinstance(sources,list) or len(sources)<3:
         stop("Need at least three curated sources.")
-    category_topics={
-        "Loss Prevention":"loss-prevention",
-        "Inventory Management":"inventory",
-        "Procurement":"procurement",
-        "Internal Audit":"internal-audit",
-        "Cost Control":"cost-control",
-        "Operations Excellence":"operations",
-    }
-    required_topic=category_topics.get(category)
+    required_topic=CATEGORY_SOURCE_TOPICS.get(category)
     seen=set()
     for source in sources:
         if not isinstance(source,dict):
@@ -222,6 +226,7 @@ def main():
     slugs={p.name for p in ART.glob("*.html") if p.name!="index.html"}
     catalog=load_source_catalog()
     source_brief=[{"id":x["id"],"name":x["name"],"url":x["url"],"supports":x["supports"],"topics":x.get("topics",[])} for x in catalog.values()]
+    category_source_brief=eligible_sources_by_category(catalog)
     prompt=f"""Write one publish-ready evergreen PreventLoss.org article. Today: {dt.datetime.now(dt.timezone.utc).date()}.
 Choose ONE roadmap item not already covered by these titles.
 ROADMAP: {json.dumps(roadmap,ensure_ascii=False)}
@@ -229,7 +234,9 @@ EXISTING TITLES: {json.dumps(titles[-250:],ensure_ascii=False)}
 AUDIENCE: US retailers, warehouse/DC managers, inventory controllers, procurement leaders and internal auditors.
 LENGTH: 1,400–2,000 useful body words. Answer the reader's practical question early. Include 6–10 distinct H2 sections (aim for 8), at least two substantive paragraphs per section, at least 3 useful FAQs, and a concise conclusion. Use US English. Explain ownership, evidence, exceptions and follow-up. No filler, keyword stuffing, fabricated statistics/laws/quotes/cases or personal experience. Label hypothetical examples clearly.
 SOURCES — STRICT RULE: You MUST select at least 3 relevant sources from the approved catalog below. Do not invent, rewrite, shorten, alter, or add URLs. Copy each selected source's id, name, URL and supports description exactly. Do not cite a source for a claim it does not support. The FTC mail-order source applies only to covered mail/internet/telephone orders. NIST source applies to ICT/cyber supplier risk. FDA traceability sources apply only to covered food traceability and food retail contexts. If fewer than 3 catalog sources genuinely support the topic, choose a different roadmap item that has at least 3 relevant sources; do not pad with irrelevant references.
-APPROVED SOURCE CATALOG: {json.dumps(source_brief,ensure_ascii=False)}
+APPROVED SOURCE CATALOG (complete registry, for context only): {json.dumps(source_brief,ensure_ascii=False)}
+CATEGORY-SPECIFIC ALLOWLIST: {json.dumps(category_source_brief,ensure_ascii=False)}
+SOURCE SELECTION RULE: First choose the exact roadmap category. Then select at least 3 distinct source IDs ONLY from that category's entry in CATEGORY-SPECIFIC ALLOWLIST. Do not select a source merely because it appears in the complete registry. For Inventory Management, every selected ID must appear in CATEGORY-SPECIFIC ALLOWLIST["Inventory Management"]. The validator will reject any source ID outside that category list. If the chosen category has fewer than 3 eligible sources, choose a different roadmap topic/category; never pad the list with unrelated sources.
 Return JSON only, no Markdown, with exact fields:
 {{"title":"35–85 chars","slug":"lowercase-hyphenated","category":"exact roadmap category","primary_keyword":"...","secondary_keywords":["..."],"meta_description":"120–165 chars","excerpt":"80–220 chars","introduction":["paragraph","paragraph"],"sections":[{{"heading":"...","paragraphs":["...","..."],"bullets":["..."],"source_ids":[1]}}],"faqs":[{{"question":"...","answer":"..."}}],"conclusion":["..."],"sources":[{{"id":"exact catalog id","name":"exact catalog name","url":"exact catalog URL","supports":"brief explanation of how this source supports the article"}}],"editorial_review":{{"score":8,"unsupported_claims_removed":true,"original_angle":"...","target_reader":"..."}}}}
 Each section source_ids is a list of 1-based indexes into the sources array. Every section must cite at least one of the selected sources. The sources array must contain at least 3 distinct catalog entries. Self-review score must be 8/10 or higher. Never claim live keyword volume research."""
