@@ -180,11 +180,29 @@ Choose ONE roadmap item not already covered by these titles.
 ROADMAP: {json.dumps(roadmap,ensure_ascii=False)}
 EXISTING TITLES: {json.dumps(titles[-250:],ensure_ascii=False)}
 Audience: US retailers, warehouse/DC managers, inventory controllers, procurement leaders and internal auditors.
-Write 1,400–2,000 useful body words; answer intent early; include 6–10 distinct practical H2 sections, workflows/checklists/examples, at least 3 useful FAQs, a concise conclusion. Use US English. Explain ownership, evidence, exceptions and follow-up. No filler, keyword stuffing, fabricated statistics/laws/quotes/cases or personal experience. Label hypothetical numbers and fictional examples. Give 3–5 real references from .gov/.edu, NRF, FMI, ASCM, APICS or CSCMP; only confident URLs. Return JSON only, no Markdown, with exact fields:
+Write 1,400–2,000 useful body words; answer intent early; include 6–10 distinct, fully developed H2 sections (aim for 8). Each section must have a clear, non-empty heading and at least two substantive paragraphs; do not count the introduction, conclusion, FAQs or references as H2 sections. Put workflows, checklists and examples within these sections. Include at least 3 useful FAQs and a concise conclusion. Use US English. Explain ownership, evidence, exceptions and follow-up. No filler, keyword stuffing, fabricated statistics/laws/quotes/cases or personal experience. Label hypothetical numbers and fictional examples. Give 3–5 real references from .gov/.edu, NRF, FMI, ASCM, APICS or CSCMP; only confident URLs. Return JSON only, no Markdown, with exact fields:
 {{"title":"35–85 chars","slug":"lowercase-hyphenated","category":"exact roadmap category","primary_keyword":"...","secondary_keywords":["..."],"meta_description":"120–165 chars","excerpt":"80–220 chars","introduction":["paragraph","paragraph"],"sections":[{{"heading":"...","paragraphs":["..."],"bullets":["..."],"source_ids":[1]}}],"faqs":[{{"question":"...","answer":"..."}}],"conclusion":["..."],"sources":[{{"name":"...","url":"https://...","supports":"..."}}],"editorial_review":{{"score":8,"unsupported_claims_removed":true,"original_angle":"...","target_reader":"..."}}}}
 Self-review score must be 8/10 or higher. Never claim live keyword volume research."""
     print("Generating article using",MODEL)
-    d=validate(api(prompt),titles,slugs)
+    generated=api(prompt)
+    sections=generated.get("sections") if isinstance(generated,dict) else None
+    sections_valid=(
+        isinstance(sections,list)
+        and 6<=len(sections)<=10
+        and all(
+            isinstance(section,dict)
+            and txt(section.get("heading"))
+            and isinstance(section.get("paragraphs"),list)
+            and len(section["paragraphs"])>=2
+            and all(txt(paragraph) for paragraph in section["paragraphs"])
+            for section in sections
+        )
+    )
+    if not sections_valid:
+        print("Article section structure is incomplete; requesting one correction before validation.")
+        correction=prompt+"\n\nIMPORTANT CORRECTION: Your previous response did not meet the required H2 structure. Return a complete corrected article as JSON using the exact same schema. The sections array MUST contain 6–10 distinct sections (aim for 8). Every section MUST have a non-empty heading and at least two substantive, non-empty paragraphs. Do not count the introduction, conclusion, FAQs or references as sections. Do not omit, abbreviate or leave placeholder sections. Preserve accurate sources and all other requirements. Return JSON only."
+        generated=api(correction)
+    d=validate(generated,titles,slugs)
     path=ART/(d["slug"]+".html")
     if path.exists(): stop("Article file already exists.")
     path.write_text(generate_html(d),encoding="utf-8")
