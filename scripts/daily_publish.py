@@ -90,11 +90,11 @@ def validate_sources(sources, catalog):
             stop("Duplicate source IDs are not allowed.")
         seen.add(source_id)
         approved=catalog[source_id]
-        for field in ("name","url","supports"):
+        for field in ("name","url"):
             if source.get(field)!=approved[field]:
                 stop("A curated source was modified: "+source_id+" ("+field+").")
-        if not txt(source.get("supports")):
-            stop("Every source must explain what it supports: "+source_id)
+        # Publish the editor-approved description, never model-written source metadata.
+        source["supports"]=approved["supports"]
     return sources
 
 def validate(d,titles,slugs,catalog):
@@ -217,7 +217,7 @@ ROADMAP: {json.dumps(roadmap,ensure_ascii=False)}
 EXISTING TITLES: {json.dumps(titles[-250:],ensure_ascii=False)}
 AUDIENCE: US retailers, warehouse/DC managers, inventory controllers, procurement leaders and internal auditors.
 LENGTH: 1,400–2,000 useful body words. Answer the reader's practical question early. Include 6–10 distinct H2 sections (aim for 8), at least two substantive paragraphs per section, at least 3 useful FAQs, and a concise conclusion. Use US English. Explain ownership, evidence, exceptions and follow-up. No filler, keyword stuffing, fabricated statistics/laws/quotes/cases or personal experience. Label hypothetical examples clearly.
-SOURCES — STRICT RULE: You MUST select at least 3 relevant sources from the approved catalog below. Do not invent, rewrite, shorten, alter, or add URLs. Copy each selected source's id, name and URL exactly. Do not cite a source for a claim it does not support. The FTC mail-order source applies only to covered mail/internet/telephone orders. NIST source applies to ICT/cyber supplier risk. FDA traceability sources apply only to covered food traceability and food retail contexts. If fewer than 3 catalog sources genuinely support the topic, choose a different roadmap item that has at least 3 relevant sources; do not pad with irrelevant references.
+SOURCES — STRICT RULE: You MUST select at least 3 relevant sources from the approved catalog below. Do not invent, rewrite, shorten, alter, or add URLs. Copy each selected source's id, name, URL and supports description exactly. Do not cite a source for a claim it does not support. The FTC mail-order source applies only to covered mail/internet/telephone orders. NIST source applies to ICT/cyber supplier risk. FDA traceability sources apply only to covered food traceability and food retail contexts. If fewer than 3 catalog sources genuinely support the topic, choose a different roadmap item that has at least 3 relevant sources; do not pad with irrelevant references.
 APPROVED SOURCE CATALOG: {json.dumps(source_brief,ensure_ascii=False)}
 Return JSON only, no Markdown, with exact fields:
 {{"title":"35–85 chars","slug":"lowercase-hyphenated","category":"exact roadmap category","primary_keyword":"...","secondary_keywords":["..."],"meta_description":"120–165 chars","excerpt":"80–220 chars","introduction":["paragraph","paragraph"],"sections":[{{"heading":"...","paragraphs":["...","..."],"bullets":["..."],"source_ids":[1]}}],"faqs":[{{"question":"...","answer":"..."}}],"conclusion":["..."],"sources":[{{"id":"exact catalog id","name":"exact catalog name","url":"exact catalog URL","supports":"brief explanation of how this source supports the article"}}],"editorial_review":{{"score":8,"unsupported_claims_removed":true,"original_angle":"...","target_reader":"..."}}}}
