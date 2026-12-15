@@ -20,7 +20,7 @@ The workflow calls only the configured Gemini model and has no paid-provider fal
 - Rejects duplicate slugs/titles and fails closed when quality checks do not pass.
 - Creates an HTML article with canonical, Open Graph, Article and BreadcrumbList structured data.
 - Adds the article to articles/index.html and sitemap.xml.
-- Commits the three website files to main; the existing GitHub Pages deployment workflow then deploys the update.
+- Commits the generated article, article listing and sitemap to main, then deploys the updated site directly from this workflow. This direct deployment is intentional because pushes made with GITHUB_TOKEN do not trigger other workflows.
 
 ## Editorial safeguards and limitations
 - The generator is designed for evergreen, practical guidance. It does not claim to have performed live keyword-volume research or live web research.
