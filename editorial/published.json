@@ -35,6 +35,12 @@
       "topic": "How to audit supplier price changes and purchase cost variance",
       "slug": "dollar-one-unit-cost-procurement-margin-loss",
       "date": "2026-12-15"
+    },
+    {
+      "category": "Inventory Management",
+      "topic": "FEFO vs FIFO in warehouse operations: when each method matters",
+      "slug": "fefo-vs-fifo-in-warehouse-operations",
+      "date": "2026-12-15"
     }
   ]
 }
