@@ -39,6 +39,13 @@ class CuratedSourceTests(unittest.TestCase):
         with self.assertRaises(SystemExit):
             daily_publish.validate_sources(self.selected(ids), self.catalog, "Cost Control")
 
+    def test_published_support_text_comes_from_catalog(self):
+        ids = ["gao-green-book", "gao-fraud-framework", "sba-manage"]
+        sources = self.selected(ids)
+        sources[0]["supports"] = "Model-invented description"
+        daily_publish.validate_sources(sources, self.catalog, "Cost Control")
+        self.assertEqual(sources[0]["supports"], self.catalog[ids[0]]["supports"])
+
     def test_unapproved_source_is_rejected(self):
         sources = self.selected(list(self.catalog)[:3])
         sources[0]["url"] = "https://www.example.com/fake-reference"
