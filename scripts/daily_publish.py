@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generate, validate and publish one evidence-linked PreventLoss article."""
-import datetime as dt, html, json, os, re, sys, time, urllib.parse, urllib.request
+import datetime as dt, html, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -29,9 +29,32 @@ def api(prompt):
       "contents":[{"role":"user","parts":[{"text":prompt}]}],
       "generationConfig":{"temperature":0.4,"responseMimeType":"application/json","maxOutputTokens":12000}}
     req=urllib.request.Request(url,data=json.dumps(body).encode(),headers={"Content-Type":"application/json","x-goog-api-key":KEY},method="POST")
-    try:
-        with urllib.request.urlopen(req,timeout=120) as r: result=json.loads(r.read())
-    except Exception as e: stop(f"Gemini API request failed (no publishing): {e}")
+    result=None
+    max_attempts=5
+    retryable_statuses={429,500,502,503,504}
+    for attempt in range(1,max_attempts+1):
+        try:
+            with urllib.request.urlopen(req,timeout=120) as r:
+                result=json.loads(r.read())
+            break
+        except urllib.error.HTTPError as e:
+            if e.code not in retryable_statuses or attempt==max_attempts:
+                stop(f"Gemini API request failed after {attempt} attempt(s) (no publishing): HTTP {e.code}: {e.reason}")
+            retry_after=e.headers.get("Retry-After","")
+            try:
+                delay=min(60,max(1,int(retry_after))) if retry_after else min(60,5*(2**(attempt-1)))
+            except (TypeError,ValueError):
+                delay=min(60,5*(2**(attempt-1)))
+            print(f"Gemini returned HTTP {e.code}; retrying in {delay}s (attempt {attempt}/{max_attempts}).")
+            time.sleep(delay)
+        except (urllib.error.URLError,TimeoutError,ConnectionError) as e:
+            if attempt==max_attempts:
+                stop(f"Gemini API network request failed after {attempt} attempts (no publishing): {e}")
+            delay=min(60,5*(2**(attempt-1)))
+            print(f"Temporary Gemini network error; retrying in {delay}s (attempt {attempt}/{max_attempts}): {e}")
+            time.sleep(delay)
+    if result is None:
+        stop(f"Gemini API request failed after {max_attempts} attempts (no publishing).")
     try: return json.loads(result["candidates"][0]["content"]["parts"][0]["text"])
     except Exception as e: stop(f"Gemini did not return valid structured JSON: {e}")
 
