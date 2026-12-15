@@ -230,6 +230,12 @@
       color: #fff;
       border-color: transparent;
     }
+    .cat-pill .pill-count {
+      font-size: 0.72rem; font-weight: 700; line-height: 1;
+      padding: 3px 7px; border-radius: 999px;
+      background: rgba(255,255,255,0.08); color: inherit; opacity: 0.85;
+    }
+    .cat-pill.active .pill-count { background: rgba(0,0,0,0.22); opacity: 1; }
     .cat-pill[data-cat="all"].active         { background: var(--surface-2); color: var(--text); border-color: var(--border-hover); }
     .cat-pill[data-cat="loss-prevention"].active      { background: var(--c-lp); }
     .cat-pill[data-cat="inventory-management"].active { background: var(--c-im); }
@@ -482,42 +488,42 @@
       <ul class="cat-pills" role="tablist" aria-label="Filter by category">
         <li>
           <button class="cat-pill active" data-cat="all" role="tab" aria-selected="true">
-            All
+            All <span class="pill-count">43</span>
           </button>
         </li>
         <li>
           <button class="cat-pill" data-cat="loss-prevention" role="tab" aria-selected="false">
-            <span class="dot" style="background:var(--c-lp)"></span>Loss Prevention
+            <span class="dot" style="background:var(--c-lp)"></span>Loss Prevention <span class="pill-count">19</span>
           </button>
         </li>
         <li>
           <button class="cat-pill" data-cat="inventory-management" role="tab" aria-selected="false">
-            <span class="dot" style="background:var(--c-im)"></span>Inventory Management
+            <span class="dot" style="background:var(--c-im)"></span>Inventory Management <span class="pill-count">12</span>
           </button>
         </li>
         <li>
           <button class="cat-pill" data-cat="procurement" role="tab" aria-selected="false">
-            <span class="dot" style="background:var(--c-pr)"></span>Procurement
+            <span class="dot" style="background:var(--c-pr)"></span>Procurement <span class="pill-count">2</span>
           </button>
         </li>
         <li>
           <button class="cat-pill" data-cat="internal-audit" role="tab" aria-selected="false">
-            <span class="dot" style="background:var(--c-ia)"></span>Internal Audit
+            <span class="dot" style="background:var(--c-ia)"></span>Internal Audit <span class="pill-count">3</span>
           </button>
         </li>
         <li>
           <button class="cat-pill" data-cat="cost-control" role="tab" aria-selected="false">
-            <span class="dot" style="background:var(--c-cc)"></span>Cost Control
+            <span class="dot" style="background:var(--c-cc)"></span>Cost Control <span class="pill-count">4</span>
           </button>
         </li>
         <li>
           <button class="cat-pill" data-cat="operations-excellence" role="tab" aria-selected="false">
-            <span class="dot" style="background:var(--c-oe)"></span>Operations Excellence
+            <span class="dot" style="background:var(--c-oe)"></span>Operations Excellence <span class="pill-count">1</span>
           </button>
         </li>
         <li>
           <button class="cat-pill" data-cat="Real-case-study" role="tab" aria-selected="false">
-            <span class="dot" style="background:var(--c-cs)"></span>Real Case Study
+            <span class="dot" style="background:var(--c-cs)"></span>Real Case Study <span class="pill-count">2</span>
           </button>
         </li>
       </ul>
@@ -583,6 +589,24 @@
       <!-- ══════════════════════════════════════════
            STANDARD ARTICLES
       ══════════════════════════════════════════ -->
+
+      <a class="article-card"
+         href="/articles/fefo-vs-fifo-in-warehouse-operations.html"
+         data-cat="inventory-management"
+         data-title="FEFO vs FIFO in Warehouse Operations: Choosing the Right Method"
+         role="listitem">
+        <div class="card-cat"><span class="dot"></span>Inventory Management</div>
+        <div class="card-title">FEFO vs FIFO in Warehouse Operations: Choosing the Right Method</div>
+        <div class="card-excerpt">Master the operational differences between FEFO and FIFO inventory methods to reduce stock loss, improve traceability, and secure your warehouse.</div>
+        <div class="card-meta">
+          <div class="card-meta-left">
+            <span class="card-meta-item">🗓 Dec 2026</span>
+            <span class="card-meta-item">⏱ 6 min read</span>
+          </div>
+          <span class="card-read-more">Read article →</span>
+        </div>
+      </a>
+
 
       <a class="article-card"
          href="/articles/soc2-vs-iso27001-security-loss-prevention.html"
@@ -1266,15 +1290,6 @@
       </a>
 
       
-      <a class="article-card" href="/articles/fefo-vs-fifo-in-warehouse-operations.html"
-         data-cat="inventory-management" data-title="FEFO vs FIFO in Warehouse Operations: Choosing the Right Method" role="listitem">
-        <div class="card-cat"><span class="dot"></span>Inventory Management</div>
-        <div class="card-title">FEFO vs FIFO in Warehouse Operations: Choosing the Right Method</div>
-        <div class="card-excerpt">Master the operational differences between FEFO and FIFO inventory methods to reduce stock loss, improve traceability, and secure your warehouse.</div>
-        <div class="card-meta"><div class="card-meta-left">
-          <span class="card-meta-item">🗓 Dec 2026</span><span class="card-meta-item">⏱ 6 min read</span>
-        </div><span class="card-read-more">Read article →</span></div>
-      </a>
 
       <!-- Empty state (hidden by default) -->
       <div class="empty-state" id="empty-state" style="display:none;" aria-live="polite">
@@ -1352,6 +1367,13 @@
       searchQuery = normalize(searchInput.value.trim());
       applyFilters();
     });
+
+    // Open the category from a ?cat=... link (used by the homepage category cards)
+    (function () {
+      const wanted = (new URLSearchParams(location.search).get('cat') || '').toLowerCase();
+      const pill = wanted && pills.find(p => (p.dataset.cat || '').toLowerCase() === wanted);
+      if (pill) pill.click();
+    })();
 
     // Init count
     applyFilters();

@@ -74,6 +74,7 @@
       --c-ia:  #a78bfa;
       --c-cc:  #f87171;
       --c-oe:  #38bdf8;
+      --c-cs:  #F54927;
 
       --font-display: 'Georgia', 'Times New Roman', serif;
       --font-body:    system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -602,6 +603,10 @@
     .a-card[data-c="cc"] .dot   { background: var(--c-cc); }
     .a-card[data-c="oe"] .a-cat { color: var(--c-oe); }
     .a-card[data-c="oe"] .dot   { background: var(--c-oe); }
+    .a-card[data-c="cs"]::before  { background: var(--c-cs); }
+    .a-card[data-c="cs"]:hover { border-color: var(--c-cs); }
+    .a-card[data-c="cs"] .a-cat { color: var(--c-cs); }
+    .a-card[data-c="cs"] .dot   { background: var(--c-cs); }
     .a-title {
       font-family: var(--font-display);
       font-size: 1rem; font-weight: 700;
@@ -887,32 +892,32 @@
       <a href="/articles/?cat=loss-prevention" class="cat-card" data-c="lp">
         <div class="cat-icon">🛡️</div>
         <div class="cat-name">Loss Prevention</div>
-        <div class="cat-count">5 articles</div>
+        <div class="cat-count">19 articles</div>
       </a>
       <a href="/articles/?cat=inventory-management" class="cat-card" data-c="im">
         <div class="cat-icon">📦</div>
         <div class="cat-name">Inventory Management</div>
-        <div class="cat-count">4 articles</div>
+        <div class="cat-count">12 articles</div>
       </a>
       <a href="/articles/?cat=procurement" class="cat-card" data-c="pr">
         <div class="cat-icon">🤝</div>
         <div class="cat-name">Procurement</div>
-        <div class="cat-count">1 articles</div>
+        <div class="cat-count">2 articles</div>
       </a>
       <a href="/articles/?cat=internal-audit" class="cat-card" data-c="ia">
         <div class="cat-icon">🔍</div>
         <div class="cat-name">Internal Audit</div>
-        <div class="cat-count">0 articles</div>
+        <div class="cat-count">3 articles</div>
       </a>
       <a href="/articles/?cat=cost-control" class="cat-card" data-c="cc">
         <div class="cat-icon">📉</div>
         <div class="cat-name">Cost Control</div>
-        <div class="cat-count">1 article</div>
+        <div class="cat-count">4 articles</div>
       </a>
       <a href="/articles/?cat=operations-excellence" class="cat-card" data-c="oe">
         <div class="cat-icon">⚙️</div>
         <div class="cat-name">Operations Excellence</div>
-        <div class="cat-count">0 articles</div>
+        <div class="cat-count">1 article</div>
       </a>
     </div>
   </div>
@@ -959,6 +964,16 @@
       <a href="/articles/" class="view-all">View all <span>→</span></a>
     </div>
     <div class="articles-grid">
+
+      <a class="a-card" href="/articles/fefo-vs-fifo-in-warehouse-operations.html" data-c="im">
+        <div class="a-cat"><span class="dot"></span>Inventory Management</div>
+        <div class="a-title">FEFO vs FIFO in Warehouse Operations: Choosing the Right Method</div>
+        <div class="a-excerpt">Master the operational differences between FEFO and FIFO inventory methods to reduce stock loss, improve traceability, and secure your warehouse.</div>
+        <div class="a-meta">
+          <span>🗓 Dec 2026 · ⏱ 6 min</span>
+          <span class="a-read">Read →</span>
+        </div>
+      </a>
 
       <a class="a-card" href="/articles/what-is-cost-control.html" data-c="cc">
         <div class="a-cat"><span class="dot"></span>Cost Control</div>

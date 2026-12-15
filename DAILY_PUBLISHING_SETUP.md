@@ -1,7 +1,7 @@
 # PreventLoss.org daily editorial publishing
 
 ## Schedule
-The GitHub Actions workflow runs daily at **8:30 PM India Standard Time** (`0 15 * * *` UTC). GitHub scheduled jobs can start a little later than the exact minute. You can also run it manually from Actions → Daily PreventLoss Editorial Publishing → Run workflow.
+The GitHub Actions workflow runs **three times a day** (IST): **6:00 AM** (`30 0 * * *` UTC), **2:30 PM** (`0 9 * * *` UTC) and **8:30 PM** (`0 15 * * *` UTC). GitHub scheduled jobs can start a little later than the exact minute. You can also run it manually from Actions → Daily PreventLoss Editorial Publishing → Run workflow.
 
 ## One-time Gemini setup (free tier only)
 1. Open Google AI Studio: https://aistudio.google.com/apikey
@@ -36,3 +36,9 @@ Open the failed run: the **Summary** page lists why nothing was published and ev
 
 ## Model settings
 `GEMINI_MODEL` (primary) and `GEMINI_FALLBACK_MODELS` (comma-separated, tried only if the primary model is unavailable) are set in `.github/workflows/daily-publish.yml`. Google retires models regularly, so update them if a run reports that no configured model is available.
+
+## What each publish updates
+- `articles/<slug>.html` (the new article), `sitemap.xml`, `editorial/published.json`.
+- `/articles/`: the new card goes first among the standard cards, with the right category colour. The number next to each category pill (and the All pill) is recalculated from the cards on the page.
+- Homepage: the new article goes first in **Recent articles**, which keeps only the newest 10. The **Featured guide** is never touched. The category cards show the same per-category counts.
+- Run `python scripts/daily_publish.py --refresh-pages` to recalculate the counts without publishing.

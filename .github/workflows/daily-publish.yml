@@ -2,7 +2,12 @@ name: Daily PreventLoss Editorial Publishing
 
 on:
   schedule:
-    # 8:30 PM India Standard Time (UTC+05:30) = 3:00 PM UTC
+    # Three articles a day, India Standard Time (UTC+05:30):
+    # 6:00 AM IST = 12:30 AM UTC
+    - cron: "30 0 * * *"
+    # 2:30 PM IST = 9:00 AM UTC
+    - cron: "0 9 * * *"
+    # 8:30 PM IST = 3:00 PM UTC
     - cron: "0 15 * * *"
   workflow_dispatch:
   pull_request:

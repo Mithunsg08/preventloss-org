@@ -4,11 +4,15 @@ import datetime as dt, html, json, os, re, sys, time, urllib.error, urllib.parse
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+import site_pages
+
 ROOT=Path(__file__).resolve().parents[1]
 BASE="https://preventloss.org"
 MODEL=os.getenv("GEMINI_MODEL","gemini-3.5-flash-lite")
 KEY=os.getenv("GEMINI_API_KEY","")
 ART=ROOT/"articles"
+HOME=ROOT/"index.html"
 LIST=ART/"index.html"
 MAP=ROOT/"sitemap.xml"
 TOPICS=ROOT/"editorial/topics.json"
@@ -279,23 +283,32 @@ def generate_html(d):
 <aside class="panel toc"><h2>In this article</h2><a href="#main-content">Introduction</a>{"".join(f'<a href="#section-{i}">{esc(s["heading"])}</a>' for i,s in enumerate(d["sections"],1))}<a href="#conclusion">Conclusion</a><a href="#faqs">FAQs</a><a href="#references">References</a></aside></div>
 <footer>© {today.year} <a href="/">PreventLoss.org</a> — Practical loss prevention and operations guidance.<br><a href="/articles/">Articles</a> · <a href="/about.html">About</a> · <a href="/privacy.html">Privacy</a></footer><script src="/banner.js"></script></body></html>'''
 
+def article_meta(d):
+    return (d["slug"],d["title"],d["excerpt"],d["category"],dt.datetime.now(dt.timezone.utc).strftime("%b %Y"),max(5,round(d["word_count"]/220)))
+
 def update_listing(d):
+    """Add the card to /articles/ (newest first, among the standard cards)."""
     s=LIST.read_text(encoding="utf-8")
-    marker='<!-- Empty state (hidden by default) -->'
-    if marker not in s or f'/articles/{d["slug"]}.html' in s: stop("Listing insertion marker missing or duplicate URL.",fatal=True)
-    date=dt.datetime.now(dt.timezone.utc).strftime("%b %Y")
-    card=f'''
-      <a class="article-card" href="/articles/{d["slug"]}.html"
-         data-cat="{CATS[d["category"]]}" data-title="{esc(d["title"])}" role="listitem">
-        <div class="card-cat"><span class="dot"></span>{esc(d["category"])}</div>
-        <div class="card-title">{esc(d["title"])}</div>
-        <div class="card-excerpt">{esc(d["excerpt"])}</div>
-        <div class="card-meta"><div class="card-meta-left">
-          <span class="card-meta-item">🗓 {date}</span><span class="card-meta-item">⏱ {max(5,round(d["word_count"]/220))} min read</span>
-        </div><span class="card-read-more">Read article →</span></div>
-      </a>
-'''
-    LIST.write_text(s.replace(marker,card+"\n      "+marker,1),encoding="utf-8")
+    if f'/articles/{d["slug"]}.html' in s: stop("Listing already contains this URL.",fatal=True)
+    try: s=site_pages.insert_listing_card(s,site_pages.listing_card(*article_meta(d)))
+    except ValueError as e: stop(str(e),fatal=True)
+    LIST.write_text(s,encoding="utf-8")
+
+def update_home(d):
+    """Add the card to the homepage 'Recent articles' (max 10). The Featured guide is not touched."""
+    s=HOME.read_text(encoding="utf-8")
+    try:
+        s=site_pages.ensure_home_case_study_style(s)
+        s=site_pages.insert_home_card(s,site_pages.home_card(*article_meta(d)),site_pages.MAX_HOME)
+    except ValueError as e: stop(str(e),fatal=True)
+    HOME.write_text(s,encoding="utf-8")
+
+def refresh_counts():
+    """Rewrite the per-category article counts on /articles/ (pills) and the homepage (category cards)."""
+    lst=site_pages.refresh_listing_counts(LIST.read_text(encoding="utf-8"))
+    LIST.write_text(lst,encoding="utf-8")
+    _,counts=site_pages.listing_counts(lst)
+    HOME.write_text(site_pages.refresh_home_counts(HOME.read_text(encoding="utf-8"),counts),encoding="utf-8")
 
 def touch_lastmod(text,loc,today):
     """Set <lastmod> of one existing sitemap entry, leaving everything else untouched."""
@@ -373,12 +386,12 @@ def publish_article(d,topic,published):
     """Write the article, listing card, sitemap entry and publication record; undo everything if any step fails."""
     path=ART/(d["slug"]+".html")
     if path.exists(): stop("Article file already exists.")
-    originals={p:p.read_bytes() for p in (LIST,MAP)}
+    originals={p:p.read_bytes() for p in (LIST,HOME,MAP)}
     had_record=PUBLISHED.exists(); old_record=PUBLISHED.read_bytes() if had_record else b""
     try:
         page=generate_html(d); check_html(page)
         path.write_text(page,encoding="utf-8")
-        update_listing(d); update_sitemap(d); record_published(published,topic,d)
+        update_listing(d); update_home(d); refresh_counts(); update_sitemap(d); record_published(published,topic,d)
     except BaseException:
         for p,b in originals.items(): p.write_bytes(b)
         if had_record: PUBLISHED.write_bytes(old_record)
@@ -428,4 +441,6 @@ def main():
         write_summary(["### Nothing published","","**Reason:** "+e.msg,""]+(["**Rejected drafts:**"]+[f"- {x}" for x in failures] if failures else []))
         raise
 
-if __name__=="__main__": main()
+if __name__=="__main__":
+    if "--refresh-pages" in sys.argv: refresh_counts(); print("Category counts refreshed.")
+    else: main()
