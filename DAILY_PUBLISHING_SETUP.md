@@ -1,7 +1,7 @@
 # PreventLoss.org daily editorial publishing
 
 ## Schedule
-The GitHub Actions workflow runs daily at **8:30 PM India Standard Time** (30 15 * * * UTC). GitHub scheduled jobs can start a little later than the exact minute. You can also run it manually from Actions → Daily PreventLoss Editorial Publishing → Run workflow.
+The GitHub Actions workflow runs daily at **8:30 PM India Standard Time** (`0 15 * * *` UTC). GitHub scheduled jobs can start a little later than the exact minute. You can also run it manually from Actions → Daily PreventLoss Editorial Publishing → Run workflow.
 
 ## One-time Gemini setup (free tier only)
 1. Open Google AI Studio: https://aistudio.google.com/apikey
@@ -14,13 +14,14 @@ The GitHub Actions workflow runs daily at **8:30 PM India Standard Time** (30 15
 The workflow calls only the configured Gemini model and has no paid-provider fallback. If the free quota is unavailable, the run fails without publishing. Google's model availability, quotas, and free-tier terms can change; verify the current project limits in AI Studio.
 
 ## What the automation does
-- Chooses from a curated PreventLoss editorial roadmap across the site's existing categories.
+- Picks the next unpublished topic from `editorial/topics.json`, rotating through the least-published category first. Published topics are recorded in `editorial/published.json`; add new topics to the roadmap when it runs out.
 - Generates a structured article with a search intent, primary keyword, supporting keywords, FAQs and references.
 - Checks article length, title and description lengths, section structure, FAQ count, editorial self-review, source domains and source URLs.
-- Rejects duplicate slugs/titles and fails closed when quality checks do not pass.
+- Rejects duplicate slugs/titles. If a draft fails a quality gate, the exact reason is sent back to Gemini for one revision, then the next topic is tried (up to 3 topics x 2 attempts). If nothing passes, nothing is published.
+- If any file write fails, every change is rolled back so the repository is never left half-updated.
 - Creates an HTML article with canonical, Open Graph, Article and BreadcrumbList structured data.
 - Adds the article to articles/index.html and sitemap.xml.
-- Commits the generated article, article listing and sitemap to main, then deploys the updated site directly from this workflow. This direct deployment is intentional because pushes made with GITHUB_TOKEN do not trigger other workflows.
+- Commits the article, listing, sitemap and `editorial/published.json` to main, then starts `deploy.yml` explicitly (pushes made with GITHUB_TOKEN do not trigger other workflows). That deploy publishes to GitHub Pages and submits the sitemap to IndexNow.
 
 ## Editorial safeguards and limitations
 - The generator is designed for evergreen, practical guidance. It does not claim to have performed live keyword-volume research or live web research.
@@ -30,4 +31,8 @@ The workflow calls only the configured Gemini model and has no paid-provider fal
 - A daily schedule is an attempt, not a guarantee: GitHub schedule delays, API quota limits or quality-gate failures can skip a day. It will not publish weak content just to meet a quota.
 
 ## Troubleshooting
-Open Actions → Daily PreventLoss Editorial Publishing and inspect the failed run logs. Common causes are a missing or invalid secret, Gemini free-tier quota exhaustion, an unavailable model, unreachable references, or an article failing the quality gate.
+Open the failed run: the **Summary** page lists why nothing was published and every rejected draft. The log shows each `QUALITY GATE FAILED:` reason, and the `editorial-debug` artifact holds the last raw Gemini response (kept 7 days). Common causes are a missing or invalid secret, Gemini free-tier quota exhaustion, an unavailable model, unreachable references, or an article failing the quality gate.
+
+
+## Model settings
+`GEMINI_MODEL` (primary) and `GEMINI_FALLBACK_MODELS` (comma-separated, tried only if the primary model is unavailable) are set in `.github/workflows/daily-publish.yml`. Google retires models regularly, so update them if a run reports that no configured model is available.

@@ -1,0 +1,40 @@
+{
+  "covered": [
+    {
+      "category": "Loss Prevention",
+      "topic": "How to build a retail loss prevention program for a small or mid-sized retailer",
+      "slug": "retail-loss-prevention-complete-guide",
+      "date": "2026-12-15"
+    },
+    {
+      "category": "Loss Prevention",
+      "topic": "Retail return fraud controls: how to audit refunds without harming customer experience",
+      "slug": "retail-return-fraud-prevention",
+      "date": "2026-12-15"
+    },
+    {
+      "category": "Loss Prevention",
+      "topic": "Cash handling controls for multi-location retail businesses",
+      "slug": "retail-cash-handling-procedures",
+      "date": "2026-12-15"
+    },
+    {
+      "category": "Procurement",
+      "topic": "Procurement fraud red flags and controls for small and mid-sized businesses",
+      "slug": "vendor-fraud-prevention",
+      "date": "2026-12-15"
+    },
+    {
+      "category": "Procurement",
+      "topic": "Three-way matching explained: purchase orders, receiving and supplier invoices",
+      "slug": "three-way-matching-procurement-guide",
+      "date": "2026-12-15"
+    },
+    {
+      "category": "Procurement",
+      "topic": "How to audit supplier price changes and purchase cost variance",
+      "slug": "dollar-one-unit-cost-procurement-margin-loss",
+      "date": "2026-12-15"
+    }
+  ]
+}

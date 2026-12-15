@@ -76,5 +76,115 @@ class CuratedSourceTests(unittest.TestCase):
             daily_publish.validate_sources(self.selected(list(self.catalog)[:2]), self.catalog)
 
 
+def good_article(catalog_ids=("gao-green-book","gao-fraud-framework","sba-manage")):
+    catalog = daily_publish.load_source_catalog()
+    para = " ".join(["controls"] * 80)
+    sections = [
+        {"heading": f"Section {n}", "paragraphs": [para, para], "bullets": ["One", "Two"], "source_ids": [(n % 3) + 1]}
+        for n in range(7)
+    ]
+    return {
+        "title": "Operational Margin Erosion: A Practical Control Guide",
+        "slug": "operational-margin-erosion-control-guide",
+        "category": "Cost Control",
+        "primary_keyword": "margin erosion",
+        "secondary_keywords": ["cost control", "variance"],
+        "meta_description": "A practical guide to finding and controlling margin erosion with clear ownership, evidence, exceptions and review cadence for operators.",
+        "excerpt": "How operators find, investigate and control margin erosion with clear ownership, evidence and follow-up that actually closes the loop.",
+        "introduction": [para, para],
+        "sections": sections,
+        "faqs": [{"question": f"Question {n}?", "answer": "A useful answer."} for n in range(3)],
+        "conclusion": [para],
+        "sources": [
+            {"id": i, "name": catalog[i]["name"], "url": catalog[i]["url"], "supports": catalog[i]["supports"]}
+            for i in catalog_ids
+        ],
+        "editorial_review": {"score": 9, "unsupported_claims_removed": True},
+    }
+
+
+class PipelineTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.catalog = daily_publish.load_source_catalog()
+
+    def test_quality_gate_error_is_a_catchable_system_exit(self):
+        with self.assertRaises(SystemExit):
+            daily_publish.stop("boom")
+        try:
+            daily_publish.stop("boom", fatal=True)
+        except daily_publish.QualityGateError as e:
+            self.assertTrue(e.fatal)
+            self.assertEqual(e.msg, "boom")
+
+    def test_model_json_with_markdown_fence_is_accepted(self):
+        self.assertEqual(daily_publish.parse_model_json('```json\n{"a": 1}\n```'), {"a": 1})
+        self.assertEqual(daily_publish.parse_model_json('Here you go: {"a": 1} thanks'), {"a": 1})
+
+    def test_truncated_model_json_is_a_retryable_gate_failure(self):
+        with self.assertRaises(daily_publish.QualityGateError) as ctx:
+            daily_publish.parse_model_json('{"title": "cut off', "MAX_TOKENS")
+        self.assertFalse(ctx.exception.fatal)
+
+    def test_every_roadmap_category_has_three_approved_sources(self):
+        import json
+        pools = daily_publish.eligible_sources_by_category(self.catalog)
+        for topic in json.loads(daily_publish.TOPICS.read_text(encoding="utf-8")):
+            self.assertIn(topic["category"], daily_publish.CATS)
+            self.assertGreaterEqual(len(pools[topic["category"]]), 3, topic["category"])
+
+    def test_next_topics_skips_published_and_rotates_categories(self):
+        roadmap = [
+            {"category": "Cost Control", "topic": "A"},
+            {"category": "Cost Control", "topic": "B"},
+            {"category": "Procurement", "topic": "C"},
+        ]
+        published = [{"category": "Cost Control", "topic": "A"}]
+        picked = daily_publish.next_topics(roadmap, published, 3)
+        self.assertEqual([t["topic"] for t in picked], ["C", "B"])
+
+    def test_exhausted_roadmap_is_fatal(self):
+        roadmap = [{"category": "Cost Control", "topic": "A"}]
+        with self.assertRaises(daily_publish.QualityGateError) as ctx:
+            daily_publish.next_topics(roadmap, [{"category": "Cost Control", "topic": "A"}])
+        self.assertTrue(ctx.exception.fatal)
+
+    def test_prompt_contains_only_category_sources_and_feedback(self):
+        pool = daily_publish.eligible_sources_by_category(self.catalog)["Cost Control"]
+        topic = {"category": "Cost Control", "topic": "Margin erosion", "angle": "x"}
+        prompt = daily_publish.build_prompt(topic, ["Existing"], pool, "Title length must be 35-85 characters.")
+        self.assertIn("Title length must be 35-85 characters.", prompt)
+        self.assertIn("gao-green-book", prompt)
+        self.assertNotIn("gao-inventory", prompt)
+
+    def test_valid_article_passes_gates_and_renders_valid_html(self):
+        d = daily_publish.validate(good_article(), [], set(), self.catalog)
+        page = daily_publish.generate_html(d)
+        daily_publish.check_html(page)
+        self.assertIn('"@type": "FAQPage"', page)
+        self.assertIn("G-45J6FRBJN0", page)
+        self.assertIn("/assets/images/favicon.png", page)
+
+    def test_malformed_faq_is_a_gate_failure_not_a_crash(self):
+        article = good_article()
+        article["faqs"][0] = {"question": "Only a question"}
+        with self.assertRaises(daily_publish.QualityGateError):
+            daily_publish.validate(article, [], set(), self.catalog)
+
+    def test_non_numeric_review_score_is_a_gate_failure_not_a_crash(self):
+        article = good_article()
+        article["editorial_review"]["score"] = "nine out of ten"
+        with self.assertRaises(daily_publish.QualityGateError):
+            daily_publish.validate(article, [], set(), self.catalog)
+
+    def test_short_article_is_rejected(self):
+        article = good_article()
+        article["sections"] = article["sections"][:6]
+        for s in article["sections"]:
+            s["paragraphs"] = ["too short", "too short"]
+        with self.assertRaises(daily_publish.QualityGateError):
+            daily_publish.validate(article, [], set(), self.catalog)
+
+
 if __name__ == "__main__":
     unittest.main()
