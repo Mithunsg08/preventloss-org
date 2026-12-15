@@ -8,6 +8,8 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
   group: daily-editorial-publishing
@@ -46,3 +48,23 @@ jobs:
           git add articles sitemap.xml
           git commit -m "Publish daily editorial article"
           git push origin HEAD:main
+
+      # GITHUB_TOKEN pushes do not trigger other workflows. Deploy here explicitly.
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v4
+
+      - name: Upload updated site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+
+      - name: Deploy updated site
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Submit updated sitemap to IndexNow
+        if: success()
+        uses: bojieyang/indexnow-action@v3
+        with:
+          sitemap-location: 'https://preventloss.org/sitemap.xml'
+          key: ${{ secrets.INDEXNOW_KEY }}
