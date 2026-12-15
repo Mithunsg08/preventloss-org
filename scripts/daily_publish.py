@@ -90,7 +90,7 @@ def validate_sources(sources, catalog):
             stop("Duplicate source IDs are not allowed.")
         seen.add(source_id)
         approved=catalog[source_id]
-        for field in ("name","url"):
+        for field in ("name","url","supports"):
             if source.get(field)!=approved[field]:
                 stop("A curated source was modified: "+source_id+" ("+field+").")
         if not txt(source.get("supports")):
@@ -121,14 +121,19 @@ def validate(d,titles,slugs,catalog):
     wc=words(d["introduction"])+words(d["sections"])+words(d["conclusion"])
     if not 1100<=wc<=2600: stop(f"Body length {wc} words; required 1,100–2,600.")
     validate_sources(d["sources"],catalog)
-    source_ids={source["id"] for source in d["sources"]}
+    used_refs=set()
     for section in d["sections"]:
+        if not isinstance(section.get("paragraphs"),list) or len(section["paragraphs"])<2 or not all(txt(p) for p in section["paragraphs"]):
+            stop("Every H2 section needs at least two substantive, non-empty paragraphs.")
         refs=section.get("source_ids",[])
         if not isinstance(refs,list) or not refs:
             stop("Every H2 section must cite at least one source.")
         for ref in refs:
-            if not isinstance(ref,int) or ref<1 or ref>len(d["sources"]):
+            if not isinstance(ref,int) or isinstance(ref,bool) or ref<1 or ref>len(d["sources"]):
                 stop("A section contains an invalid source_ids reference.")
+            used_refs.add(ref)
+    if used_refs!=set(range(1,len(d["sources"])+1)):
+        stop("Every selected source must be cited by at least one H2 section.")
     d["word_count"]=wc
     return d
 
@@ -205,7 +210,7 @@ def main():
     titles=[html.unescape(x) for x in re.findall(r'data-title="([^"]+)"',listing,re.I)]
     slugs={p.name for p in ART.glob("*.html") if p.name!="index.html"}
     catalog=load_source_catalog()
-    source_brief=[{"id":x["id"],"name":x["name"],"url":x["url"],"supports":x["supports"]} for x in catalog.values()]
+    source_brief=[{"id":x["id"],"name":x["name"],"url":x["url"],"supports":x["supports"],"topics":x.get("topics",[])} for x in catalog.values()]
     prompt=f"""Write one publish-ready evergreen PreventLoss.org article. Today: {dt.datetime.now(dt.timezone.utc).date()}.
 Choose ONE roadmap item not already covered by these titles.
 ROADMAP: {json.dumps(roadmap,ensure_ascii=False)}
