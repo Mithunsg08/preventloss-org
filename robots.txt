@@ -5,10 +5,32 @@
 User-agent: *
 Allow: /
 
-# Block non-public utility paths (add more as your site grows)
+# Block non-public utility paths
 Disallow: /cdn-cgi/
 Disallow: /tmp/
 Disallow: /*.json$
 
-# ─── Sitemap ────────────────────────────────────
+# ─── Search engines and AI answer engines: explicitly welcome ───
+# (content here is meant to be found, read and cited)
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: Google-Extended
+User-agent: Applebot
+User-agent: Applebot-Extended
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /cdn-cgi/
+Disallow: /tmp/
+
+# ─── Sitemap and machine-readable guides ────────
 Sitemap: https://preventloss.org/sitemap.xml
+# LLM site guide: https://preventloss.org/llms.txt
+# Feed: https://preventloss.org/feed.xml

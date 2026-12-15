@@ -147,7 +147,7 @@ def refresh_home_counts(page, counts):
         n = counts.get(m.group(2).lower(), 0)
         return f'{m.group(1)}{n} {"article" if n == 1 else "articles"}{m.group(3)}'
 
-    return re.sub(r'(href="/articles/\?cat=([^"]+)"[^>]*class="cat-card".*?<div class="cat-count">)[^<]*(</div>)', repl, page, flags=re.S)
+    return re.sub(r'(href="/(?:articles/\?cat=|categories/)([^"]+?)(?:\.html)?"[^>]*class="cat-card".*?<div class="cat-count">)[^<]*(</div>)', repl, page, flags=re.S)
 
 
 HOME_CS_VAR = "      --c-cs:  #F54927;\n"
@@ -165,3 +165,16 @@ def ensure_home_case_study_style(page):
     page = re.sub(r"(      --c-oe:[^\n]*\n)", lambda m: m.group(1) + HOME_CS_VAR, page, count=1)
     page = re.sub(r'(    \.a-card\[data-c="oe"\] \.dot\s*\{[^}]*\}\n)', lambda m: m.group(1) + HOME_CS_CSS, page, count=1)
     return page
+
+
+def related_links(listing_page, category, exclude_slug, limit=4):
+    """(href, title) of the newest other articles in the same category, from the /articles/ page."""
+    want = LIST_SLUG[category].lower()
+    out = []
+    for m in re.finditer(r'<a class="article-card[^"]*"\s+href="([^"]+)"\s+data-cat="([^"]+)"\s+data-title="([^"]*)"', listing_page):
+        href, cat, title = m.group(1), m.group(2).lower(), html.unescape(m.group(3))
+        if cat == want and not href.endswith("/" + exclude_slug + ".html") and href not in [o[0] for o in out]:
+            out.append((href, title))
+        if len(out) >= limit:
+            break
+    return out

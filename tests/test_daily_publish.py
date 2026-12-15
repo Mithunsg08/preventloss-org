@@ -91,6 +91,11 @@ def good_article(catalog_ids=("gao-green-book","gao-fraud-framework","sba-manage
         "secondary_keywords": ["cost control", "variance"],
         "meta_description": "A practical guide to finding and controlling margin erosion with clear ownership, evidence, exceptions and review cadence for operators.",
         "excerpt": "How operators find, investigate and control margin erosion with clear ownership, evidence and follow-up that actually closes the loop.",
+        "key_takeaways": [
+            "Margin erosion is usually found by comparing price, volume and mix against a clear standard.",
+            "Every variance needs an owner, evidence and a dated follow-up or it will repeat.",
+            "Small leaks across many lines often cost more than one visible failure.",
+        ],
         "introduction": [para, para],
         "sections": sections,
         "faqs": [{"question": f"Question {n}?", "answer": "A useful answer."} for n in range(3)],
@@ -164,6 +169,11 @@ class PipelineTests(unittest.TestCase):
         self.assertIn('"@type": "FAQPage"', page)
         self.assertIn("G-45J6FRBJN0", page)
         self.assertIn("/assets/images/favicon.png", page)
+        self.assertIn("summary_large_image", page)
+        self.assertIn("/assets/images/og/cost-control.png", page)
+        self.assertIn("Key takeaways", page)
+        self.assertIn("/categories/cost-control.html", page)
+        self.assertIn('"citation"', page)
 
     def test_malformed_faq_is_a_gate_failure_not_a_crash(self):
         article = good_article()
@@ -176,6 +186,16 @@ class PipelineTests(unittest.TestCase):
         article["editorial_review"]["score"] = "nine out of ten"
         with self.assertRaises(daily_publish.QualityGateError):
             daily_publish.validate(article, [], set(), self.catalog)
+
+    def test_missing_or_bad_key_takeaways_are_a_gate_failure(self):
+        for bad in (None, ["too short"], ["x" * 60] * 2):
+            article = good_article()
+            if bad is None:
+                article.pop("key_takeaways")
+            else:
+                article["key_takeaways"] = bad
+            with self.assertRaises(daily_publish.QualityGateError):
+                daily_publish.validate(article, [], set(), self.catalog)
 
     def test_short_article_is_rejected(self):
         article = good_article()

@@ -42,3 +42,12 @@ Open the failed run: the **Summary** page lists why nothing was published and ev
 - `/articles/`: the new card goes first among the standard cards, with the right category colour. The number next to each category pill (and the All pill) is recalculated from the cards on the page.
 - Homepage: the new article goes first in **Recent articles**, which keeps only the newest 10. The **Featured guide** is never touched. The category cards show the same per-category counts.
 - Run `python scripts/daily_publish.py --refresh-pages` to recalculate the counts without publishing.
+
+## SEO and AI-search (GEO) outputs
+Run automatically on every publish (and by hand with `python scripts/seo_enhance.py` / `python scripts/build_discovery.py`):
+- **Metadata:** one canonical host (`https://preventloss.org`), social-preview images (`assets/images/og/`), robots directives that allow large previews, Open Graph/Twitter tags, theme colour and icons.
+- **Structured data:** Article (image, publisher logo, citations, speakable), BreadcrumbList, FAQPage; CollectionPage + ItemList on category pages.
+- **Category pages:** `categories/<slug>.html`, regenerated from the articles page after each publish and listed in the sitemap.
+- **Machine-readable discovery:** `feed.xml` (30 newest articles), `llms.txt` (site guide for AI crawlers), `robots.txt` that welcomes search and AI crawlers.
+- **New articles also get:** a "Key takeaways" box (answer-first, quotable), related articles from the same category, and a category link in the breadcrumb.
+To stop AI *training* crawlers while staying visible in AI search, remove `GPTBot`, `ClaudeBot`, `Google-Extended` and `Applebot-Extended` from the allow group in `robots.txt`.
