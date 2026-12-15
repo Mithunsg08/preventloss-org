@@ -13,6 +13,19 @@
     ]
   },
   {
+    "id": "gao-fraud-framework",
+    "name": "GAO — A Framework for Managing Fraud Risks in Federal Programs",
+    "url": "https://www.gao.gov/products/gao-15-593sp",
+    "supports": "A structured approach to fraud risk governance, assessment, preventive and detective controls, and evaluation.",
+    "topics": [
+      "loss-prevention",
+      "internal-audit",
+      "procurement",
+      "cost-control",
+      "operations"
+    ]
+  },
+  {
     "id": "gao-inventory",
     "name": "GAO — Inventory Management: Practices of Selected Private Sector Companies",
     "url": "https://www.gao.gov/assets/nsiad-88-143br.pdf",
@@ -125,6 +138,20 @@
       "operations",
       "inventory",
       "receiving"
+    ]
+  },
+  {
+    "id": "irs-recordkeeping",
+    "name": "IRS — How Should I Record My Business Transactions?",
+    "url": "https://www.irs.gov/businesses/small-businesses-self-employed/how-should-i-record-my-business-transactions",
+    "supports": "Small-business transaction records, journals, ledgers and supporting documentation; not a substitute for legal or accounting advice.",
+    "topics": [
+      "loss-prevention",
+      "procurement",
+      "internal-audit",
+      "cost-control",
+      "cash",
+      "operations"
     ]
   }
 ]
