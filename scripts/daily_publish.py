@@ -14,7 +14,25 @@ MAP=ROOT/"sitemap.xml"
 TOPICS=ROOT/"editorial/topics.json"
 CATS={"Loss Prevention":"loss-prevention","Inventory Management":"inventory-management","Procurement":"procurement","Internal Audit":"internal-audit","Cost Control":"cost-control","Operations Excellence":"operations-excellence","Real Case Study":"real-case-study"}
 ICONS={"Loss Prevention":"🛡️","Inventory Management":"📦","Procurement":"🧾","Internal Audit":"🔎","Cost Control":"📊","Operations Excellence":"⚙️","Real Case Study":"📘"}
-TRUSTED={"nrf.com","fmi.org","sba.gov","ftc.gov","fda.gov","osha.gov","cdc.gov","nist.gov","cisa.gov","usa.gov","gao.gov","sec.gov","irs.gov","dol.gov","bls.gov","usda.gov","epa.gov","census.gov","ascm.org","apics.org","cscmp.org"}
+SOURCE_CATALOG_PATH=ROOT/"editorial/source_catalog.json"
+
+
+def load_source_catalog():
+    try:
+        items=json.loads(SOURCE_CATALOG_PATH.read_text(encoding="utf-8"))
+    except Exception as e:
+        stop(f"Could not load curated source catalog: {e}")
+    if not isinstance(items,list) or len(items)<3:
+        stop("Curated source catalog must contain at least three entries.")
+    by_id={}
+    for item in items:
+        if not isinstance(item,dict) or not all(isinstance(item.get(k),str) and item[k].strip() for k in ("id","name","url","supports")):
+            stop("Every curated source needs id, name, URL and support description.")
+        parsed=urllib.parse.urlparse(item["url"])
+        if parsed.scheme!="https" or not parsed.hostname or item["id"] in by_id:
+            stop("Curated source catalog contains an invalid URL or duplicate ID.")
+        by_id[item["id"]]=item
+    return by_id
 
 def stop(msg):
     print("QUALITY GATE FAILED: "+msg,file=sys.stderr); raise SystemExit(1)
@@ -58,18 +76,39 @@ def api(prompt):
     try: return json.loads(result["candidates"][0]["content"]["parts"][0]["text"])
     except Exception as e: stop(f"Gemini did not return valid structured JSON: {e}")
 
-def source_ok(url):
-    p=urllib.parse.urlparse(url); host=(p.hostname or "").lower()
-    trusted=host.endswith(".gov") or host.endswith(".edu") or any(host==d or host.endswith("."+d) for d in TRUSTED)
-    if p.scheme!="https" or not trusted: return False
-    req=urllib.request.Request(url,headers={"User-Agent":"PreventLossEditorialBot/1.0"})
-    try:
-        with urllib.request.urlopen(req,timeout=15) as r:
-            final=(urllib.parse.urlparse(r.geturl()).hostname or "").lower()
-            return r.status==200 and (final.endswith(".gov") or final.endswith(".edu") or any(final==d or final.endswith("."+d) for d in TRUSTED))
-    except Exception: return False
+def validate_sources(sources, catalog, category=None):
+    if not isinstance(sources,list) or len(sources)<3:
+        stop("Need at least three curated sources.")
+    category_topics={
+        "Loss Prevention":"loss-prevention",
+        "Inventory Management":"inventory",
+        "Procurement":"procurement",
+        "Internal Audit":"internal-audit",
+        "Cost Control":"cost-control",
+        "Operations Excellence":"operations",
+    }
+    required_topic=category_topics.get(category)
+    seen=set()
+    for source in sources:
+        if not isinstance(source,dict):
+            stop("Each source must be an object from the curated source catalog.")
+        source_id=source.get("id")
+        if not isinstance(source_id,str) or source_id not in catalog:
+            stop("A reference was not selected from the curated source catalog: "+str(source_id))
+        if source_id in seen:
+            stop("Duplicate source IDs are not allowed.")
+        seen.add(source_id)
+        approved=catalog[source_id]
+        if required_topic and required_topic not in approved.get("topics",[]):
+            stop("A selected source is not tagged as relevant to category "+str(category)+": "+source_id)
+        for field in ("name","url"):
+            if source.get(field)!=approved[field]:
+                stop("A curated source was modified: "+source_id+" ("+field+").")
+        # Publish the editor-approved description, never model-written source metadata.
+        source["supports"]=approved["supports"]
+    return sources
 
-def validate(d,titles,slugs):
+def validate(d,titles,slugs,catalog):
     required=("title","slug","category","primary_keyword","meta_description","excerpt","introduction","sections","faqs","conclusion","sources","editorial_review")
     if not isinstance(d,dict) or any(k not in d for k in required): stop("Missing required JSON fields.")
     d["title"]=txt(d["title"]); d["slug"]=slug(d["slug"])
@@ -92,14 +131,20 @@ def validate(d,titles,slugs):
     if len(set(heads))!=len(heads): stop("Duplicate section headings.")
     wc=words(d["introduction"])+words(d["sections"])+words(d["conclusion"])
     if not 1100<=wc<=2600: stop(f"Body length {wc} words; required 1,100–2,600.")
-    # Keep the original source order: section source_ids point to these positions.
-    # Fail closed rather than dropping a source and silently changing citation indices.
-    if not all(isinstance(s,dict) and s.get("name") and s.get("url") for s in d["sources"]):
-        stop("Every reference must include a name and URL.")
-    for s in d["sources"]:
-        if not source_ok(s["url"]):
-            stop("A reference URL was unreachable or outside the trusted-domain allowlist: "+str(s["url"]))
-        time.sleep(.2)
+    validate_sources(d["sources"],catalog,d["category"])
+    used_refs=set()
+    for section in d["sections"]:
+        if not isinstance(section.get("paragraphs"),list) or len(section["paragraphs"])<2 or not all(txt(p) for p in section["paragraphs"]):
+            stop("Every H2 section needs at least two substantive, non-empty paragraphs.")
+        refs=section.get("source_ids",[])
+        if not isinstance(refs,list) or not refs:
+            stop("Every H2 section must cite at least one source.")
+        for ref in refs:
+            if not isinstance(ref,int) or isinstance(ref,bool) or ref<1 or ref>len(d["sources"]):
+                stop("A section contains an invalid source_ids reference.")
+            used_refs.add(ref)
+    if used_refs!=set(range(1,len(d["sources"])+1)):
+        stop("Every selected source must be cited by at least one H2 section.")
     d["word_count"]=wc
     return d
 
@@ -175,48 +220,22 @@ def main():
     listing=LIST.read_text(encoding="utf-8")
     titles=[html.unescape(x) for x in re.findall(r'data-title="([^"]+)"',listing,re.I)]
     slugs={p.name for p in ART.glob("*.html") if p.name!="index.html"}
+    catalog=load_source_catalog()
+    source_brief=[{"id":x["id"],"name":x["name"],"url":x["url"],"supports":x["supports"],"topics":x.get("topics",[])} for x in catalog.values()]
     prompt=f"""Write one publish-ready evergreen PreventLoss.org article. Today: {dt.datetime.now(dt.timezone.utc).date()}.
 Choose ONE roadmap item not already covered by these titles.
 ROADMAP: {json.dumps(roadmap,ensure_ascii=False)}
 EXISTING TITLES: {json.dumps(titles[-250:],ensure_ascii=False)}
-Audience: US retailers, warehouse/DC managers, inventory controllers, procurement leaders and internal auditors.
-Write 1,400–2,000 useful body words; answer intent early; include 6–10 distinct, fully developed H2 sections (aim for 8). Each section must have a clear, non-empty heading and at least two substantive paragraphs; do not count the introduction, conclusion, FAQs or references as H2 sections. Put workflows, checklists and examples within these sections. Include at least 3 useful FAQs and a concise conclusion. Use US English. Explain ownership, evidence, exceptions and follow-up. No filler, keyword stuffing, fabricated statistics/laws/quotes/cases or personal experience. Label hypothetical numbers and fictional examples. Give 3–5 real references from .gov/.edu, NRF, FMI, ASCM, APICS or CSCMP; only confident URLs. Return JSON only, no Markdown, with exact fields:
-{{"title":"35–85 chars","slug":"lowercase-hyphenated","category":"exact roadmap category","primary_keyword":"...","secondary_keywords":["..."],"meta_description":"120–165 chars","excerpt":"80–220 chars","introduction":["paragraph","paragraph"],"sections":[{{"heading":"...","paragraphs":["..."],"bullets":["..."],"source_ids":[1]}}],"faqs":[{{"question":"...","answer":"..."}}],"conclusion":["..."],"sources":[{{"name":"...","url":"https://...","supports":"..."}}],"editorial_review":{{"score":8,"unsupported_claims_removed":true,"original_angle":"...","target_reader":"..."}}}}
-Self-review score must be 8/10 or higher. Never claim live keyword volume research."""
-    print("Generating article using",MODEL)
+AUDIENCE: US retailers, warehouse/DC managers, inventory controllers, procurement leaders and internal auditors.
+LENGTH: 1,400–2,000 useful body words. Answer the reader's practical question early. Include 6–10 distinct H2 sections (aim for 8), at least two substantive paragraphs per section, at least 3 useful FAQs, and a concise conclusion. Use US English. Explain ownership, evidence, exceptions and follow-up. No filler, keyword stuffing, fabricated statistics/laws/quotes/cases or personal experience. Label hypothetical examples clearly.
+SOURCES — STRICT RULE: You MUST select at least 3 relevant sources from the approved catalog below. Do not invent, rewrite, shorten, alter, or add URLs. Copy each selected source's id, name, URL and supports description exactly. Do not cite a source for a claim it does not support. The FTC mail-order source applies only to covered mail/internet/telephone orders. NIST source applies to ICT/cyber supplier risk. FDA traceability sources apply only to covered food traceability and food retail contexts. If fewer than 3 catalog sources genuinely support the topic, choose a different roadmap item that has at least 3 relevant sources; do not pad with irrelevant references.
+APPROVED SOURCE CATALOG: {json.dumps(source_brief,ensure_ascii=False)}
+Return JSON only, no Markdown, with exact fields:
+{{"title":"35–85 chars","slug":"lowercase-hyphenated","category":"exact roadmap category","primary_keyword":"...","secondary_keywords":["..."],"meta_description":"120–165 chars","excerpt":"80–220 chars","introduction":["paragraph","paragraph"],"sections":[{{"heading":"...","paragraphs":["...","..."],"bullets":["..."],"source_ids":[1]}}],"faqs":[{{"question":"...","answer":"..."}}],"conclusion":["..."],"sources":[{{"id":"exact catalog id","name":"exact catalog name","url":"exact catalog URL","supports":"brief explanation of how this source supports the article"}}],"editorial_review":{{"score":8,"unsupported_claims_removed":true,"original_angle":"...","target_reader":"..."}}}}
+Each section source_ids is a list of 1-based indexes into the sources array. Every section must cite at least one of the selected sources. The sources array must contain at least 3 distinct catalog entries. Self-review score must be 8/10 or higher. Never claim live keyword volume research."""
+    print("Generating article using",MODEL,flush=True)
     generated=api(prompt)
-    sections=generated.get("sections") if isinstance(generated,dict) else None
-    sections_valid=(
-        isinstance(sections,list)
-        and 6<=len(sections)<=10
-        and all(
-            isinstance(section,dict)
-            and txt(section.get("heading"))
-            and isinstance(section.get("paragraphs"),list)
-            and len(section["paragraphs"])>=2
-            and all(txt(paragraph) for paragraph in section["paragraphs"])
-            for section in sections
-        )
-    )
-    sources=generated.get("sources") if isinstance(generated,dict) else None
-    invalid_sources=[]
-    if isinstance(sources,list):
-        for source in sources:
-            url=source.get("url") if isinstance(source,dict) else None
-            if not url or not source_ok(url):
-                invalid_sources.append(str(url or "(missing URL)"))
-    else:
-        invalid_sources.append("(missing sources array)")
-    if not sections_valid or invalid_sources:
-        reasons=[]
-        if not sections_valid:
-            reasons.append("incomplete H2 section structure")
-        if invalid_sources:
-            reasons.append("unreachable or untrusted source URLs: "+", ".join(invalid_sources))
-        print("Article needs correction ("+"; ".join(reasons)+"); requesting one correction before full validation.")
-        correction=prompt+"\n\nIMPORTANT CORRECTION: Return a complete corrected article as JSON using the exact same schema. The sections array MUST contain 6–10 distinct sections (aim for 8), each with a non-empty heading and at least two substantive, non-empty paragraphs. Do not count the introduction, conclusion, FAQs or references as sections. Replace these rejected source URLs with specific, directly relevant HTTPS resource pages on trusted domains that are reachable and support the article's claims: "+json.dumps(invalid_sources,ensure_ascii=False)+". Do not use a site's homepage as a substitute for a specific source. Never invent a URL or claim a source was checked if you cannot verify it; choose another trusted source instead. Preserve all other requirements and return JSON only."
-        generated=api(correction)
-    d=validate(generated,titles,slugs)
+    d=validate(generated,titles,slugs,catalog)
     path=ART/(d["slug"]+".html")
     if path.exists(): stop("Article file already exists.")
     path.write_text(generate_html(d),encoding="utf-8")
