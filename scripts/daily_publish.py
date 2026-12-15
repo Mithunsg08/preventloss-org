@@ -43,7 +43,7 @@ def source_ok(url):
     try:
         with urllib.request.urlopen(req,timeout=15) as r:
             final=(urllib.parse.urlparse(r.geturl()).hostname or "").lower()
-            return r.status==200 and (final==host or final.endswith("."+host))
+            return r.status==200 and (final.endswith(".gov") or final.endswith(".edu") or any(final==d or final.endswith("."+d) for d in TRUSTED))
     except Exception: return False
 
 def validate(d,titles,slugs):
@@ -69,13 +69,15 @@ def validate(d,titles,slugs):
     if len(set(heads))!=len(heads): stop("Duplicate section headings.")
     wc=words(d["introduction"])+words(d["sections"])+words(d["conclusion"])
     if not 1100<=wc<=2600: stop(f"Body length {wc} words; required 1,100–2,600.")
-    good=[]
+    # Keep the original source order: section source_ids point to these positions.
+    # Fail closed rather than dropping a source and silently changing citation indices.
+    if not all(isinstance(s,dict) and s.get("name") and s.get("url") for s in d["sources"]):
+        stop("Every reference must include a name and URL.")
     for s in d["sources"]:
-        if isinstance(s,dict) and s.get("name") and s.get("url") and source_ok(s["url"]): good.append(s)
-        else: print("Reference failed validation:",s.get("url") if isinstance(s,dict) else "invalid record")
+        if not source_ok(s["url"]):
+            stop("A reference URL was unreachable or outside the trusted-domain allowlist: "+str(s["url"]))
         time.sleep(.2)
-    if len(good)<2: stop("Fewer than two trusted references passed live URL checks.")
-    d["sources"]=good; d["word_count"]=wc
+    d["word_count"]=wc
     return d
 
 def generate_html(d):
