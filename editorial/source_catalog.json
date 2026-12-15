@@ -1,0 +1,130 @@
+[
+  {
+    "id": "gao-green-book",
+    "name": "GAO — Standards for Internal Control in the Federal Government (2025 Green Book)",
+    "url": "https://www.gao.gov/greenbook",
+    "supports": "A framework for risk assessment, control activities, documentation, monitoring and accountability.",
+    "topics": [
+      "loss-prevention",
+      "internal-audit",
+      "procurement",
+      "cost-control",
+      "operations"
+    ]
+  },
+  {
+    "id": "gao-inventory",
+    "name": "GAO — Inventory Management: Practices of Selected Private Sector Companies",
+    "url": "https://www.gao.gov/assets/nsiad-88-143br.pdf",
+    "supports": "Background on inventory accuracy, physical counts, internal controls and separation of duties.",
+    "topics": [
+      "inventory",
+      "receiving",
+      "internal-audit",
+      "operations"
+    ]
+  },
+  {
+    "id": "fda-traceability-faq",
+    "name": "FDA — Frequently Asked Questions: FSMA Food Traceability Rule",
+    "url": "https://www.fda.gov/food/food-safety-modernization-act-fsma/frequently-asked-questions-fsma-food-traceability-rule",
+    "supports": "FDA explanations of traceability records and supply-chain recordkeeping for covered foods.",
+    "topics": [
+      "inventory",
+      "receiving",
+      "operations",
+      "food"
+    ]
+  },
+  {
+    "id": "fda-retail-records",
+    "name": "FDA — Records for the Food Traceability Rule: Retail Food Establishments and Restaurants",
+    "url": "https://www.fda.gov/media/163014/download?attachment=",
+    "supports": "Receiving record data elements and recordkeeping considerations for covered retail food establishments.",
+    "topics": [
+      "inventory",
+      "receiving",
+      "operations",
+      "food"
+    ]
+  },
+  {
+    "id": "fda-retail-security",
+    "name": "FDA — Food Security Preventive Measures for Retail Food Stores and Food Service Establishments",
+    "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/guidance-industry-food-security-preventive-measures-guidance-retail-food-stores-and-food-service",
+    "supports": "Guidance covering incoming products, returns, distressed goods, stock irregularities and access controls.",
+    "topics": [
+      "loss-prevention",
+      "inventory",
+      "receiving",
+      "food"
+    ]
+  },
+  {
+    "id": "ftc-mail-order",
+    "name": "FTC — Business Guide to the Mail, Internet, or Telephone Order Merchandise Rule",
+    "url": "https://www.ftc.gov/business-guidance/resources/business-guide-ftcs-mail-internet-or-telephone-order-merchandise-rule",
+    "supports": "Federal requirements for shipment delays, cancellations and refunds on covered mail, internet and telephone orders; not a general in-store return policy.",
+    "topics": [
+      "loss-prevention",
+      "refunds",
+      "operations"
+    ]
+  },
+  {
+    "id": "osha-warehousing",
+    "name": "OSHA — Warehousing Industry Overview",
+    "url": "https://www.osha.gov/warehousing",
+    "supports": "Warehouse hazards and safety context, including powered industrial trucks, ergonomics and material handling.",
+    "topics": [
+      "operations",
+      "inventory",
+      "receiving"
+    ]
+  },
+  {
+    "id": "osha-materials",
+    "name": "OSHA — Warehousing: Hazards and Solutions",
+    "url": "https://www.osha.gov/warehousing/hazards-solutions",
+    "supports": "Practical guidance on storage, handling, racking, housekeeping and warehouse hazards.",
+    "topics": [
+      "operations",
+      "inventory",
+      "receiving"
+    ]
+  },
+  {
+    "id": "sba-manage",
+    "name": "U.S. Small Business Administration — Manage Your Business",
+    "url": "https://www.sba.gov/counseling/manage-your-business/",
+    "supports": "Small-business guidance on bookkeeping, financial management, compliance and operating decisions.",
+    "topics": [
+      "loss-prevention",
+      "procurement",
+      "internal-audit",
+      "cost-control",
+      "operations"
+    ]
+  },
+  {
+    "id": "nist-supplier",
+    "name": "NIST — Cybersecurity Supply Chain Risk Management Practices for Systems and Organizations",
+    "url": "https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final",
+    "supports": "Supplier due diligence and supply-chain risk management for information and communications technology; use only where the article discusses technology suppliers or cyber risk.",
+    "topics": [
+      "procurement",
+      "operations"
+    ]
+  },
+  {
+    "id": "bls-material-movers",
+    "name": "U.S. Bureau of Labor Statistics — Hand Laborers and Material Movers",
+    "url": "https://www.bls.gov/ooh/transportation-and-material-moving/hand-laborers-and-material-movers.htm",
+    "supports": "Occupational context for warehouse and material-moving work; use only for workforce or job-context claims.",
+    "topics": [
+      "operations",
+      "inventory",
+      "receiving"
+    ]
+  }
+]
