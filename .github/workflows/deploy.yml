@@ -24,11 +24,16 @@ jobs:
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
 
       # 1. This creates your secret text file dynamically at the root
       - name: Inject IndexNow Key File
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
         run: |
-          echo "${{ secrets.INDEXNOW_KEY }}" > ${{ secrets.INDEXNOW_KEY }}.txt
+          test -n "$INDEXNOW_KEY" || { echo "::error::INDEXNOW_KEY secret is missing"; exit 1; }
+          printf '%s' "$INDEXNOW_KEY" > "$INDEXNOW_KEY.txt"
 
       - name: Setup Pages
         uses: actions/configure-pages@v4
@@ -42,9 +47,10 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
 
-      # 2. AUTOMATIC INDEXING TRIGER (Runs right after successful deployment)
-      - name: Automatically Submit to IndexNow
-        uses: bojieyang/indexnow-action@v3
-        with:
-          sitemap-location: 'https://preventloss.org/sitemap.xml' # Change to your actual domain
-          key: ${{ secrets.INDEXNOW_KEY }}
+      # 2. Notify search engines (Bing, Yandex, Seznam, Naver...) about every new or changed page.
+      #    Waits for the key file to be live, then fails loudly if IndexNow does not accept the URLs.
+      - name: Submit new and changed URLs to IndexNow
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+          BEFORE_SHA: ${{ github.event.before }}
+        run: python3 scripts/submit_indexnow.py

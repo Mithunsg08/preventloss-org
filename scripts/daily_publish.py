@@ -297,6 +297,10 @@ def update_listing(d):
 '''
     LIST.write_text(s.replace(marker,card+"\n      "+marker,1),encoding="utf-8")
 
+def touch_lastmod(text,loc,today):
+    """Set <lastmod> of one existing sitemap entry, leaving everything else untouched."""
+    return re.sub(r"(<loc>"+re.escape(loc)+r"</loc>\s*<lastmod>)[^<]*(</lastmod>)",lambda m:m.group(1)+today+m.group(2),text,count=1)
+
 def update_sitemap(d):
     """Insert one <url> entry as plain text so existing comments and formatting are preserved."""
     text=MAP.read_text(encoding="utf-8")
@@ -305,7 +309,9 @@ def update_sitemap(d):
     if "</urlset>" not in text: stop("sitemap.xml has no closing </urlset> tag.",fatal=True)
     today=dt.datetime.now(dt.timezone.utc).date().isoformat()
     entry=f"  <url>\n    <loc>{target}</loc>\n    <lastmod>{today}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>\n\n"
-    MAP.write_text(text.replace("</urlset>",entry+"</urlset>",1),encoding="utf-8")
+    text=text.replace("</urlset>",entry+"</urlset>",1)
+    text=touch_lastmod(text,f"{BASE}/articles/",today)  # the articles hub changes with every new article
+    MAP.write_text(text,encoding="utf-8")
     ET.fromstring(MAP.read_text(encoding="utf-8"))  # raises if the result is not well-formed XML
 
 SCHEMA='''{"title":"35-85 chars","slug":"lowercase-hyphenated","category":"exact roadmap category","primary_keyword":"...","secondary_keywords":["..."],"meta_description":"120-165 chars","excerpt":"80-220 chars","introduction":["paragraph","paragraph"],"sections":[{"heading":"...","paragraphs":["...","..."],"bullets":["..."],"source_ids":[1]}],"faqs":[{"question":"...","answer":"..."}],"conclusion":["..."],"sources":[{"id":"exact catalog id","name":"exact catalog name","url":"exact catalog URL","supports":"brief explanation of how this source supports the article"}],"editorial_review":{"score":8,"unsupported_claims_removed":true,"original_angle":"...","target_reader":"..."}}'''

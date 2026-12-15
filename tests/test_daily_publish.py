@@ -186,5 +186,13 @@ class PipelineTests(unittest.TestCase):
             daily_publish.validate(article, [], set(), self.catalog)
 
 
+class SitemapTests(unittest.TestCase):
+    def test_touch_lastmod_changes_only_the_target_entry(self):
+        text = "<url>\n<loc>https://preventloss.org/articles/</loc>\n<lastmod>2026-06-01</lastmod>\n</url>\n<url><loc>https://preventloss.org/</loc><lastmod>2026-06-01</lastmod></url>"
+        out = daily_publish.touch_lastmod(text, "https://preventloss.org/articles/", "2026-12-16")
+        self.assertIn("<loc>https://preventloss.org/articles/</loc>\n<lastmod>2026-12-16</lastmod>", out)
+        self.assertIn("<loc>https://preventloss.org/</loc><lastmod>2026-06-01</lastmod>", out)
+
+
 if __name__ == "__main__":
     unittest.main()
