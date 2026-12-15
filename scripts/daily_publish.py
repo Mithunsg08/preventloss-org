@@ -76,9 +76,18 @@ def api(prompt):
     try: return json.loads(result["candidates"][0]["content"]["parts"][0]["text"])
     except Exception as e: stop(f"Gemini did not return valid structured JSON: {e}")
 
-def validate_sources(sources, catalog):
+def validate_sources(sources, catalog, category=None):
     if not isinstance(sources,list) or len(sources)<3:
         stop("Need at least three curated sources.")
+    category_topics={
+        "Loss Prevention":"loss-prevention",
+        "Inventory Management":"inventory",
+        "Procurement":"procurement",
+        "Internal Audit":"internal-audit",
+        "Cost Control":"cost-control",
+        "Operations Excellence":"operations",
+    }
+    required_topic=category_topics.get(category)
     seen=set()
     for source in sources:
         if not isinstance(source,dict):
@@ -90,6 +99,8 @@ def validate_sources(sources, catalog):
             stop("Duplicate source IDs are not allowed.")
         seen.add(source_id)
         approved=catalog[source_id]
+        if required_topic and required_topic not in approved.get("topics",[]):
+            stop("A selected source is not tagged as relevant to category "+str(category)+": "+source_id)
         for field in ("name","url"):
             if source.get(field)!=approved[field]:
                 stop("A curated source was modified: "+source_id+" ("+field+").")
@@ -120,7 +131,7 @@ def validate(d,titles,slugs,catalog):
     if len(set(heads))!=len(heads): stop("Duplicate section headings.")
     wc=words(d["introduction"])+words(d["sections"])+words(d["conclusion"])
     if not 1100<=wc<=2600: stop(f"Body length {wc} words; required 1,100–2,600.")
-    validate_sources(d["sources"],catalog)
+    validate_sources(d["sources"],catalog,d["category"])
     used_refs=set()
     for section in d["sections"]:
         if not isinstance(section.get("paragraphs"),list) or len(section["paragraphs"])<2 or not all(txt(p) for p in section["paragraphs"]):
