@@ -1,0 +1,142 @@
+[
+  {
+    "category": "Loss Prevention",
+    "topic": "How to build a retail loss prevention program for a small or mid-sized retailer",
+    "angle": "Practical operating model, ownership, baseline, controls, review cadence and metrics."
+  },
+  {
+    "category": "Loss Prevention",
+    "topic": "Retail return fraud controls: how to audit refunds without harming customer experience",
+    "angle": "Return journey, exception patterns, authorization controls, evidence, fair treatment and monitoring."
+  },
+  {
+    "category": "Loss Prevention",
+    "topic": "How to investigate inventory shrinkage systematically",
+    "angle": "Variance validation, root cause, evidence, corrective action and follow-up."
+  },
+  {
+    "category": "Loss Prevention",
+    "topic": "Cash handling controls for multi-location retail businesses",
+    "angle": "Till opening and closing, cash drops, reconciliation, segregation of duties and audit trails."
+  },
+  {
+    "category": "Loss Prevention",
+    "topic": "How to prevent point-of-sale discount and price override abuse",
+    "angle": "Role-based controls, reason codes, exception reports, approvals and balanced monitoring."
+  },
+  {
+    "category": "Inventory Management",
+    "topic": "A practical cycle counting program: frequency, ABC rules and variance follow-up",
+    "angle": "Cycle count design, count accuracy, variance analysis and root-cause discipline."
+  },
+  {
+    "category": "Inventory Management",
+    "topic": "How to reduce dead stock and improve inventory turnover",
+    "angle": "Ageing segmentation, demand signals, replenishment decisions, markdown governance and ownership."
+  },
+  {
+    "category": "Inventory Management",
+    "topic": "FEFO vs FIFO in warehouse operations: when each method matters",
+    "angle": "Operational differences, expiry-sensitive inventory, traceability and implementation checks."
+  },
+  {
+    "category": "Inventory Management",
+    "topic": "How to investigate receiving discrepancies between purchase orders and deliveries",
+    "angle": "PO, physical count, unit of measure, damage, substitutions, documentation and supplier dispute workflow."
+  },
+  {
+    "category": "Inventory Management",
+    "topic": "Warehouse inventory accuracy: common causes and a practical improvement plan",
+    "angle": "Location discipline, scanning, transaction timing, master data, count controls and KPIs."
+  },
+  {
+    "category": "Procurement",
+    "topic": "Procurement fraud red flags and controls for small and mid-sized businesses",
+    "angle": "Vendor onboarding, conflicts, split purchases, duplicate invoices, three-way match and fair investigations."
+  },
+  {
+    "category": "Procurement",
+    "topic": "Three-way matching explained: purchase orders, receiving and supplier invoices",
+    "angle": "Control design, tolerances, exception handling, evidence and common process gaps."
+  },
+  {
+    "category": "Procurement",
+    "topic": "How to audit supplier price changes and purchase cost variance",
+    "angle": "Price master governance, effective dates, unit conversions, approvals and spend analysis."
+  },
+  {
+    "category": "Procurement",
+    "topic": "Vendor master data controls: preventing duplicate and unauthorized suppliers",
+    "angle": "Creation, verification, change controls, bank detail validation, access and periodic review."
+  },
+  {
+    "category": "Internal Audit",
+    "topic": "How to create a risk-based warehouse audit checklist",
+    "angle": "Risk assessment, scope, evidence, walkthroughs, sampling, findings and corrective action."
+  },
+  {
+    "category": "Internal Audit",
+    "topic": "Segregation of duties in inventory and purchasing: practical examples",
+    "angle": "Incompatible duties, compensating controls for lean teams, access reviews and audit testing."
+  },
+  {
+    "category": "Internal Audit",
+    "topic": "How to write an audit finding that leads to corrective action",
+    "angle": "Condition, criteria, cause, impact, recommendation, owner, due date and validation."
+  },
+  {
+    "category": "Internal Audit",
+    "topic": "Surprise inventory audits: planning, execution and evidence",
+    "angle": "Independence, count instructions, cut-off, blind counts, reconciliation and follow-up."
+  },
+  {
+    "category": "Cost Control",
+    "topic": "How to calculate and investigate product margin erosion",
+    "angle": "Unit cost, selling price, discount, returns, mix, freight and tax treatment; distinguish gross margin from markup."
+  },
+  {
+    "category": "Cost Control",
+    "topic": "Retail waste and spoilage reduction: controls from receiving to disposal",
+    "angle": "Quality checks, expiry rotation, markdowns, disposal approvals and trend analysis."
+  },
+  {
+    "category": "Cost Control",
+    "topic": "How to build a useful operational loss dashboard",
+    "angle": "Actionable KPIs, denominators, ownership, thresholds, drilldowns and vanity-metric avoidance."
+  },
+  {
+    "category": "Cost Control",
+    "topic": "Inventory carrying costs explained for operators and business owners",
+    "angle": "Capital, storage, insurance, obsolescence and handling; explain assumptions, not universal percentages."
+  },
+  {
+    "category": "Operations Excellence",
+    "topic": "Warehouse receiving SOP: a step-by-step control-focused process",
+    "angle": "Dock scheduling, document checks, physical verification, quality, system posting and discrepancy resolution."
+  },
+  {
+    "category": "Operations Excellence",
+    "topic": "How to design an effective warehouse handover process between shifts",
+    "angle": "Open tasks, exceptions, equipment, safety, inventory movements, accountability and written handover."
+  },
+  {
+    "category": "Operations Excellence",
+    "topic": "Root cause analysis for recurring warehouse errors",
+    "angle": "5 Whys and fishbone, evidence-based causes, corrective actions and sustainment."
+  },
+  {
+    "category": "Operations Excellence",
+    "topic": "Warehouse KPI definitions: measuring productivity without creating unsafe incentives",
+    "angle": "Accuracy, throughput, dock-to-stock, order quality, safety and balanced interpretation."
+  },
+  {
+    "category": "Real Case Study",
+    "topic": "A hypothetical receiving discrepancy investigation: from short delivery to verified root cause",
+    "angle": "Clearly label as a fictional composite training scenario; show evidence trail and lessons."
+  },
+  {
+    "category": "Real Case Study",
+    "topic": "A hypothetical retail refund exception review: how an audit team identifies control gaps",
+    "angle": "Clearly label as fictional training example; focus on fair investigation and process improvements."
+  }
+]
