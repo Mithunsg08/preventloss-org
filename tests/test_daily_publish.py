@@ -34,6 +34,14 @@ class CuratedSourceTests(unittest.TestCase):
         ids = ["gao-green-book", "gao-fraud-framework", "sba-manage"]
         self.assertEqual(len(daily_publish.validate_sources(self.selected(ids), self.catalog, "Cost Control")), 3)
 
+    def test_inventory_category_allowlist_excludes_general_control_sources(self):
+        allowlist = daily_publish.eligible_sources_by_category(self.catalog)
+        inventory_ids = {item["id"] for item in allowlist["Inventory Management"]}
+        self.assertIn("gao-inventory", inventory_ids)
+        self.assertIn("fda-traceability-faq", inventory_ids)
+        self.assertNotIn("gao-green-book", inventory_ids)
+        self.assertNotIn("gao-fraud-framework", inventory_ids)
+
     def test_source_must_match_article_category(self):
         ids = ["gao-green-book", "gao-fraud-framework", "gao-inventory"]
         with self.assertRaises(SystemExit):
