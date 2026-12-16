@@ -18,6 +18,11 @@ on:
     - cron: "23 15 * * *"
     - cron: "53 15 * * *"
   workflow_dispatch:
+    inputs:
+      scheduled:
+        description: "Set by an external scheduler: skip if this time slot was already published"
+        type: boolean
+        default: false
   pull_request:
     paths:
       - "scripts/**"
@@ -69,7 +74,7 @@ jobs:
 
       - name: Skip backup trigger if this slot was already published
         id: guard
-        if: github.event_name == 'schedule'
+        if: github.event_name == 'schedule' || inputs.scheduled
         run: |
           recent=$(git log --since='3 hours ago' --grep='^Publish daily editorial article' --format=%H | head -1)
           if [ -n "$recent" ]; then
