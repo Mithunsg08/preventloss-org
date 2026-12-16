@@ -318,7 +318,8 @@ def refresh_counts():
     lst=site_pages.refresh_listing_counts(LIST.read_text(encoding="utf-8"))
     LIST.write_text(lst,encoding="utf-8")
     _,counts=site_pages.listing_counts(lst)
-    HOME.write_text(site_pages.refresh_home_counts(HOME.read_text(encoding="utf-8"),counts),encoding="utf-8")
+    home=site_pages.ensure_home_case_study_card(HOME.read_text(encoding="utf-8"))
+    HOME.write_text(site_pages.refresh_home_counts(home,counts),encoding="utf-8")
 
 def touch_lastmod(text,loc,today):
     """Set <lastmod> of one existing sitemap entry, leaving everything else untouched."""

@@ -63,6 +63,20 @@ class HomepageTests(unittest.TestCase):
         self.assertIn(">4 articles<", page)
         self.assertIn(">0 articles<", page)
 
+    def test_seventh_category_card_heading_and_balanced_grid(self):
+        page = sp.ensure_home_case_study_card(HOME)
+        self.assertEqual(page.count('class="cat-card"'), 7)
+        self.assertIn('href="/categories/real-case-study.html" class="cat-card" data-c="cs"', page)
+        self.assertIn("Seven topics. One goal.", page)
+        self.assertNotIn("Six disciplines", page)
+        self.assertIn("justify-content: center", page)
+        self.assertIn('.cat-card[data-c="cs"]', page)
+        self.assertEqual(sp.ensure_home_case_study_card(page), page)  # idempotent
+
+    def test_case_study_count_is_filled_in(self):
+        page = sp.refresh_home_counts(sp.ensure_home_case_study_card(HOME), {"real-case-study": 2, "loss-prevention": 19})
+        self.assertRegex(page, r'(?s)real-case-study\.html".*?cat-count">2 articles<')
+
     def test_case_study_cards_have_colour_rules(self):
         page = sp.ensure_home_case_study_style(HOME)
         self.assertIn('.a-card[data-c="cs"]', page)

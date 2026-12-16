@@ -383,10 +383,12 @@
        CATEGORY CARDS
     ═══════════════════════════════════ */
     .cat-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+      display: flex; flex-wrap: wrap; justify-content: center;  /* last row stays centred */
       gap: 14px;
     }
+    .cat-grid .cat-card { flex: 0 0 calc((100% - 42px) / 4); min-width: 0; box-sizing: border-box; }
+    @media (max-width: 900px) { .cat-grid .cat-card { flex-basis: calc((100% - 28px) / 3); } }
+    @media (max-width: 600px) { .cat-grid .cat-card { flex-basis: calc((100% - 14px) / 2); } }
     .cat-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -445,6 +447,11 @@
     .cat-card[data-c="oe"]:hover { border-color: var(--c-oe); }
     .cat-card[data-c="oe"] .cat-icon { background: #001e30; color: var(--c-oe); }
     .cat-card[data-c="oe"] .cat-count { color: var(--c-oe); }
+
+    .cat-card[data-c="cs"] { border-top: 2px solid var(--c-cs); }
+    .cat-card[data-c="cs"]:hover { border-color: var(--c-cs); }
+    .cat-card[data-c="cs"] .cat-icon { background: #2a1308; color: var(--c-cs); }
+    .cat-card[data-c="cs"] .cat-count { color: var(--c-cs); }
 
     /* ═══════════════════════════════════
        FEATURED ARTICLE
@@ -908,7 +915,7 @@
     <div class="section-header-row">
       <div class="section-header" style="margin-bottom:0;">
         <div class="section-eyebrow">Browse by topic</div>
-        <h2 class="section-title" id="cats-heading">Six disciplines. One goal.</h2>
+        <h2 class="section-title" id="cats-heading">Seven topics. One goal.</h2>
         <p class="section-sub">Pick a category that matches your biggest risk area right now.</p>
       </div>
       <a href="/articles/" class="view-all">View all articles <span>→</span></a>
@@ -943,6 +950,11 @@
         <div class="cat-icon">⚙️</div>
         <div class="cat-name">Operations Excellence</div>
         <div class="cat-count">1 article</div>
+      </a>
+      <a href="/categories/real-case-study.html" class="cat-card" data-c="cs">
+        <div class="cat-icon">📖</div>
+        <div class="cat-name">Real Case Study</div>
+        <div class="cat-count">2 articles</div>
       </a>
     </div>
   </div>

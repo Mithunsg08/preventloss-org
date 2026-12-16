@@ -178,3 +178,44 @@ def related_links(listing_page, category, exclude_slug, limit=4):
         if len(out) >= limit:
             break
     return out
+
+
+# ───────────── homepage: seventh category card (Real Case Study) and balanced grid ─────────────
+CAT_GRID_OLD = """    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+      gap: 14px;
+    }"""
+CAT_GRID_NEW = """    .cat-grid {
+      display: flex; flex-wrap: wrap; justify-content: center;  /* last row stays centred */
+      gap: 14px;
+    }
+    .cat-grid .cat-card { flex: 0 0 calc((100% - 42px) / 4); min-width: 0; box-sizing: border-box; }
+    @media (max-width: 900px) { .cat-grid .cat-card { flex-basis: calc((100% - 28px) / 3); } }
+    @media (max-width: 600px) { .cat-grid .cat-card { flex-basis: calc((100% - 14px) / 2); } }"""
+CAT_CS_CSS = """
+    .cat-card[data-c="cs"] { border-top: 2px solid var(--c-cs); }
+    .cat-card[data-c="cs"]:hover { border-color: var(--c-cs); }
+    .cat-card[data-c="cs"] .cat-icon { background: #2a1308; color: var(--c-cs); }
+    .cat-card[data-c="cs"] .cat-count { color: var(--c-cs); }
+"""
+CAT_CS_CARD = """      <a href="/categories/real-case-study.html" class="cat-card" data-c="cs">
+        <div class="cat-icon">📖</div>
+        <div class="cat-name">Real Case Study</div>
+        <div class="cat-count">0 articles</div>
+      </a>
+"""
+
+
+def ensure_home_case_study_card(page):
+    """Seven category cards (adds Real Case Study), retitled heading and a balanced grid. Idempotent."""
+    page = ensure_home_case_study_style(page)
+    page = page.replace("Six disciplines. One goal.", "Seven topics. One goal.")
+    if CAT_GRID_OLD in page:
+        page = page.replace(CAT_GRID_OLD, CAT_GRID_NEW, 1)
+    if '.cat-card[data-c="cs"]' not in page:
+        page = re.sub(r'(    \.cat-card\[data-c="oe"\] \.cat-count\s*\{[^}]*\}\n)', lambda m: m.group(1) + CAT_CS_CSS, page, count=1)
+    if 'data-c="cs">\n        <div class="cat-icon">' not in page:
+        page = re.sub(r'(<a href="/categories/operations-excellence\.html" class="cat-card" data-c="oe">.*?</a>\n)',
+                      lambda m: m.group(1) + CAT_CS_CARD, page, count=1, flags=re.S)
+    return page
