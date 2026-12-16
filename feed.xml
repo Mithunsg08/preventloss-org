@@ -5,8 +5,16 @@
     <link>https://preventloss.org/</link>
     <description>Free, practical guides for US businesses on loss prevention, inventory management, procurement, internal audit, cost control and operations excellence.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 15 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://preventloss.org/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Segregation of Duties in Inventory &amp; Purchasing</title>
+      <link>https://preventloss.org/articles/segregation-of-duties-inventory-purchasing-examples.html</link>
+      <guid isPermaLink="true">https://preventloss.org/articles/segregation-of-duties-inventory-purchasing-examples.html</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Internal Audit</category>
+      <description>Master segregation of duties in inventory and purchasing with practical examples, compensating controls for lean teams, and audit testing strategies.</description>
+    </item>
     <item>
       <title>FEFO vs FIFO in Warehouse Operations: Choosing the Right Method</title>
       <link>https://preventloss.org/articles/fefo-vs-fifo-in-warehouse-operations.html</link>
@@ -238,14 +246,6 @@
       <pubDate>Thu, 18 Jun 2026 00:00:00 +0000</pubDate>
       <category>Operations Excellence</category>
       <description>Operations excellence explained in plain language — what it actually means, why businesses pursue it, real examples across industries, and the practical…</description>
-    </item>
-    <item>
-      <title>Loss Prevention KPIs: The Metrics That Actually Tell You What's Happening</title>
-      <link>https://preventloss.org/articles/loss-prevention-kpis.html</link>
-      <guid isPermaLink="true">https://preventloss.org/articles/loss-prevention-kpis.html</guid>
-      <pubDate>Thu, 18 Jun 2026 00:00:00 +0000</pubDate>
-      <category>Loss Prevention</category>
-      <description>The loss prevention KPIs that matter most — shrink rate, cash variance, exception report metrics, and more.</description>
     </item>
   </channel>
 </rss>

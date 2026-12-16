@@ -41,6 +41,12 @@
       "topic": "FEFO vs FIFO in warehouse operations: when each method matters",
       "slug": "fefo-vs-fifo-in-warehouse-operations",
       "date": "2026-12-15"
+    },
+    {
+      "category": "Internal Audit",
+      "topic": "Segregation of duties in inventory and purchasing: practical examples",
+      "slug": "segregation-of-duties-inventory-purchasing-examples",
+      "date": "2026-12-16"
     }
   ]
 }

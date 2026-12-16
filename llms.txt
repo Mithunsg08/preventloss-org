@@ -51,7 +51,8 @@ Every article names the primary sources it relies on, includes FAQs, and is free
 
 ## Internal Audit
 
-- [Internal Audit hub](https://preventloss.org/categories/internal-audit.html): Internal audit guides: risk-based planning, control testing, fraud risk assessment, evidence, reporting and follow-up for operations teams. (3 articles)
+- [Internal Audit hub](https://preventloss.org/categories/internal-audit.html): Internal audit guides: risk-based planning, control testing, fraud risk assessment, evidence, reporting and follow-up for operations teams. (4 articles)
+- [Segregation of Duties in Inventory & Purchasing](https://preventloss.org/articles/segregation-of-duties-inventory-purchasing-examples.html): Master segregation of duties in inventory and purchasing with practical examples, compensating controls for lean teams, and audit testing strategies.
 - [Introducing OpsReveal: Zero-Data-Retention Audit Engine for Operational Leakage](https://preventloss.org/articles/introducing-opsreveal-audit-tool.html): Detect retail operational leakages in seconds with OpsReveal. Run client-side GRN audits, margin erosion checks, write-off cross-audits, and stock ageing…
 - [Three-Way Matching in Procurement: Stop Vendor Fraud](https://preventloss.org/articles/three-way-matching-procurement-guide.html): Stop overpaying vendor invoices. Learn how to implement three-way matching between Purchase Orders, receiving logs, and invoices to catch procurement fraud.
 - [What Is Internal Audit? A Complete Beginner's Guide (2026)](https://preventloss.org/articles/what-is-internal-audit.html): Internal audit explained from scratch — what it actually is, how it's different from external audit, what internal auditors do, real examples, and how…
