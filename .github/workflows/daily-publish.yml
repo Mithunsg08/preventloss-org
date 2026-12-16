@@ -75,14 +75,7 @@ jobs:
       - name: Skip backup trigger if this slot was already published
         id: guard
         if: github.event_name == 'schedule' || inputs.scheduled
-        run: |
-          recent=$(git log --since='3 hours ago' --grep='^Publish daily editorial article' --format=%H | head -1)
-          if [ -n "$recent" ]; then
-            echo "A slot was already published in the last 3 hours; skipping this backup trigger."
-            echo "skip=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "skip=false" >> "$GITHUB_OUTPUT"
-          fi
+        run: python3 scripts/slot_guard.py
 
       - name: Generate, quality-check and publish one article
         if: steps.guard.outputs.skip != 'true'
