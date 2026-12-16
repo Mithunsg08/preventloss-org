@@ -2,13 +2,21 @@ name: Daily PreventLoss Editorial Publishing
 
 on:
   schedule:
-    # Three articles a day, India Standard Time (UTC+05:30):
+    # Three articles a day, India Standard Time (UTC+05:30).
+    # GitHub can delay or drop scheduled runs (especially exactly on the hour), so each slot has
+    # two backup triggers. A guard step skips a backup if that slot was already published.
     # 6:00 AM IST = 12:30 AM UTC
     - cron: "30 0 * * *"
+    - cron: "53 0 * * *"
+    - cron: "23 1 * * *"
     # 2:30 PM IST = 9:00 AM UTC
     - cron: "0 9 * * *"
+    - cron: "23 9 * * *"
+    - cron: "53 9 * * *"
     # 8:30 PM IST = 3:00 PM UTC
     - cron: "0 15 * * *"
+    - cron: "23 15 * * *"
+    - cron: "53 15 * * *"
   workflow_dispatch:
   pull_request:
     paths:
@@ -59,7 +67,20 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Skip backup trigger if this slot was already published
+        id: guard
+        if: github.event_name == 'schedule'
+        run: |
+          recent=$(git log --since='3 hours ago' --grep='^Publish daily editorial article' --format=%H | head -1)
+          if [ -n "$recent" ]; then
+            echo "A slot was already published in the last 3 hours; skipping this backup trigger."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Generate, quality-check and publish one article
+        if: steps.guard.outputs.skip != 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: gemini-3.5-flash-lite
@@ -79,10 +100,13 @@ jobs:
 
       - name: Commit and push published article
         id: commit
+        if: steps.guard.outputs.skip != 'true'
         run: |
           git config user.name "PreventLoss Editorial Bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add articles sitemap.xml editorial/published.json
+          # Stage everything the publisher changed (article, homepage, articles page, category pages,
+          # sitemap, feed, llms.txt, published.json). The runner starts from a clean checkout.
+          git add -A
           if git diff --cached --quiet; then
             echo "No publishable article was created. Nothing to commit."
             echo "published=false" >> "$GITHUB_OUTPUT"
