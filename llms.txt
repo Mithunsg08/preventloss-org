@@ -59,7 +59,8 @@ Every article names the primary sources it relies on, includes FAQs, and is free
 
 ## Cost Control
 
-- [Cost Control hub](https://preventloss.org/categories/cost-control.html): Cost control guides: budgeting, variance analysis, margin protection, cost to serve and practical ways to cut waste without hurting service. (4 articles)
+- [Cost Control hub](https://preventloss.org/categories/cost-control.html): Cost control guides: budgeting, variance analysis, margin protection, cost to serve and practical ways to cut waste without hurting service. (5 articles)
+- [How to Calculate and Investigate Product Margin Erosion](https://preventloss.org/articles/how-to-calculate-and-investigate-product-margin-erosion.html): Learn how to calculate product margin erosion, investigate hidden costs like freight and returns, and protect your profitability using strict controls.
 - [Work Order & Procurement Leakage: Stop Operational Scams](https://preventloss.org/articles/work-order-procurement-leakage-operational-scams.html): Broken procurement and work order workflows quietly drain company cash. Discover how phantom invoices, padded labor, and vendor leakage happen and how to stop them.
 - [Cost Control KPIs: The Metrics That Actually Track Profitability (2026)](https://preventloss.org/articles/cost-control-kpis.html): The cost control KPIs that matter most — gross margin, labor cost %, carrying cost, budget variance, and more.
 - [Cost Control in Retail: Strategies to Improve Profitability (2026)](https://preventloss.org/articles/cost-control-in-retail.html): Practical cost control strategies for retail businesses — gross margin, inventory carrying cost, labor cost percentage, and shrinkage formulas with worked…
