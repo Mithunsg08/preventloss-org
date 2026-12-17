@@ -13,6 +13,7 @@
 }
 @media (max-width:640px){:root{--nav:60px;--gut:22px}}
 @media (min-width:641px) and (max-width:1023px){:root{--gut:40px}}
+[hidden]{display:none!important}
 *{box-sizing:border-box}html,body{margin:0}html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav) + 24px);-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--ink);font-family:var(--font-text);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 img,svg{max-width:100%}a{color:inherit}

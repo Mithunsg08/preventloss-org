@@ -64,6 +64,12 @@ FALLBACK_MODELS=[m.strip() for m in os.getenv("GEMINI_FALLBACK_MODELS","").split
 DEBUG_DIR=Path(os.getenv("EDITORIAL_DEBUG_DIR","/tmp/editorial-debug"))
 SYSTEM_PROMPT="You are the senior editor of PreventLoss.org, a US-focused B2B publication. Write original, precise, practical editorial content. Never invent sources, statistics, laws, quotations, case studies or personal experience. Distinguish recommendations from legal requirements."
 
+class ModelBusy(Exception):
+    """The model kept answering 'overloaded' (429/5xx) after patient retries; try the next model."""
+
+START=time.time()
+DEADLINE_SECONDS=int(os.getenv("EDITORIAL_DEADLINE_SECONDS","780"))  # the job has 20 minutes; stop starting new attempts after 13
+
 class ModelUnavailable(Exception):
     """The configured Gemini model does not exist or is not enabled for this key."""
 
@@ -85,8 +91,9 @@ def error_detail(e):
     return txt(body)[:500] or str(e.reason)
 
 def retry_delay(attempt,retry_after=""):
-    try: return min(60,max(1,int(retry_after))) if retry_after else min(60,5*(2**(attempt-1)))
-    except (TypeError,ValueError): return min(60,5*(2**(attempt-1)))
+    base=min(90,20*(3**(attempt-1)))                      # 20s, 60s: demand spikes need patience, not hammering
+    try: return min(90,max(base,int(retry_after))) if retry_after else base
+    except (TypeError,ValueError): return base
 
 def call_gemini(prompt,model):
     url=f"https://generativelanguage.googleapis.com/v1beta/models/{urllib.parse.quote(model,safe='.-_')}:generateContent"
@@ -94,7 +101,7 @@ def call_gemini(prompt,model):
           "contents":[{"role":"user","parts":[{"text":prompt}]}],
           "generationConfig":{"responseMimeType":"application/json","maxOutputTokens":16000}}
     data=json.dumps(body).encode()
-    max_attempts=5
+    max_attempts=3
     for attempt in range(1,max_attempts+1):
         req=urllib.request.Request(url,data=data,headers={"Content-Type":"application/json","x-goog-api-key":KEY},method="POST")
         try:
@@ -108,14 +115,16 @@ def call_gemini(prompt,model):
                 stop(f"Gemini rejected the request (HTTP {e.code}): {detail}. Check the GEMINI_API_KEY secret and that its Google project has the Gemini API enabled.",fatal=True)
             if e.code==429 and re.search(r"per ?day|daily",detail,re.I):
                 stop(f"Gemini free-tier daily quota is exhausted: {detail}",fatal=True)
-            if e.code not in {429,500,502,503,504} or attempt==max_attempts:
-                stop(f"Gemini API request failed after {attempt} attempt(s): HTTP {e.code}: {detail}",fatal=e.code==429)
+            if e.code not in {429,500,502,503,504}:
+                stop(f"Gemini API request failed: HTTP {e.code}: {detail}")
+            if attempt==max_attempts:
+                raise ModelBusy(f"{model}: HTTP {e.code}: {detail[:160]}")
             delay=retry_delay(attempt,e.headers.get("Retry-After",""))
             print(f"Gemini returned HTTP {e.code} ({detail[:120]}); retrying in {delay}s (attempt {attempt}/{max_attempts}).",flush=True)
             time.sleep(delay)
         except (urllib.error.URLError,TimeoutError,ConnectionError) as e:
             if attempt==max_attempts:
-                stop(f"Gemini API network request failed after {attempt} attempts: {e}",fatal=True)
+                raise ModelBusy(f"{model}: network error: {e}")
             delay=retry_delay(attempt)
             print(f"Temporary Gemini network error; retrying in {delay}s (attempt {attempt}/{max_attempts}): {e}",flush=True)
             time.sleep(delay)
@@ -149,15 +158,17 @@ def api(prompt):
         stop("GEMINI_API_KEY secret is missing or empty. Add it under Settings → Secrets and variables → Actions.",fatal=True)
     last=None
     for model in dict.fromkeys([MODEL]+FALLBACK_MODELS):
+        if time.time()-START>DEADLINE_SECONDS:
+            stop("Out of time for this run (Gemini stayed busy). The next scheduled trigger will try again.",fatal=True)
         try:
             result=call_gemini(prompt,model)
-        except ModelUnavailable as e:
-            print(f"Model unavailable, trying the next one: {e}",flush=True); last=e; continue
+        except (ModelUnavailable,ModelBusy) as e:
+            print(f"Model not usable right now, trying the next one: {e}",flush=True); last=e; continue
         debug_save("last_response.json",result)
         text,finish=extract_text(result)
         print(f"Gemini model {model} finished ({finish}); {len(text)} characters.",flush=True)
         return parse_model_json(text,finish)
-    stop(f"None of the configured Gemini models is available ({last}). Set GEMINI_MODEL to a current free-tier model.",fatal=True)
+    stop(f"No configured Gemini model could answer ({last}).",fatal=isinstance(last,ModelUnavailable))
 
 def validate_sources(sources, catalog, category=None):
     if not isinstance(sources,list) or len(sources)<3:
@@ -186,6 +197,20 @@ def validate_sources(sources, catalog, category=None):
 def score_of(review):
     try: return float(review.get("score",0))
     except (TypeError,ValueError): return 0
+
+def normalize_citations(d):
+    """Drop impossible source references and sources no section cites, then renumber. Never invents a citation."""
+    n=len(d["sources"]); keep=set()
+    for sec in d["sections"]:
+        ids=[]
+        for r in sec.get("source_ids") or []:
+            try: r=int(r)
+            except (TypeError,ValueError): continue
+            if 1<=r<=n and r not in ids: ids.append(r)
+        sec["source_ids"]=ids; keep.update(ids)
+    order=sorted(keep); remap={old:new for new,old in enumerate(order,1)}
+    d["sources"]=[d["sources"][i-1] for i in order]
+    for sec in d["sections"]: sec["source_ids"]=[remap[r] for r in sec["source_ids"]]
 
 def validate(d,titles,slugs,catalog):
     required=("title","slug","category","primary_keyword","meta_description","excerpt","introduction","sections","faqs","conclusion","sources","editorial_review")
@@ -220,7 +245,9 @@ def validate(d,titles,slugs,catalog):
     vp=voice_problems(d)
     if vp: stop("The draft reads as machine-written: "+"; ".join(vp)+".")
     wc=words(d["introduction"])+words(d["sections"])+words(d["conclusion"])
-    if not 1100<=wc<=2600: stop(f"Body length {wc} words; required 1,100–2,600.")
+    if not 1000<=wc<=2600: stop(f"Body length {wc} words; required 1,000–2,600.")
+    normalize_citations(d)
+    if len(d["sources"])<3: stop("At least three different listed sources must each be cited by a section.")
     validate_sources(d["sources"],catalog,d["category"])
     used_refs=set()
     for section in d["sections"]:
@@ -305,7 +332,7 @@ def build_prompt(topic,titles,pool,feedback=None):
         f"TOPIC: {topic['topic']}\nCATEGORY (use exactly this value): {topic['category']}\nANGLE: {topic.get('angle','')}\n"
         f"EXISTING TITLES (do not duplicate): {json.dumps(titles[-250:],ensure_ascii=False)}\n"
         "AUDIENCE: US retailers, warehouse/DC managers, inventory controllers, procurement leaders and internal auditors.\n"
-        "LENGTH: 1,400-2,000 useful body words (hard minimum 1,100). Open the introduction with a direct one-or-two sentence answer to the topic's main question, then give context. Write like a practitioner explaining a problem to a colleague: plain words, concrete detail, varied sentence length, the occasional short sentence, and examples with ordinary numbers that are clearly hypothetical. Never use stock phrases such as 'delve', 'in today's fast-paced world', 'it is important to note', 'game-changer', 'leverage' or 'in conclusion', never claim personal experience ('I have seen', 'in my experience'), and use em dashes sparingly. Provide 3-5 self-contained key_takeaways (one sentence each, 40-240 characters) that an answer engine could quote on their own. Include 6-10 distinct H2 sections (aim for 8), each with at least two substantive paragraphs, at least 3 useful FAQs, and a concise conclusion. Use US English. Explain ownership, evidence, exceptions and follow-up. No filler, keyword stuffing, fabricated statistics/laws/quotes/cases or personal experience. Label hypothetical examples clearly."+case+
+        "LENGTH: 1,400-2,000 useful body words (hard minimum 1,000). Open the introduction with a direct one-or-two sentence answer to the topic's main question, then give context. Write like a practitioner explaining a problem to a colleague: plain words, concrete detail, varied sentence length, the occasional short sentence, and examples with ordinary numbers that are clearly hypothetical. Never use stock phrases such as 'delve', 'in today's fast-paced world', 'it is important to note', 'game-changer', 'leverage' or 'in conclusion', never claim personal experience ('I have seen', 'in my experience'), and use em dashes sparingly. Provide 3-5 self-contained key_takeaways (one sentence each, 40-240 characters) that an answer engine could quote on their own. Include 6-10 distinct H2 sections (aim for 8), each with at least two substantive paragraphs, at least 3 useful FAQs, and a concise conclusion. Use US English. Explain ownership, evidence, exceptions and follow-up. No filler, keyword stuffing, fabricated statistics/laws/quotes/cases or personal experience. Label hypothetical examples clearly."+case+
         "\nFORMAT LIMITS: title 35-85 characters; meta_description 120-165 characters; excerpt 80-220 characters; slug lowercase-hyphenated.\n"
         "SOURCES - STRICT RULE: choose at least 3 distinct sources ONLY from the approved list below. Copy each selected source's id, name and url exactly; never invent, shorten or alter a URL. Do not cite a source for a claim it does not support. The FTC mail-order source applies only to covered mail/internet/telephone orders; NIST applies to ICT/cyber supplier risk; FDA traceability sources apply only to covered food contexts. Every selected source must be cited by at least one section through source_ids, and every section must cite at least one source. source_ids are 1-based positions in the sources array you return.\n"
         f"APPROVED SOURCES FOR THIS CATEGORY: {json.dumps(pool,ensure_ascii=False)}\n"

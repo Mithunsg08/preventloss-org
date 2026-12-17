@@ -89,6 +89,10 @@ class SiteTests(unittest.TestCase):
         self.assertIn('class="closing"', again)
         self.assertIn("About this article", again)
 
+    def test_hidden_rows_really_hide(self):
+        css = (ROOT / "assets/css/site.css").read_text(encoding="utf-8")
+        self.assertIn("[hidden]{display:none!important}", css)   # .row sets display:grid, which would otherwise beat the hidden attribute
+
     def test_banner_script_no_longer_opens_popups(self):
         js = (ROOT / "banner.js").read_text(encoding="utf-8")
         for needle in ("setTimeout", "modal", "position:fixed", "bottom"):

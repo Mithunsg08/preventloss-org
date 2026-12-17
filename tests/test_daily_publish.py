@@ -214,6 +214,56 @@ class PipelineTests(unittest.TestCase):
             with self.assertRaises(daily_publish.QualityGateError):
                 daily_publish.validate(article, [], set(), self.catalog)
 
+    def test_bad_source_bookkeeping_is_repaired_not_rejected(self):
+        article = good_article()
+        article["sections"][0]["source_ids"] = [1, 9, "2", 2]        # one impossible, one duplicate
+        article["sections"][1]["source_ids"] = [2]
+        d = daily_publish.validate(article, [], set(), self.catalog)
+        for sec in d["sections"]:
+            self.assertTrue(sec["source_ids"])
+            self.assertTrue(all(1 <= r <= len(d["sources"]) for r in sec["source_ids"]))
+        self.assertEqual(sorted({r for s in d["sections"] for r in s["source_ids"]}), list(range(1, len(d["sources"]) + 1)))
+
+    def test_uncited_sources_are_dropped_and_a_section_without_citations_is_rejected(self):
+        article = good_article()
+        for sec in article["sections"]:
+            sec["source_ids"] = [1, 2]                                # source 3 never cited -> only 2 left -> too few
+        with self.assertRaises(daily_publish.QualityGateError):
+            daily_publish.validate(article, [], set(), self.catalog)
+        article = good_article()
+        article["sections"][0]["source_ids"] = [9]                    # nothing valid left on this section
+        with self.assertRaises(daily_publish.QualityGateError):
+            daily_publish.validate(article, [], set(), self.catalog)
+
+    def test_busy_model_falls_through_to_the_next_model(self):
+        calls = []
+        def fake_call(prompt, model):
+            calls.append(model)
+            if model == "busy-one":
+                raise daily_publish.ModelBusy("HTTP 503 high demand")
+            if model == "gone":
+                raise daily_publish.ModelUnavailable("404")
+            return {"candidates": [{"content": {"parts": [{"text": "{\"ok\": true}"}]}, "finishReason": "STOP"}]}
+        old = (daily_publish.call_gemini, daily_publish.MODEL, daily_publish.FALLBACK_MODELS, daily_publish.KEY)
+        try:
+            daily_publish.call_gemini, daily_publish.MODEL, daily_publish.FALLBACK_MODELS, daily_publish.KEY = fake_call, "busy-one", ["gone", "works"], "k"
+            self.assertEqual(daily_publish.api("x"), {"ok": True})
+        finally:
+            daily_publish.call_gemini, daily_publish.MODEL, daily_publish.FALLBACK_MODELS, daily_publish.KEY = old
+        self.assertEqual(calls, ["busy-one", "gone", "works"])
+
+    def test_all_models_busy_is_a_retryable_failure_not_fatal(self):
+        def fake_call(prompt, model):
+            raise daily_publish.ModelBusy("503")
+        old = (daily_publish.call_gemini, daily_publish.MODEL, daily_publish.FALLBACK_MODELS, daily_publish.KEY)
+        try:
+            daily_publish.call_gemini, daily_publish.MODEL, daily_publish.FALLBACK_MODELS, daily_publish.KEY = fake_call, "a", ["b"], "k"
+            with self.assertRaises(daily_publish.QualityGateError) as ctx:
+                daily_publish.api("x")
+            self.assertFalse(ctx.exception.fatal)
+        finally:
+            daily_publish.call_gemini, daily_publish.MODEL, daily_publish.FALLBACK_MODELS, daily_publish.KEY = old
+
     def test_short_article_is_rejected(self):
         article = good_article()
         article["sections"] = article["sections"][:6]
