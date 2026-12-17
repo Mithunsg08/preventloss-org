@@ -37,17 +37,11 @@ Open the failed run: the **Summary** page lists why nothing was published and ev
 ## Model settings
 `GEMINI_MODEL` (primary) and `GEMINI_FALLBACK_MODELS` (comma-separated, tried only if the primary model is unavailable) are set in `.github/workflows/daily-publish.yml`. Google retires models regularly, so update them if a run reports that no configured model is available.
 
-## What each publish updates
-- `articles/<slug>.html` (the new article), `sitemap.xml`, `editorial/published.json`.
-- `/articles/`: the new card goes first among the standard cards, with the right category colour. The number next to each category pill (and the All pill) is recalculated from the cards on the page.
-- Homepage: the new article goes first in **Recent articles**, which keeps only the newest 10. The **Featured guide** is never touched. The category cards show the same per-category counts.
-- Run `python scripts/daily_publish.py --refresh-pages` to recalculate the counts without publishing.
-
-## SEO and AI-search (GEO) outputs
-Run automatically on every publish (and by hand with `python scripts/seo_enhance.py` / `python scripts/build_discovery.py`):
-- **Metadata:** one canonical host (`https://preventloss.org`), social-preview images (`assets/images/og/`), robots directives that allow large previews, Open Graph/Twitter tags, theme colour and icons.
-- **Structured data:** Article (image, publisher logo, citations, speakable), BreadcrumbList, FAQPage; CollectionPage + ItemList on category pages.
-- **Category pages:** `categories/<slug>.html`, regenerated from the articles page after each publish and listed in the sitemap.
-- **Machine-readable discovery:** `feed.xml` (30 newest articles), `llms.txt` (site guide for AI crawlers), `robots.txt` that welcomes search and AI crawlers.
-- **New articles also get:** a "Key takeaways" box (answer-first, quotable), related articles from the same category, and a category link in the breadcrumb.
-To stop AI *training* crawlers while staying visible in AI search, remove `GPTBot`, `ClaudeBot`, `Google-Extended` and `Applebot-Extended` from the allow group in `robots.txt`.
+## How the site is built
+- **Content:** `content/articles.json` lists every article; `content/articles/<slug>.json` holds the body of each automated article; `content/pages/` holds the privacy and terms text.
+- **Generator:** `python scripts/sitegen.py` renders the homepage, articles page, topic pages, About, legal pages, 404, new article pages, `feed.xml`, `llms.txt` and `sitemap.xml` from that content. It runs on every publish and is safe to run by hand.
+- **Design:** `assets/css/site.css` and `assets/js/site.js` (taste-skill palette: bone, chocolate and one green; Newsreader and Hanken Grotesk). The 45 hand-made articles keep their own content and components and get the shared header, footer and colours from `assets/css/legacy.css` via `scripts/legacy.py`.
+- **Per publish:** the new article page, the article list, the topic page, the homepage (newest 10 in "The latest guides"; the featured guide stays), feed, `llms.txt`, sitemap and `editorial/published.json` change together, or nothing changes.
+- **Voice checks:** a draft is rejected and rewritten if it uses stock AI phrases ("delve", "in today's fast-paced world", "it is important to note"...), claims personal experience, or overuses em dashes.
+- **Search and AI answers:** canonical host `https://preventloss.org`, social images in `assets/images/og/`, Article / FAQ / Breadcrumb schema, "Key takeaways" and citations on new articles, `robots.txt` that welcomes search and AI crawlers.
+To block AI *training* crawlers while staying visible in AI search, remove `GPTBot`, `ClaudeBot`, `Google-Extended` and `Applebot-Extended` from the allow group in `robots.txt`.

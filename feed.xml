@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>PreventLoss.org - Latest articles</title>
+    <title>PreventLoss.org - latest articles</title>
     <link>https://preventloss.org/</link>
-    <description>Free, practical guides for US businesses on loss prevention, inventory management, procurement, internal audit, cost control and operations excellence.</description>
+    <description>Practical loss prevention, inventory, procurement, audit and cost control guides.</description>
     <language>en-us</language>
     <lastBuildDate>Wed, 16 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://preventloss.org/feed.xml" rel="self" type="application/rss+xml" />
@@ -48,7 +48,7 @@
       <description>Detect retail operational leakages in seconds with OpsReveal. Run client-side GRN audits, margin erosion checks, write-off cross-audits, and stock ageing…</description>
     </item>
     <item>
-      <title>Scrap &amp; Waste Theft Prevention: Stop Raw Material Loss</title>
+      <title>Scrap &amp; Waste Theft in Manufacturing: Stopping Raw Material Diversion</title>
       <link>https://preventloss.org/articles/preventing-scrap-and-waste-theft.html</link>
       <guid isPermaLink="true">https://preventloss.org/articles/preventing-scrap-and-waste-theft.html</guid>
       <pubDate>Mon, 17 Aug 2026 00:00:00 +0000</pubDate>
@@ -56,7 +56,7 @@
       <description>Are your scrap and write-off logs hiding internal theft? Discover how to track material yield, audit scrap bins, and prevent raw material theft in production.</description>
     </item>
     <item>
-      <title>Work Order Fraud: Stop Maintenance &amp; Contractor Leakage</title>
+      <title>Work Order Fraud &amp; Field Service Leakage: Stopping Maintenance Overbilling</title>
       <link>https://preventloss.org/articles/work-order-fraud-prevention.html</link>
       <guid isPermaLink="true">https://preventloss.org/articles/work-order-fraud-prevention.html</guid>
       <pubDate>Sat, 15 Aug 2026 00:00:00 +0000</pubDate>
@@ -64,7 +64,7 @@
       <description>Is contractor overbilling draining your maintenance budget? Learn how work order fraud happens, key audit red flags, and how to verify field service labor hours.</description>
     </item>
     <item>
-      <title>Work Order &amp; Procurement Leakage: Stop Operational Scams</title>
+      <title>Work Order &amp; Procurement Leakage: How Invisible Operational Scams Drain Profitability</title>
       <link>https://preventloss.org/articles/work-order-procurement-leakage-operational-scams.html</link>
       <guid isPermaLink="true">https://preventloss.org/articles/work-order-procurement-leakage-operational-scams.html</guid>
       <pubDate>Fri, 14 Aug 2026 00:00:00 +0000</pubDate>
@@ -72,7 +72,7 @@
       <description>Broken procurement and work order workflows quietly drain company cash. Discover how phantom invoices, padded labor, and vendor leakage happen and how to stop them.</description>
     </item>
     <item>
-      <title>Three-Way Matching in Procurement: Stop Vendor Fraud</title>
+      <title>Three-Way Matching in Procurement: The Complete Audit &amp; Implementation Guide</title>
       <link>https://preventloss.org/articles/three-way-matching-procurement-guide.html</link>
       <guid isPermaLink="true">https://preventloss.org/articles/three-way-matching-procurement-guide.html</guid>
       <pubDate>Fri, 14 Aug 2026 00:00:00 +0000</pubDate>
@@ -80,7 +80,7 @@
       <description>Stop overpaying vendor invoices. Learn how to implement three-way matching between Purchase Orders, receiving logs, and invoices to catch procurement fraud.</description>
     </item>
     <item>
-      <title>The $1 Unit Cost Trap: How Micro Variances Destroy Profit Margins</title>
+      <title>The $1 Unit Cost Trap: How Micro Purchase Price Variances Destroy Profit Margins</title>
       <link>https://preventloss.org/articles/dollar-one-unit-cost-procurement-margin-loss.html</link>
       <guid isPermaLink="true">https://preventloss.org/articles/dollar-one-unit-cost-procurement-margin-loss.html</guid>
       <pubDate>Thu, 13 Aug 2026 00:00:00 +0000</pubDate>
@@ -88,7 +88,7 @@
       <description>Discover how an unexamined $1 per unit procurement variance multiplies across volume to destroy gross margins, inflate carrying costs, and generate silent…</description>
     </item>
     <item>
-      <title>Retail Backroom Security: Prevent Dock &amp; Vendor Theft</title>
+      <title>Retail Backroom Security: Vendor Receiving and Dock Theft Controls</title>
       <link>https://preventloss.org/articles/retail-backroom-security-controls.html</link>
       <guid isPermaLink="true">https://preventloss.org/articles/retail-backroom-security-controls.html</guid>
       <pubDate>Fri, 31 Jul 2026 00:00:00 +0000</pubDate>
@@ -96,7 +96,7 @@
       <description>Inventory loss often happens before stock reaches the floor. Learn standard operating procedures for vendor receiving, backdoor security, and trash audit checks.</description>
     </item>
     <item>
-      <title>Retail Cash Handling Procedures: Stop Register Shortages</title>
+      <title>Retail Cash Handling Procedures: A Step-by-Step Guide to Stopping Register Shortages</title>
       <link>https://preventloss.org/articles/retail-cash-handling-procedures.html</link>
       <guid isPermaLink="true">https://preventloss.org/articles/retail-cash-handling-procedures.html</guid>
       <pubDate>Thu, 30 Jul 2026 00:00:00 +0000</pubDate>
@@ -104,7 +104,7 @@
       <description>Eliminate register till variances and cashier skimming. Discover standard retail cash handling procedures, till audit checklists, and register balance controls.</description>
     </item>
     <item>
-      <title>Retail Return Fraud: 6 Common Scams &amp; How to Stop Them</title>
+      <title>Retail Return Fraud: 6 Common Scams and How to Stop Them</title>
       <link>https://preventloss.org/articles/retail-return-fraud-prevention.html</link>
       <guid isPermaLink="true">https://preventloss.org/articles/retail-return-fraud-prevention.html</guid>
       <pubDate>Wed, 29 Jul 2026 00:00:00 +0000</pubDate>
@@ -112,7 +112,7 @@
       <description>Stop letting fake returns and receipt fraud drain your store's profits. Learn the most common retail return scams and how to enforce bulletproof return policies.</description>
     </item>
     <item>
-      <title>Fitting Room Theft Prevention: Best Clothing Store Policies</title>
+      <title>Fitting Room Theft Prevention: Best Operational Policies for Clothing Stores</title>
       <link>https://preventloss.org/articles/fitting-room-theft-prevention.html</link>
       <guid isPermaLink="true">https://preventloss.org/articles/fitting-room-theft-prevention.html</guid>
       <pubDate>Tue, 28 Jul 2026 00:00:00 +0000</pubDate>
@@ -120,7 +120,7 @@
       <description>Fitting rooms are major blind spots for retail theft. Learn how to implement fitting room count policies, attendant protocols, and smart EAS tags to stop…</description>
     </item>
     <item>
-      <title>Self-Checkout Theft: 5 Schemes &amp; How to Stop Them</title>
+      <title>Self-Checkout Theft: 5 Common Schemes and How Retailers Stop Them</title>
       <link>https://preventloss.org/articles/self-checkout-theft.html</link>
       <guid isPermaLink="true">https://preventloss.org/articles/self-checkout-theft.html</guid>
       <pubDate>Mon, 27 Jul 2026 00:00:00 +0000</pubDate>
@@ -128,7 +128,7 @@
       <description>Self-checkout lanes are a major source of retail shrink. Learn the 5 most common self-checkout theft schemes and how smart video analytics prevent loss.</description>
     </item>
     <item>
-      <title>Why Locking Up Retail Merchandise Is Backfiring on Stores (2026)</title>
+      <title>The Death of the Open Aisle: Why Retailers Are Locking Everything Up — and How It's Backfiring</title>
       <link>https://preventloss.org/articles/retail-shoplifting-crisis-locking-merchandise.html</link>
       <guid isPermaLink="true">https://preventloss.org/articles/retail-shoplifting-crisis-locking-merchandise.html</guid>
       <pubDate>Tue, 14 Jul 2026 00:00:00 +0000</pubDate>
@@ -136,7 +136,7 @@
       <description>Retailers are putting everything behind plexiglass to fight theft—but it's destroying sales.</description>
     </item>
     <item>
-      <title>Retail Store Layout for Loss Prevention: Design to Stop Theft (2026)</title>
+      <title>Retail Store Layout for Loss Prevention: Design to Stop Theft</title>
       <link>https://preventloss.org/articles/retail-store-layout-loss-prevention.html</link>
       <guid isPermaLink="true">https://preventloss.org/articles/retail-store-layout-loss-prevention.html</guid>
       <pubDate>Mon, 06 Jul 2026 00:00:00 +0000</pubDate>
@@ -144,7 +144,7 @@
       <description>Can your store's design invite shoplifting? Discover how to optimize your retail store layout for loss prevention, eliminate blind spots, and deter external theft.</description>
     </item>
     <item>
-      <title>Cycle Counting vs Physical Inventory Count: Which Wins? (+ Transition Plan)</title>
+      <title>Cycle Counting vs. Wall-to-Wall Physical Counts: Which Inventory Audit System Actually Wins?</title>
       <link>https://preventloss.org/articles/cycle-counting-vs-physical-inventory-count.html</link>
       <guid isPermaLink="true">https://preventloss.org/articles/cycle-counting-vs-physical-inventory-count.html</guid>
       <pubDate>Sat, 04 Jul 2026 00:00:00 +0000</pubDate>
@@ -152,7 +152,7 @@
       <description>Still shutting down operations for a once-a-year count? There's a better way. See how cycle counting beats wall-to-wall physical inventory on accuracy, cost…</description>
     </item>
     <item>
-      <title>Inventory Turnover Ratio: Formula, Free Calculator &amp; Real Examples (2026)</title>
+      <title>Inventory Turnover Ratio: Formula, Free Calculator &amp; Industry Benchmarks (2026)</title>
       <link>https://preventloss.org/articles/inventory-turnover-ratio.html</link>
       <guid isPermaLink="true">https://preventloss.org/articles/inventory-turnover-ratio.html</guid>
       <pubDate>Thu, 02 Jul 2026 00:00:00 +0000</pubDate>
@@ -168,7 +168,7 @@
       <description>Stop managing every SKU the same way. ABC inventory analysis tells you exactly where 80% of your stock value hides — with step-by-step examples, formulas, a…</description>
     </item>
     <item>
-      <title>Loss Prevention Policy Template (Free Download) + How to Write One in 2026</title>
+      <title>Loss Prevention Policy Template (Free Download) + How to Write One That Actually Works</title>
       <link>https://preventloss.org/articles/loss-prevention-policy-template.html</link>
       <guid isPermaLink="true">https://preventloss.org/articles/loss-prevention-policy-template.html</guid>
       <pubDate>Tue, 30 Jun 2026 00:00:00 +0000</pubDate>
@@ -176,15 +176,15 @@
       <description>Free, editable Loss Prevention Policy template (Word doc) — plus the exact 9-section framework US businesses use to cut shrinkage, stop internal theft, and…</description>
     </item>
     <item>
-      <title>Logistics MIS Fraud Case Study: How a 1.35M Billing Error Was Caught and 1.3M Recovered</title>
+      <title>The 1.35M Logistics Billing Leak: What Nobody Was Checking — and How We Got 1.3M Back</title>
       <link>https://preventloss.org/articles/logistics-mis-fraud-case-study.html</link>
       <guid isPermaLink="true">https://preventloss.org/articles/logistics-mis-fraud-case-study.html</guid>
       <pubDate>Sat, 27 Jun 2026 00:00:00 +0000</pubDate>
-      <category>Real Case Study</category>
+      <category>Case Studies</category>
       <description>A real case study: how a logistics team's unchecked MIS billing errors cost a company 1.35M — and how a focused investigation recovered 1.3M through a single…</description>
     </item>
     <item>
-      <title>Employee Theft Prevention: Signs, Causes &amp; Strategies (2026)</title>
+      <title>Employee Theft Prevention: Signs, Causes &amp; Prevention Strategies (2026)</title>
       <link>https://preventloss.org/articles/employee-theft-prevention.html</link>
       <guid isPermaLink="true">https://preventloss.org/articles/employee-theft-prevention.html</guid>
       <pubDate>Wed, 24 Jun 2026 00:00:00 +0000</pubDate>
@@ -200,7 +200,7 @@
       <description>Master cost control in inventory management with proven strategies, essential KPIs, EOQ calculator, ABC analysis, and actionable best practices for US…</description>
     </item>
     <item>
-      <title>Cost Control KPIs: The Metrics That Actually Track Profitability (2026)</title>
+      <title>Cost Control KPIs: The Metrics That Actually Track Profitability</title>
       <link>https://preventloss.org/articles/cost-control-kpis.html</link>
       <guid isPermaLink="true">https://preventloss.org/articles/cost-control-kpis.html</guid>
       <pubDate>Sun, 21 Jun 2026 00:00:00 +0000</pubDate>
@@ -224,7 +224,7 @@
       <description>The best inventory management software for US businesses in 2026 — top free tools, the most affordable paid options, the best overall platforms, and our…</description>
     </item>
     <item>
-      <title>Cost Control in Retail: Strategies to Improve Profitability (2026)</title>
+      <title>Cost Control in Retail: Strategies to Improve Profitability</title>
       <link>https://preventloss.org/articles/cost-control-in-retail.html</link>
       <guid isPermaLink="true">https://preventloss.org/articles/cost-control-in-retail.html</guid>
       <pubDate>Sat, 20 Jun 2026 00:00:00 +0000</pubDate>
@@ -232,7 +232,7 @@
       <description>Practical cost control strategies for retail businesses — gross margin, inventory carrying cost, labor cost percentage, and shrinkage formulas with worked…</description>
     </item>
     <item>
-      <title>Inventory Audit Checklist: Complete Guide (2026)</title>
+      <title>Inventory Audit Checklist: Complete Guide</title>
       <link>https://preventloss.org/articles/inventory-audit-checklist.html</link>
       <guid isPermaLink="true">https://preventloss.org/articles/inventory-audit-checklist.html</guid>
       <pubDate>Fri, 19 Jun 2026 00:00:00 +0000</pubDate>
@@ -240,7 +240,7 @@
       <description>A complete inventory audit checklist covering pre-count prep, count-day procedures, and post-count reconciliation — plus a step-by-step process any business…</description>
     </item>
     <item>
-      <title>What Is Internal Audit? A Complete Beginner's Guide (2026)</title>
+      <title>What Is Internal Audit? A Complete Beginner's Guide</title>
       <link>https://preventloss.org/articles/what-is-internal-audit.html</link>
       <guid isPermaLink="true">https://preventloss.org/articles/what-is-internal-audit.html</guid>
       <pubDate>Thu, 18 Jun 2026 00:00:00 +0000</pubDate>

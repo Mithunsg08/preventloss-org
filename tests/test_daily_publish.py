@@ -162,18 +162,35 @@ class PipelineTests(unittest.TestCase):
         self.assertIn("gao-green-book", prompt)
         self.assertNotIn("gao-inventory", prompt)
 
-    def test_valid_article_passes_gates_and_renders_valid_html(self):
+    def test_valid_article_passes_gates_and_renders_valid_page(self):
+        import sitegen
         d = daily_publish.validate(good_article(), [], set(), self.catalog)
-        page = daily_publish.generate_html(d)
-        daily_publish.check_html(page)
-        self.assertIn('"@type": "FAQPage"', page)
-        self.assertIn("G-45J6FRBJN0", page)
-        self.assertIn("/assets/images/favicon.png", page)
-        self.assertIn("summary_large_image", page)
-        self.assertIn("/assets/images/og/cost-control.png", page)
-        self.assertIn("Key takeaways", page)
-        self.assertIn("/categories/cost-control.html", page)
-        self.assertIn('"citation"', page)
+        meta = daily_publish.article_record(d, {"category": "Cost Control"})
+        arts = sitegen.load_articles() + [meta]
+        page = sitegen.render_article(d, meta, arts, sitegen.counts_of(arts))
+        daily_publish.check_page(page)
+        for needle in ('"@type":"FAQPage"', "G-45J6FRBJN0", "summary_large_image", "/assets/images/og/cost-control.png", "Key takeaways",
+                       "/categories/cost-control.html", '"citation"', 'class="progress"', "Topic by"):
+            self.assertIn(needle, page)
+
+    def test_stock_ai_phrasing_is_rejected_with_a_clear_reason(self):
+        article = good_article()
+        article["introduction"][0] = "In today's fast-paced world, it is important to note that we must delve into controls. " + article["introduction"][0]
+        with self.assertRaises(daily_publish.QualityGateError) as ctx:
+            daily_publish.validate(article, [], set(), self.catalog)
+        self.assertIn("machine-written", ctx.exception.msg)
+
+    def test_invented_personal_experience_is_rejected(self):
+        article = good_article()
+        article["sections"][0]["paragraphs"][0] = "In my experience, this fails every time. " + article["sections"][0]["paragraphs"][0]
+        with self.assertRaises(daily_publish.QualityGateError):
+            daily_publish.validate(article, [], set(), self.catalog)
+
+    def test_too_many_em_dashes_are_rejected(self):
+        article = good_article()
+        article["conclusion"][0] = "One \u2014 two \u2014 three \u2014 four \u2014 five \u2014 six \u2014 seven \u2014 eight \u2014 nine. " + article["conclusion"][0]
+        with self.assertRaises(daily_publish.QualityGateError):
+            daily_publish.validate(article, [], set(), self.catalog)
 
     def test_malformed_faq_is_a_gate_failure_not_a_crash(self):
         article = good_article()
@@ -204,14 +221,6 @@ class PipelineTests(unittest.TestCase):
             s["paragraphs"] = ["too short", "too short"]
         with self.assertRaises(daily_publish.QualityGateError):
             daily_publish.validate(article, [], set(), self.catalog)
-
-
-class SitemapTests(unittest.TestCase):
-    def test_touch_lastmod_changes_only_the_target_entry(self):
-        text = "<url>\n<loc>https://preventloss.org/articles/</loc>\n<lastmod>2026-06-01</lastmod>\n</url>\n<url><loc>https://preventloss.org/</loc><lastmod>2026-06-01</lastmod></url>"
-        out = daily_publish.touch_lastmod(text, "https://preventloss.org/articles/", "2026-12-16")
-        self.assertIn("<loc>https://preventloss.org/articles/</loc>\n<lastmod>2026-12-16</lastmod>", out)
-        self.assertIn("<loc>https://preventloss.org/</loc><lastmod>2026-06-01</lastmod>", out)
 
 
 if __name__ == "__main__":

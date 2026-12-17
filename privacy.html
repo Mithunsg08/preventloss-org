@@ -1,386 +1,54 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-US">
 <head>
-  <meta charset="UTF-8" />
- <!-- GOOGLE Analytics GOES HERE -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-45J6FRBJN0"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-45J6FRBJN0');
-</script>
-  
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <title>Privacy Policy | PreventLoss.org</title>
-  <meta name="description" content="Privacy Policy for PreventLoss.org. Learn how we collect, use, and protect your personal information when you visit our website." />
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-  <meta name="author" content="PreventLoss.org" />
-  <link rel="canonical" href="https://preventloss.org/privacy.html" />
-
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Privacy Policy | PreventLoss.org" />
-  <meta property="og:description" content="Learn how PreventLoss.org collects, uses, and protects your personal information." />
-  <meta property="og:url" content="https://preventloss.org/privacy.html" />
-  <meta property="og:site_name" content="PreventLoss.org" />
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Privacy Policy",
-    "description": "Privacy Policy for PreventLoss.org",
-    "url": "https://preventloss.org/privacy.html",
-    "publisher": {
-      "@type": "Organization",
-      "name": "PreventLoss.org",
-      "url": "https://preventloss.org"
-    }
-  }
-  </script>
-
-  <style>
-    /* ─── Design tokens ────────────────────────── */
-    :root {
-      --bg:          #0f1117;
-      --surface:     #181c27;
-      --surface-2:   #1e2535;
-      --border:      #252a38;
-      --accent:      #2563eb;
-      --accent-lt:   #3b82f6;
-      --accent-glow: #1d4ed840;
-      --text:        #e2e8f0;
-      --muted:       #94a3b8;
-      --heading:     #f8fafc;
-      --success:     #10b981;
-
-      --font-display: 'Georgia', 'Times New Roman', serif;
-      --font-body:    system-ui, -apple-system, 'Segoe UI', sans-serif;
-
-      --r-sm: 6px;
-      --r-md: 12px;
-      --r-lg: 20px;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--font-body);
-      font-size: 16px;
-      line-height: 1.75;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* ─── Nav ───────────────────────────────────── */
-    .site-nav {
-      position: sticky; top: 0; z-index: 100;
-      background: rgba(15,17,23,0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      padding: 0 24px;
-      display: flex; align-items: center; justify-content: space-between;
-      height: 56px;
-    }
-    .site-nav .logo {
-      font-family: var(--font-display);
-      font-size: 1.05rem; font-weight: 700;
-      color: var(--heading); text-decoration: none;
-      letter-spacing: -0.02em;
-    }
-    .site-nav .logo span { color: var(--accent-lt); }
-    .nav-links { display: flex; gap: 24px; list-style: none; }
-    .nav-links a {
-      color: var(--muted); text-decoration: none; font-size: 0.875rem;
-      transition: color 0.2s;
-    }
-    .nav-links a:hover { color: var(--text); }
-
-    /* ─── Layout ────────────────────────────────── */
-    .page-wrap {
-      max-width: 1060px;
-      margin: 0 auto;
-      padding: 0 24px;
-      display: grid;
-      grid-template-columns: 1fr 240px;
-      gap: 56px;
-      align-items: start;
-    }
-    @media (max-width: 800px) {
-      .page-wrap { grid-template-columns: 1fr; }
-      .sidebar { display: none; }
-    }
-
-    /* ─── Page header ───────────────────────────── */
-    .page-header {
-      padding: 52px 0 36px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 40px;
-    }
-    .page-eyebrow {
-      font-size: 0.72rem; font-weight: 700;
-      text-transform: uppercase; letter-spacing: 0.12em;
-      color: var(--muted); margin-bottom: 14px;
-    }
-    .page-header h1 {
-      font-family: var(--font-display);
-      font-size: clamp(1.9rem, 3.5vw, 2.5rem);
-      font-weight: 700;
-      color: var(--heading);
-      letter-spacing: -0.03em;
-      line-height: 1.15;
-      margin-bottom: 16px;
-    }
-    .page-header .meta {
-      display: flex; flex-wrap: wrap; gap: 20px;
-      font-size: 0.82rem; color: var(--muted);
-    }
-
-    /* ─── Last updated banner ───────────────────── */
-    .update-banner {
-      display: flex; align-items: center; gap: 12px;
-      background: #0d1f16;
-      border: 1px solid var(--success);
-      border-radius: var(--r-md);
-      padding: 14px 18px;
-      margin-bottom: 36px;
-      font-size: 0.85rem;
-      color: var(--text);
-    }
-    .update-banner .icon { font-size: 1rem; flex-shrink: 0; }
-    .update-banner strong { color: #34d399; }
-
-    /* ─── Prose ─────────────────────────────────── */
-    .prose h2 {
-      font-family: var(--font-display);
-      font-size: 1.3rem;
-      font-weight: 700;
-      color: var(--heading);
-      letter-spacing: -0.02em;
-      margin: 44px 0 14px;
-      padding-top: 44px;
-      border-top: 1px solid var(--border);
-    }
-    .prose h2:first-of-type {
-      border-top: none;
-      padding-top: 0;
-      margin-top: 0;
-    }
-    .prose h3 {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--heading);
-      margin: 24px 0 8px;
-    }
-    .prose p {
-      margin-bottom: 18px;
-      color: var(--text);
-    }
-    .prose a {
-      color: var(--accent-lt);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-    .prose strong { color: var(--heading); font-weight: 600; }
-    .prose em { color: var(--muted); }
-
-    /* ─── Bullet lists ──────────────────────────── */
-    .prose ul {
-      list-style: none;
-      margin: 12px 0 20px;
-    }
-    .prose ul li {
-      display: flex;
-      gap: 10px;
-      padding: 6px 0;
-      font-size: 0.94rem;
-      color: var(--text);
-      border-bottom: 1px solid var(--border);
-    }
-    .prose ul li:last-child { border-bottom: none; }
-    .prose ul li::before {
-      content: '–';
-      color: var(--accent-lt);
-      flex-shrink: 0;
-      margin-top: 1px;
-    }
-
-    /* ─── Info cards ────────────────────────────── */
-    .info-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--r-md);
-      padding: 20px 22px;
-      margin: 24px 0;
-      font-size: 0.9rem;
-    }
-    .info-card .info-label {
-      font-size: 0.7rem; font-weight: 700;
-      text-transform: uppercase; letter-spacing: 0.1em;
-      color: var(--accent-lt); margin-bottom: 10px;
-    }
-    .info-card p { margin-bottom: 8px; color: var(--muted); }
-    .info-card p:last-child { margin-bottom: 0; }
-    .info-card strong { color: var(--text); }
-
-    /* ─── Contact box ───────────────────────────── */
-    .contact-box {
-      background: linear-gradient(135deg, #0f2040 0%, #181c27 100%);
-      border: 1px solid var(--accent);
-      border-radius: var(--r-lg);
-      padding: 28px;
-      margin-top: 48px;
-      text-align: center;
-    }
-    .contact-box h3 {
-      font-family: var(--font-display);
-      font-size: 1.15rem;
-      color: var(--heading);
-      margin-bottom: 8px;
-    }
-    .contact-box p {
-      font-size: 0.875rem;
-      color: var(--muted);
-      margin-bottom: 16px;
-    }
-    .btn-outline {
-      display: inline-block;
-      border: 1px solid var(--accent);
-      color: var(--accent-lt);
-      font-weight: 700; font-size: 0.875rem;
-      padding: 10px 24px;
-      border-radius: var(--r-sm);
-      text-decoration: none;
-      transition: background 0.2s, color 0.2s;
-    }
-    .btn-outline:hover {
-      background: var(--accent);
-      color: #fff;
-    }
-
-    /* ─── Sidebar ───────────────────────────────── */
-    .sidebar { padding-top: 52px; }
-    .sidebar-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--r-lg);
-      padding: 20px;
-      margin-bottom: 16px;
-      position: sticky;
-      top: 72px;
-    }
-    .sidebar-card h4 {
-      font-size: 0.72rem; font-weight: 700;
-      text-transform: uppercase; letter-spacing: 0.09em;
-      color: var(--muted); margin-bottom: 14px;
-    }
-    .toc-list { list-style: none; }
-    .toc-list li { margin-bottom: 2px; }
-    .toc-list a {
-      font-size: 0.82rem; color: var(--muted);
-      text-decoration: none;
-      display: block; padding: 5px 0 5px 12px;
-      border-left: 2px solid transparent;
-      transition: all 0.15s;
-      line-height: 1.35;
-    }
-    .toc-list a:hover, .toc-list a.active {
-      color: var(--text);
-      border-color: var(--accent-lt);
-    }
-    .sidebar-summary p {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-bottom: 10px;
-      display: flex;
-      gap: 8px;
-      align-items: flex-start;
-    }
-    .sidebar-summary p:last-child { margin-bottom: 0; }
-    .sidebar-summary .bullet {
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      background: var(--success);
-      flex-shrink: 0;
-      margin-top: 6px;
-    }
-
-    /* ─── Footer ────────────────────────────────── */
-    .site-footer {
-      border-top: 1px solid var(--border);
-      margin-top: 80px;
-      padding: 32px 24px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.82rem;
-    }
-    .site-footer a { color: var(--muted); text-decoration: none; }
-    .site-footer a:hover { color: var(--text); }
-  </style>
-<script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "xlrtp9eqdq");
-</script>
-  <meta property="og:image" content="https://preventloss.org/assets/images/og/default.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Privacy Policy | PreventLoss.org — PreventLoss.org" />
-  <meta property="og:locale" content="en_US" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://preventloss.org/assets/images/og/default.png" />
-  <meta name="twitter:image:alt" content="Privacy Policy | PreventLoss.org — PreventLoss.org" />
-  <meta name="twitter:title" content="Privacy Policy | PreventLoss.org" />
-  <meta name="twitter:description" content="Learn how PreventLoss.org collects, uses, and protects your personal information." />
-  <meta name="theme-color" content="#0f1117" />
-  <link rel="icon" type="image/png" href="/assets/images/favicon.png" />
-  <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png" />
-  <link rel="alternate" type="application/rss+xml" title="PreventLoss.org - Latest articles" href="/feed.xml" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Privacy policy | PreventLoss.org</title>
+<meta name="description" content="How PreventLoss.org handles data, cookies and analytics.">
+<link rel="canonical" href="https://preventloss.org/privacy.html">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="theme-color" content="#e5e1d8">
+<meta name="author" content="PreventLoss.org">
+<meta property="og:site_name" content="PreventLoss.org">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Privacy policy | PreventLoss.org">
+<meta property="og:description" content="How PreventLoss.org handles data, cookies and analytics.">
+<meta property="og:url" content="https://preventloss.org/privacy.html">
+<meta property="og:image" content="https://preventloss.org/assets/images/og/default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Privacy policy | PreventLoss.org">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Privacy policy | PreventLoss.org">
+<meta name="twitter:description" content="How PreventLoss.org handles data, cookies and analytics.">
+<meta name="twitter:image" content="https://preventloss.org/assets/images/og/default.png">
+<link rel="icon" type="image/png" href="/assets/images/favicon.png">
+<link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="PreventLoss.org - latest articles" href="/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css?v=683a3a2d">
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://preventloss.org/"},{"@type":"ListItem","position":2,"name":"Privacy policy","item":"https://preventloss.org/privacy.html"}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-45J6FRBJN0"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-45J6FRBJN0");</script><script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","xlrtp9eqdq");</script>
 </head>
 <body>
-
-  <!-- ─── NAV ──────────────────────────────────── -->
-  <nav class="site-nav" aria-label="Site navigation">
-    <a href="/" class="logo">Prevent<span>Loss</span>.org</a>
-    <ul class="nav-links">
-      <li><a href="/articles/">Articles</a></li>
-      <li><a href="/about.html">About</a></li>
-    <li><a href="mailto:contact@preventloss.org">Contact</a></li>
-    </ul>
-  </nav>
-
-  <!-- ─── PAGE WRAP ────────────────────────────── -->
-  <div class="page-wrap">
-
-    <!-- ══════════════════════════════
-         MAIN CONTENT
-    ══════════════════════════════ -->
-    <main id="main-content">
-
-      <header class="page-header">
-        <div class="page-eyebrow">Legal</div>
-        <h1>Privacy Policy</h1>
-        <div class="meta">
-          <span>🗓 Effective date: January 1, 2026</span>
-          <span>📝 Last updated: June 1, 2026</span>
-        </div>
-      </header>
-
-      <div class="update-banner">
-        <span class="icon">✅</span>
-        <span>This policy was last reviewed on <strong>June 1, 2026</strong>. We will notify users of any material changes by updating the date above and, where appropriate, by email.</span>
-      </div>
-
-      <article class="prose">
-
-        <!-- 1 -->
-        <section id="introduction">
-          <h2>1. Introduction</h2>
+<header class="nav"><div class="wrap nav__bar">
+<a class="skip-link" href="#top">Skip to content</a>
+<a class="nav__logo" href="/"><span class="mark" aria-hidden="true"></span>PreventLoss.org</a>
+<nav class="nav__links" aria-label="Main">
+<div class="nav__item"><a class="nav__link" href="/articles/">Articles</a></div>
+<div class="nav__item"><a class="nav__link" href="/articles/">Topics</a><div class="nav__menu"><div class="wrap"><div class="cols"><a href="/categories/loss-prevention.html">Loss Prevention<span>Theft, fraud and shrink: how losses happen and the controls that stop them.</span></a><a href="/categories/inventory-management.html">Inventory Management<span>Counts, accuracy and stock records that match what is on the shelf.</span></a><a href="/categories/procurement.html">Procurement<span>Buying controls, vendor fraud and paying only for what arrived.</span></a><a href="/categories/internal-audit.html">Internal Audit<span>Testing controls, finding leakage and closing findings for good.</span></a><a href="/categories/cost-control.html">Cost Control<span>Budgets, variances and margin you can defend.</span></a><a href="/categories/operations-excellence.html">Operations Excellence<span>Standard work, safe sites and improvement that sticks.</span></a><a href="/categories/real-case-study.html">Case Studies<span>Worked scenarios from the first signal to the fix.</span></a></div></div></div></div>
+<div class="nav__item"><a class="nav__link" href="/about.html">About</a></div>
+<div class="nav__item"><a class="nav__link" href="mailto:contact@preventloss.org">Contact</a></div>
+</nav>
+<a class="btn btn--primary" href="/articles/">Read the latest</a>
+<button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+</div></header>
+<main id="top">
+<section class="page-head"><div class="wrap" data-enter><h1>Privacy policy</h1></div></section><section><div class="wrap"><div class="legal"><p><strong>Effective date:</strong> January 1, 2026. <strong>Last updated:</strong> June 1, 2026.</p>
+<h2>1. Introduction</h2>
           <p>
             Welcome to <strong>PreventLoss.org</strong> ("we," "us," or "our"). We are committed to protecting your privacy and being transparent about how we collect, use, and share information when you visit our website at <a href="https://preventloss.org">preventloss.org</a> (the "Site").
           </p>
@@ -390,13 +58,8 @@
           <p>
             If you have questions or concerns about this policy, please contact us at <a href="mailto:privacy@preventloss.org">privacy@preventloss.org</a>.
           </p>
-        </section>
-
-        <!-- 2 -->
-        <section id="information-we-collect">
           <h2>2. Information We Collect</h2>
           <p>We collect information in the following ways:</p>
-
           <h3>2.1 Information You Provide Directly</h3>
           <p>
             When you interact with us — for example, by subscribing to our newsletter, submitting a contact form, or creating an account — we may collect:
@@ -407,7 +70,6 @@
             <li>Any message or content you submit to us</li>
             <li>Your business name or industry (if provided voluntarily)</li>
           </ul>
-
           <h3>2.2 Information Collected Automatically</h3>
           <p>
             When you visit the Site, we and our third-party service providers automatically collect certain technical information, including:
@@ -423,15 +85,10 @@
           <p>
             This information is collected through <strong>cookies, web beacons, and similar tracking technologies</strong>. See Section 5 for more detail on cookies.
           </p>
-
           <h3>2.3 Information from Third Parties</h3>
           <p>
             We may receive information about you from third-party services we use, such as analytics platforms, email marketing providers, or advertising networks. This information is used only in accordance with this policy and the terms of those services.
           </p>
-        </section>
-
-        <!-- 3 -->
-        <section id="how-we-use-your-information">
           <h2>3. How We Use Your Information</h2>
           <p>We use the information we collect for the following purposes:</p>
           <ul>
@@ -444,10 +101,6 @@
           <p>
             We do <strong>not</strong> sell your personal information to third parties. We do not use your personal data for automated decision-making or profiling in ways that produce legal or similarly significant effects.
           </p>
-        </section>
-
-        <!-- 4 -->
-        <section id="legal-basis">
           <h2>4. Legal Basis for Processing (EEA / UK Visitors)</h2>
           <p>
             If you are located in the European Economic Area (EEA) or the United Kingdom, our legal basis for processing your personal data depends on the data and context:
@@ -458,30 +111,20 @@
             <li><strong>Contract</strong> — fulfilling any service agreement or transaction you enter with us.</li>
             <li><strong>Legal obligation</strong> — complying with applicable laws.</li>
           </ul>
-        </section>
-
-        <!-- 5 -->
-        <section id="cookies">
           <h2>5. Cookies and Tracking Technologies</h2>
           <p>
             We use cookies and similar technologies to enhance your experience, understand how the Site is used, and — where applicable — deliver relevant content. Here is an overview of the types we use:
           </p>
-
-          <div class="info-card">
-            <div class="info-label">🍪 Cookie Types We Use</div>
+          <div>
+            <div>🍪 Cookie Types We Use</div>
             <p><strong>Essential cookies</strong> — Required for the Site to function. These cannot be disabled.</p>
             <p><strong>Analytics cookies</strong> — Help us understand how visitors navigate the Site (e.g., Google Analytics). These are only set with your consent where required by law.</p>
             <p><strong>Preference cookies</strong> — Remember settings like your preferred display mode or dismissed banners.</p>
             <p><strong>Marketing cookies</strong> — Used to deliver relevant advertisements. Only applied where you have given consent.</p>
           </div>
-
           <p>
             You can control or disable cookies through your browser settings at any time. Note that disabling certain cookies may affect Site functionality. You can also opt out of Google Analytics tracking by using the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">Google Analytics Opt-out Browser Add-on</a>.
           </p>
-        </section>
-
-        <!-- 6 -->
-        <section id="data-sharing">
           <h2>6. How We Share Your Information</h2>
           <p>We do not sell, rent, or trade your personal information. We may share your data only in the following limited circumstances:</p>
           <ul>
@@ -489,10 +132,6 @@
             <li><strong>Legal requirements</strong> — We may disclose information if required to do so by law, court order, or governmental authority, or if we believe disclosure is necessary to protect our rights, your safety, or the safety of others.</li>
             <li><strong>Business transfers</strong> — In the event of a merger, acquisition, or sale of assets, your information may be transferred. We will notify you via email and/or prominent notice on the Site if this occurs.</li>
           </ul>
-        </section>
-
-        <!-- 7 -->
-        <section id="data-retention">
           <h2>7. Data Retention</h2>
           <p>
             We retain personal data only for as long as necessary to fulfill the purposes described in this policy, or as required by law. Specifically:
@@ -506,10 +145,6 @@
           <p>
             When data is no longer needed, we securely delete or anonymize it.
           </p>
-        </section>
-
-        <!-- 8 -->
-        <section id="your-rights">
           <h2>8. Your Privacy Rights</h2>
           <p>
             Depending on your location, you may have the following rights regarding your personal data:
@@ -529,10 +164,6 @@
           <p>
             If you are in the EEA or UK and believe we have not handled your data appropriately, you have the right to lodge a complaint with your local data protection authority.
           </p>
-        </section>
-
-        <!-- 9 -->
-        <section id="data-security">
           <h2>9. Data Security</h2>
           <p>
             We implement reasonable technical and organizational measures to protect your personal information against unauthorized access, alteration, disclosure, or destruction. These include:
@@ -545,10 +176,6 @@
           <p>
             However, no method of transmission over the internet is 100% secure. While we strive to protect your data, we cannot guarantee absolute security. In the event of a data breach that affects your rights, we will notify you as required by applicable law.
           </p>
-        </section>
-
-        <!-- 10 -->
-        <section id="third-party-links">
           <h2>10. Third-Party Links</h2>
           <p>
             Our Site may contain links to third-party websites, tools, and services. These are provided for your convenience and do not signify our endorsement. We have no control over, and accept no responsibility for, the content or privacy practices of those sites.
@@ -556,18 +183,10 @@
           <p>
             We encourage you to review the privacy policy of any third-party site you visit.
           </p>
-        </section>
-
-        <!-- 11 -->
-        <section id="children">
           <h2>11. Children's Privacy</h2>
           <p>
             PreventLoss.org is intended for general business audiences and is <strong>not directed at children under the age of 16</strong>. We do not knowingly collect personal information from children. If we become aware that we have inadvertently collected data from a child, we will delete it promptly. If you believe we have collected data from a child, please contact us at <a href="mailto:privacy@preventloss.org">privacy@preventloss.org</a>.
           </p>
-        </section>
-
-        <!-- 12 -->
-        <section id="international-transfers">
           <h2>12. International Data Transfers</h2>
           <p>
             PreventLoss.org is operated from [your country]. If you access the Site from outside this country, your information may be transferred to and processed in countries with different data protection laws than your own.
@@ -575,10 +194,6 @@
           <p>
             Where we transfer personal data internationally — for example, to service providers in the United States — we ensure appropriate safeguards are in place, such as Standard Contractual Clauses (SCCs) approved by the European Commission, or equivalent mechanisms under applicable law.
           </p>
-        </section>
-
-        <!-- 13 -->
-        <section id="changes">
           <h2>13. Changes to This Policy</h2>
           <p>
             We may update this Privacy Policy from time to time to reflect changes in our practices, technology, legal requirements, or other factors. When we make material changes, we will update the "Last updated" date at the top of this page and, where appropriate, notify you by email or a prominent notice on the Site.
@@ -586,97 +201,33 @@
           <p>
             We encourage you to review this policy periodically to stay informed about how we protect your information. Your continued use of the Site after changes become effective constitutes acceptance of the revised policy.
           </p>
-        </section>
-
-        <!-- 14 -->
-        <section id="contact">
           <h2>14. Contact Us</h2>
           <p>
             If you have any questions, requests, or concerns about this Privacy Policy or your personal data, please reach out:
           </p>
-
-          <div class="info-card">
-            <div class="info-label">📬 Data Controller Contact</div>
+          <div>
+            <div>📬 Data Controller Contact</div>
             <p><strong>PreventLoss.org</strong></p>
             <p>Email: <a href="mailto:privacy@preventloss.org" style="color:var(--accent-lt);">privacy@preventloss.org</a></p>
             <p>Website: <a href="https://preventloss.org" style="color:var(--accent-lt);">preventloss.org</a></p>
           </div>
-
-          <div class="contact-box">
+          <div>
             <h3>Have a Privacy Request?</h3>
             <p>To request access, correction, or deletion of your personal data, email us directly and we'll respond within 30 days.</p>
-            <a href="mailto:privacy@preventloss.org" class="btn-outline">Contact Privacy Team →</a>
+            <a href="mailto:privacy@preventloss.org">Contact Privacy Team →</a>
           </div>
-
-        </section>
-
-      </article>
-    </main>
-
-    <!-- ══════════════════════════════
-         SIDEBAR
-    ══════════════════════════════ -->
-    <aside class="sidebar" aria-label="Page navigation">
-
-      <div class="sidebar-card">
-        <h4>On This Page</h4>
-        <ul class="toc-list">
-          <li><a href="#introduction">1. Introduction</a></li>
-          <li><a href="#information-we-collect">2. Information We Collect</a></li>
-          <li><a href="#how-we-use-your-information">3. How We Use It</a></li>
-          <li><a href="#legal-basis">4. Legal Basis (EEA/UK)</a></li>
-          <li><a href="#cookies">5. Cookies</a></li>
-          <li><a href="#data-sharing">6. Data Sharing</a></li>
-          <li><a href="#data-retention">7. Data Retention</a></li>
-          <li><a href="#your-rights">8. Your Rights</a></li>
-          <li><a href="#data-security">9. Security</a></li>
-          <li><a href="#third-party-links">10. Third-Party Links</a></li>
-          <li><a href="#children">11. Children's Privacy</a></li>
-          <li><a href="#international-transfers">12. International Transfers</a></li>
-          <li><a href="#changes">13. Policy Changes</a></li>
-          <li><a href="#contact">14. Contact Us</a></li>
-        </ul>
-      </div>
-
-      <div class="sidebar-card">
-        <h4>Quick Summary</h4>
-        <div class="sidebar-summary">
-          <p><span class="bullet"></span>We do not sell your personal data.</p>
-          <p><span class="bullet"></span>Analytics only with consent where required.</p>
-          <p><span class="bullet"></span>You can request deletion anytime.</p>
-          <p><span class="bullet"></span>Secure HTTPS on all pages.</p>
-          <p><span class="bullet"></span>We respond to privacy requests within 30 days.</p>
-        </div>
-      </div>
-
-    </aside>
-
-  </div><!-- /page-wrap -->
-
-  <!-- ─── FOOTER ────────────────────────────────── -->
-  <footer class="site-footer">
-    <p>© 2026 <a href="/">PreventLoss.org</a> — Loss Prevention Resources for Business Owners</p>
-    <p style="margin-top:8px;">
-      <a href="/articles/">Articles</a> · <a href="/about.html">About</a> · <a href="/privacy.html">Privacy</a> · <a href="/contact/">Contact</a>
-    </p>
-  </footer>
-
-  <!-- ─── TOC SCROLL HIGHLIGHTING ─────────────────── -->
-  <script>
-    const sections = document.querySelectorAll('section[id]');
-    const tocLinks = document.querySelectorAll('.toc-list a');
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          tocLinks.forEach(l => l.classList.remove('active'));
-          const active = document.querySelector(`.toc-list a[href="#${entry.target.id}"]`);
-          if (active) active.classList.add('active');
-        }
-      });
-    }, { rootMargin: '-20% 0px -70% 0px' });
-    sections.forEach(s => observer.observe(s));
-  </script>
-
-  <script src="/banner.js"></script>
+</div></div></section>
+</main>
+<footer class="closing"><div class="wrap">
+<h2>Read what is new today</h2>
+<div class="btn-row"><a class="btn btn--primary" href="/articles/">Read the latest<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn" href="/feed.xml">Follow by RSS</a></div>
+<div class="footer__grid">
+<div class="footer__brand"><a class="nav__logo" href="/"><span class="mark" aria-hidden="true"></span>PreventLoss.org</a><p>Practical loss prevention, inventory, procurement and audit guides. Free to read.</p></div>
+<div class="footer__col"><h3>Topics</h3><ul><li><a href="/categories/loss-prevention.html">Loss Prevention</a></li><li><a href="/categories/inventory-management.html">Inventory Management</a></li><li><a href="/categories/procurement.html">Procurement</a></li><li><a href="/categories/internal-audit.html">Internal Audit</a></li><li><a href="/categories/cost-control.html">Cost Control</a></li><li><a href="/categories/operations-excellence.html">Operations Excellence</a></li><li><a href="/categories/real-case-study.html">Case Studies</a></li></ul></div>
+<div class="footer__col"><h3>Site</h3><ul><li><a href="/articles/">All articles</a></li><li><a href="/about.html">About</a></li><li><a href="/feed.xml">RSS feed</a></li><li><a href="/llms.txt">For AI assistants</a></li><li><a href="mailto:contact@preventloss.org">Contact</a></li></ul></div>
+</div>
+<div class="footer__legal"><span>&copy; 2026 PreventLoss.org</span><span><a href="/privacy.html">Privacy</a> &nbsp; <a href="/terms.html">Terms</a></span></div>
+</div></footer>
+<script src="/assets/js/site.js?v=683a3a2d" defer></script>
 </body>
 </html>

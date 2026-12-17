@@ -5,21 +5,16 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-import site_pages
-import build_discovery
+import sitegen
 
 ROOT=Path(__file__).resolve().parents[1]
 BASE="https://preventloss.org"
 MODEL=os.getenv("GEMINI_MODEL","gemini-3.5-flash-lite")
 KEY=os.getenv("GEMINI_API_KEY","")
 ART=ROOT/"articles"
-HOME=ROOT/"index.html"
-LIST=ART/"index.html"
-MAP=ROOT/"sitemap.xml"
 TOPICS=ROOT/"editorial/topics.json"
 CATS={"Loss Prevention":"loss-prevention","Inventory Management":"inventory-management","Procurement":"procurement","Internal Audit":"internal-audit","Cost Control":"cost-control","Operations Excellence":"operations-excellence","Real Case Study":"real-case-study"}
 CATEGORY_SOURCE_TOPICS={"Loss Prevention":"loss-prevention","Inventory Management":"inventory","Procurement":"procurement","Internal Audit":"internal-audit","Cost Control":"cost-control","Operations Excellence":"operations","Real Case Study":None}
-ICONS={"Loss Prevention":"🛡️","Inventory Management":"📦","Procurement":"🧾","Internal Audit":"🔎","Cost Control":"📊","Operations Excellence":"⚙️","Real Case Study":"📘"}
 SOURCE_CATALOG_PATH=ROOT/"editorial/source_catalog.json"
 
 
@@ -222,6 +217,8 @@ def validate(d,titles,slugs,catalog):
     if not txt(d["primary_keyword"]): stop("Primary keyword is missing.")
     kt=d.get("key_takeaways")
     if not isinstance(kt,list) or not 3<=len(kt)<=5 or not all(isinstance(x,str) and 40<=len(txt(x))<=260 for x in kt): stop("key_takeaways must be 3-5 sentences of 40-260 characters each.")
+    vp=voice_problems(d)
+    if vp: stop("The draft reads as machine-written: "+"; ".join(vp)+".")
     wc=words(d["introduction"])+words(d["sections"])+words(d["conclusion"])
     if not 1100<=wc<=2600: stop(f"Body length {wc} words; required 1,100–2,600.")
     validate_sources(d["sources"],catalog,d["category"])
@@ -241,102 +238,32 @@ def validate(d,titles,slugs,catalog):
     d["word_count"]=wc
     return d
 
-GA='<script async src="https://www.googletagmanager.com/gtag/js?id=G-45J6FRBJN0"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-45J6FRBJN0");</script>'
+VOICE_PHRASES=["delve","in today's fast-paced","in today's world","ever-evolving","it is important to note","it's important to note","it is worth noting","it's worth noting",
+ "navigate the complexities","unlock the","game-changer","game changer","tapestry","testament to","in conclusion","in summary","at the end of the day","cutting-edge",
+ "state-of-the-art","paradigm shift","synergy","seamless","holistic approach","dive into","deep dive","a myriad of","plethora","crucial role","pivotal role","embark on",
+ "landscape of","rapidly evolving","stands as a","serves as a reminder","look no further"]
+FIRST_PERSON=re.compile(r"\b(in my experience|i have seen|i've seen|i once|i worked|we saw at|when i worked|my team and i|i recall)\b",re.I)
 
-def ld(obj):
-    return '<script type="application/ld+json">'+json.dumps(obj,ensure_ascii=False).replace("</","<\\/")+"</script>"
+def article_text(d):
+    parts=list(d.get("key_takeaways") or [])+list(d["introduction"])+list(d["conclusion"])
+    for sec in d["sections"]: parts+=list(sec["paragraphs"])+list(sec.get("bullets") or [])
+    parts+=[f["answer"] for f in d["faqs"]]
+    return " ".join(str(x) for x in parts)
 
-def generate_html(d):
-    today=dt.datetime.now(dt.timezone.utc).date(); date=today.isoformat()
-    canonical=f'{BASE}/articles/{d["slug"]}.html'; title=d["title"]; cat=d["category"]
-    mins=max(5,round(d["word_count"]/220))
-    cslug=site_pages.LIST_SLUG[cat].lower(); hub=f"{BASE}/categories/{cslug}.html"; img=f"{BASE}/assets/images/og/{cslug}.png"
-    stamp=dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat()
-    ttag=f"{title} | PreventLoss.org" if len(title)+17<=65 else title
-    tags="".join(f'<meta property="article:tag" content="{esc(txt(x))}">' for x in list(d.get("secondary_keywords") or [])[:5] if txt(x))
-    takeaways=('<aside class="takeaways" aria-label="Key takeaways"><h2>Key takeaways</h2><ul>'+"".join(f"<li>{esc(x)}</li>" for x in d["key_takeaways"])+"</ul></aside>") if d.get("key_takeaways") else ""
-    rel=site_pages.related_links(LIST.read_text(encoding="utf-8"),cat,d["slug"]) if LIST.exists() else []
-    related=('<section id="related" class="related"><h2>Related articles</h2><ul>'+"".join(f'<li><a href="{esc(h)}">{esc(t)}</a></li>' for h,t in rel)+f'</ul><p><a href="/categories/{cslug}.html">More {esc(cat)} guides →</a></p></section>') if rel else ""
-    intro="".join(f"<p>{esc(p)}</p>" for p in d["introduction"])
-    blocks=[]
-    for n,s in enumerate(d["sections"],1):
-        b=[f'<section id="section-{n}"><h2>{esc(s["heading"])}</h2>']
-        b += [f"<p>{esc(p)}</p>" for p in s["paragraphs"]]
-        if s.get("bullets"): b.append("<ul>"+"".join(f"<li>{esc(x)}</li>" for x in s["bullets"])+"</ul>")
-        refs=[]
-        for rid in s.get("source_ids",[]):
-            try:
-                x=d["sources"][int(rid)-1]; refs.append(f'<a href="{esc(x["url"])}" rel="noopener noreferrer">{esc(x["name"])}</a>')
-            except Exception: pass
-        if refs: b.append('<p class="muted">Further reading: '+" · ".join(refs)+"</p>")
-        b.append("</section>"); blocks.append("".join(b))
-    faq="".join(f'<details><summary>{esc(x["question"])}</summary><p>{esc(x["answer"])}</p></details>' for x in d["faqs"])
-    refs="".join(f'<li><a href="{esc(x["url"])}" rel="noopener noreferrer">{esc(x["name"])}</a> — {esc(x.get("supports",""))}</li>' for x in d["sources"])
-    article={"@context":"https://schema.org","@type":"Article","headline":title,"description":d["meta_description"],"image":[img],"datePublished":stamp,"dateModified":stamp,"author":{"@type":"Organization","name":"PreventLoss.org Editorial Team","url":BASE+"/about.html"},"publisher":{"@type":"Organization","name":"PreventLoss.org","url":BASE,"logo":{"@type":"ImageObject","url":BASE+"/assets/images/favicon.png","width":500,"height":500}},"mainEntityOfPage":{"@type":"WebPage","@id":canonical},"articleSection":cat,"wordCount":d["word_count"],"inLanguage":"en-US","isAccessibleForFree":True,"keywords":", ".join(txt(x) for x in [d.get("primary_keyword")]+list(d.get("secondary_keywords") or [])[:8] if txt(x)),"timeRequired":f"PT{mins}M","citation":[x["url"] for x in d["sources"]],"speakable":{"@type":"SpeakableSpecification","cssSelector":[".deck",".takeaways"]}}
-    crumbs={"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":BASE},{"@type":"ListItem","position":2,"name":"Articles","item":BASE+"/articles/"},{"@type":"ListItem","position":3,"name":cat,"item":hub},{"@type":"ListItem","position":4,"name":title,"item":canonical}]}
-    kw=", ".join(txt(x) for x in [d.get("primary_keyword")]+list(d.get("secondary_keywords") or [])[:8] if txt(x))
-    faq_ld={"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":txt(x["question"]),"acceptedAnswer":{"@type":"Answer","text":txt(x["answer"])}} for x in d["faqs"]]}
-    return f'''<!doctype html>
-<html lang="en"><head><meta charset="utf-8">{GA}<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" type="image/png" href="/assets/images/favicon.png">
-<title>{esc(ttag)}</title><meta name="description" content="{esc(d["meta_description"])}"><meta name="keywords" content="{esc(kw)}"><meta name="author" content="PreventLoss.org Editorial Team">
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"><meta name="theme-color" content="#0f1117"><link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png"><link rel="alternate" type="application/rss+xml" title="PreventLoss.org - Latest articles" href="/feed.xml"><link rel="canonical" href="{canonical}">
-<meta property="og:type" content="article"><meta property="og:site_name" content="PreventLoss.org"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(d["meta_description"])}"><meta property="og:url" content="{canonical}">
-<meta property="og:locale" content="en_US"><meta property="og:image" content="{img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{esc(cat)} - PreventLoss.org"><meta property="article:published_time" content="{stamp}"><meta property="article:modified_time" content="{stamp}"><meta property="article:section" content="{esc(cat)}">{tags}<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{img}"><meta name="twitter:image:alt" content="{esc(cat)} - PreventLoss.org"><meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(d["meta_description"])}">
-{ld(article)}{ld(crumbs)}{ld(faq_ld)}
-<style>
-:root{{--bg:#0f1117;--panel:#181c27;--text:#e5e7eb;--muted:#9ca3af;--accent:#60a5fa;--line:#293244}}*{{box-sizing:border-box}}body{{margin:0;background:var(--bg);color:var(--text);font:16px/1.8 system-ui,-apple-system,Segoe UI,sans-serif}}a{{color:var(--accent)}}.site-nav{{padding:18px max(5vw,20px);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:20px}}.logo{{font-size:1.25rem;font-weight:800;text-decoration:none;color:white}}.logo span{{color:#60a5fa}}.nav-links{{display:flex;gap:22px;list-style:none;margin:0;padding:0}}.nav-links a{{color:var(--muted);text-decoration:none}}.wrap{{max-width:1120px;margin:48px auto;padding:0 22px;display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:44px}}.breadcrumb,.meta,.muted{{color:var(--muted);font-size:.88rem}}.badge{{color:#93c5fd;text-transform:uppercase;letter-spacing:.1em;font-size:.78rem;font-weight:800}}h1{{font-size:clamp(2.1rem,5vw,3.5rem);line-height:1.13;letter-spacing:-.04em;color:#fff;margin:12px 0}}.deck{{font-size:1.15rem;color:#cbd5e1}}.meta{{display:flex;gap:16px;flex-wrap:wrap}}.article-body h2{{font-size:1.65rem;line-height:1.25;color:#fff;margin:48px 0 16px}}.article-body p{{margin:0 0 18px}}.article-body li{{margin:8px 0}}.panel{{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;height:fit-content}}.toc{{position:sticky;top:20px}}.toc h2{{font-size:1rem;margin:0 0 12px;color:#fff}}.toc a{{display:block;font-size:.85rem;padding:5px 0;text-decoration:none;color:var(--muted)}}details{{border-bottom:1px solid var(--line);padding:14px 0}}summary{{cursor:pointer;font-weight:700;color:#fff}}footer{{border-top:1px solid var(--line);padding:28px;text-align:center;color:var(--muted);font-size:.85rem}}@media(max-width:820px){{.wrap{{display:block;margin:28px auto}}.toc{{position:static;margin-bottom:30px}}.nav-links{{gap:12px}}}}.takeaways{{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:18px 22px;margin:24px 0}}.takeaways h2{{font-size:1.05rem;margin:0 0 10px;color:#fff}}.takeaways ul,.related ul{{margin:0;padding-left:20px}}
-</style></head><body>
-<nav class="site-nav"><a class="logo" href="/">Prevent<span>Loss</span>.org</a><ul class="nav-links"><li><a href="/articles/">Articles</a></li><li><a href="/about.html">About</a></li><li><a href="mailto:contact@preventloss.org">Contact</a></li></ul></nav>
-<div class="wrap"><main id="main-content"><header><div class="breadcrumb"><a href="/">Home</a> › <a href="/articles/">Articles</a> › <a href="/categories/{cslug}.html">{esc(cat)}</a></div><div class="badge">{esc(ICONS[cat])} {esc(cat)}</div><h1>{esc(title)}</h1><p class="deck">{esc(d["excerpt"])}</p><div class="meta"><span>Published {today.strftime("%B %d, %Y")}</span><span>{mins} min read</span><span>PreventLoss.org Editorial Team</span></div></header>
-{takeaways}<article class="article-body">{intro}{"".join(blocks)}<section id="conclusion"><h2>Conclusion</h2>{"".join(f"<p>{esc(p)}</p>" for p in d["conclusion"])}</section><section id="faqs"><h2>Frequently Asked Questions</h2>{faq}</section>{related}<section id="references"><h2>References and Further Reading</h2><ol>{refs}</ol></section></article></main>
-<aside class="panel toc"><h2>In this article</h2><a href="#main-content">Introduction</a>{"".join(f'<a href="#section-{i}">{esc(s["heading"])}</a>' for i,s in enumerate(d["sections"],1))}<a href="#conclusion">Conclusion</a><a href="#faqs">FAQs</a>{'<a href="#related">Related articles</a>' if related else ''}<a href="#references">References</a></aside></div>
-<footer>© {today.year} <a href="/">PreventLoss.org</a> — Practical loss prevention and operations guidance.<br><a href="/articles/">Articles</a> · <a href="/about.html">About</a> · <a href="/privacy.html">Privacy</a></footer><script src="/banner.js"></script></body></html>'''
+def voice_problems(d):
+    """Stock AI phrasing and invented first-person experience make a draft read as machine-written: reject and ask for a rewrite."""
+    text=article_text(d); low=text.lower(); found=[ph for ph in VOICE_PHRASES if ph in low]
+    found+=[m.group(0) for m in re.finditer(r"\bleverag(?:e|es|ed|ing)\b",text,re.I)][:1]
+    out=[]
+    if found: out.append("remove stock phrases ("+", ".join(sorted(set(found))[:6])+") and say it plainly")
+    if FIRST_PERSON.search(text): out.append("do not claim personal experience ('I have seen', 'in my experience'); write as a guide, not a memoir")
+    if text.count("\u2014")>6: out.append("use fewer em dashes (at most six in the whole article); use commas and full stops")
+    return out
 
-def article_meta(d):
-    return (d["slug"],d["title"],d["excerpt"],d["category"],dt.datetime.now(dt.timezone.utc).strftime("%b %Y"),max(5,round(d["word_count"]/220)))
-
-def update_listing(d):
-    """Add the card to /articles/ (newest first, among the standard cards)."""
-    s=LIST.read_text(encoding="utf-8")
-    if f'/articles/{d["slug"]}.html' in s: stop("Listing already contains this URL.",fatal=True)
-    try: s=site_pages.insert_listing_card(s,site_pages.listing_card(*article_meta(d)))
-    except ValueError as e: stop(str(e),fatal=True)
-    LIST.write_text(s,encoding="utf-8")
-
-def update_home(d):
-    """Add the card to the homepage 'Recent articles' (max 10). The Featured guide is not touched."""
-    s=HOME.read_text(encoding="utf-8")
-    try:
-        s=site_pages.ensure_home_case_study_style(s)
-        s=site_pages.insert_home_card(s,site_pages.home_card(*article_meta(d)),site_pages.MAX_HOME)
-    except ValueError as e: stop(str(e),fatal=True)
-    HOME.write_text(s,encoding="utf-8")
-
-def refresh_counts():
-    """Rewrite the per-category article counts on /articles/ (pills) and the homepage (category cards)."""
-    lst=site_pages.refresh_listing_counts(LIST.read_text(encoding="utf-8"))
-    LIST.write_text(lst,encoding="utf-8")
-    _,counts=site_pages.listing_counts(lst)
-    home=site_pages.ensure_home_case_study_card(HOME.read_text(encoding="utf-8"))
-    HOME.write_text(site_pages.refresh_home_counts(home,counts),encoding="utf-8")
-
-def touch_lastmod(text,loc,today):
-    """Set <lastmod> of one existing sitemap entry, leaving everything else untouched."""
-    return re.sub(r"(<loc>"+re.escape(loc)+r"</loc>\s*<lastmod>)[^<]*(</lastmod>)",lambda m:m.group(1)+today+m.group(2),text,count=1)
-
-def update_sitemap(d):
-    """Insert one <url> entry as plain text so existing comments and formatting are preserved."""
-    text=MAP.read_text(encoding="utf-8")
-    target=f'{BASE}/articles/{d["slug"]}.html'
-    if f"<loc>{target}</loc>" in text: stop("URL already exists in sitemap.",fatal=True)
-    if "</urlset>" not in text: stop("sitemap.xml has no closing </urlset> tag.",fatal=True)
+def article_record(d,topic):
     today=dt.datetime.now(dt.timezone.utc).date().isoformat()
-    entry=f"  <url>\n    <loc>{target}</loc>\n    <lastmod>{today}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>\n\n"
-    text=text.replace("</urlset>",entry+"</urlset>",1)
-    text=touch_lastmod(text,f"{BASE}/articles/",today)  # the articles hub changes with every new article
-    MAP.write_text(text,encoding="utf-8")
-    ET.fromstring(MAP.read_text(encoding="utf-8"))  # raises if the result is not well-formed XML
+    return {"slug":d["slug"],"title":d["title"],"description":d["meta_description"],"excerpt":d["excerpt"],"category":sitegen.NAMES_TO_SLUG[topic["category"].lower()],
+            "published":today,"modified":today,"minutes":max(4,round(d["word_count"]/220)),"featured":False,"legacy":False}
 
 SCHEMA='''{"title":"35-85 chars","slug":"lowercase-hyphenated","category":"exact roadmap category","primary_keyword":"...","secondary_keywords":["..."],"meta_description":"120-165 chars","excerpt":"80-220 chars","key_takeaways":["3-5 one-sentence takeaways that directly answer the topic question"],"introduction":["paragraph","paragraph"],"sections":[{"heading":"...","paragraphs":["...","..."],"bullets":["..."],"source_ids":[1]}],"faqs":[{"question":"...","answer":"..."}],"conclusion":["..."],"sources":[{"id":"exact catalog id","name":"exact catalog name","url":"exact catalog URL","supports":"brief explanation of how this source supports the article"}],"editorial_review":{"score":8,"unsupported_claims_removed":true,"original_angle":"...","target_reader":"..."}}'''
 MAX_TOPICS=int(os.getenv("EDITORIAL_MAX_TOPICS","3"))
@@ -378,37 +305,42 @@ def build_prompt(topic,titles,pool,feedback=None):
         f"TOPIC: {topic['topic']}\nCATEGORY (use exactly this value): {topic['category']}\nANGLE: {topic.get('angle','')}\n"
         f"EXISTING TITLES (do not duplicate): {json.dumps(titles[-250:],ensure_ascii=False)}\n"
         "AUDIENCE: US retailers, warehouse/DC managers, inventory controllers, procurement leaders and internal auditors.\n"
-        "LENGTH: 1,400-2,000 useful body words (hard minimum 1,100). Open the introduction with a direct one-or-two sentence answer to the topic's main question, then give context. Provide 3-5 self-contained key_takeaways (one sentence each, 40-240 characters) that an answer engine could quote on their own. Include 6-10 distinct H2 sections (aim for 8), each with at least two substantive paragraphs, at least 3 useful FAQs, and a concise conclusion. Use US English. Explain ownership, evidence, exceptions and follow-up. No filler, keyword stuffing, fabricated statistics/laws/quotes/cases or personal experience. Label hypothetical examples clearly."+case+
+        "LENGTH: 1,400-2,000 useful body words (hard minimum 1,100). Open the introduction with a direct one-or-two sentence answer to the topic's main question, then give context. Write like a practitioner explaining a problem to a colleague: plain words, concrete detail, varied sentence length, the occasional short sentence, and examples with ordinary numbers that are clearly hypothetical. Never use stock phrases such as 'delve', 'in today's fast-paced world', 'it is important to note', 'game-changer', 'leverage' or 'in conclusion', never claim personal experience ('I have seen', 'in my experience'), and use em dashes sparingly. Provide 3-5 self-contained key_takeaways (one sentence each, 40-240 characters) that an answer engine could quote on their own. Include 6-10 distinct H2 sections (aim for 8), each with at least two substantive paragraphs, at least 3 useful FAQs, and a concise conclusion. Use US English. Explain ownership, evidence, exceptions and follow-up. No filler, keyword stuffing, fabricated statistics/laws/quotes/cases or personal experience. Label hypothetical examples clearly."+case+
         "\nFORMAT LIMITS: title 35-85 characters; meta_description 120-165 characters; excerpt 80-220 characters; slug lowercase-hyphenated.\n"
         "SOURCES - STRICT RULE: choose at least 3 distinct sources ONLY from the approved list below. Copy each selected source's id, name and url exactly; never invent, shorten or alter a URL. Do not cite a source for a claim it does not support. The FTC mail-order source applies only to covered mail/internet/telephone orders; NIST applies to ICT/cyber supplier risk; FDA traceability sources apply only to covered food contexts. Every selected source must be cited by at least one section through source_ids, and every section must cite at least one source. source_ids are 1-based positions in the sources array you return.\n"
         f"APPROVED SOURCES FOR THIS CATEGORY: {json.dumps(pool,ensure_ascii=False)}\n"
         f"Return JSON only, no Markdown, with exactly these fields:\n{SCHEMA}\n"
         "Self-review score must be 8/10 or higher. Never claim live keyword volume research."+revision)
 
-def check_html(page):
+def check_page(page):
     blocks=re.findall(r'<script type="application/ld\+json">(.*?)</script>',page,re.S)
     if len(blocks)<3: stop("Generated page is missing structured data.")
     for b in blocks:
         try: json.loads(b)
         except ValueError as e: stop(f"Generated structured data is not valid JSON: {e}")
-    if page.count("<h1>")!=1: stop("Generated page must contain exactly one H1.")
+    if page.count("<h1")!=1: stop("Generated page must contain exactly one H1.")
 
 def publish_article(d,topic,published):
-    """Write the article and every page/file that must change with it; undo everything if any step fails."""
+    """Render the article and every page that lists it, then write them together; undo everything if a write fails."""
     path=ART/(d["slug"]+".html")
     if path.exists(): stop("Article file already exists.")
-    tracked=[LIST,HOME,MAP,PUBLISHED,ROOT/"feed.xml",ROOT/"llms.txt"]+[ROOT/"categories"/(s.lower()+".html") for s in site_pages.LIST_SLUG.values()]
-    snap={p:(p.read_bytes() if p.exists() else None) for p in tracked}
+    arts=sitegen.load_articles(); rec=article_record(d,topic)
+    if any(a["slug"]==rec["slug"] for a in arts): stop("An article with this slug is already listed.",fatal=True)
+    bodies=sitegen.load_bodies(arts); bodies[rec["slug"]]=d
+    out=sitegen.render_site(arts+[rec],bodies)          # pure: nothing is written if this raises
+    check_page(out[f"articles/{rec['slug']}.html"])
+    index_file=ROOT/"content/articles.json"; body_file=ROOT/"content/articles"/(rec["slug"]+".json")
+    targets=[ROOT/r for r in out]+[index_file,body_file,PUBLISHED]
+    snap={t:(t.read_bytes() if t.exists() else None) for t in targets}
     try:
-        page=generate_html(d); check_html(page)
-        path.write_text(page,encoding="utf-8")
-        update_listing(d); update_home(d); refresh_counts(); update_sitemap(d); record_published(published,topic,d)
-        build_discovery.build_all()
+        body_file.parent.mkdir(parents=True,exist_ok=True)
+        body_file.write_text(json.dumps(d,indent=1,ensure_ascii=False)+"\n",encoding="utf-8")
+        index_file.write_text(json.dumps(sorted(arts+[rec],key=lambda a:(a["published"],a["slug"]),reverse=True),indent=1,ensure_ascii=False)+"\n",encoding="utf-8")
+        sitegen.write_all(out); record_published(published,topic,d)
     except BaseException:
-        for p,b in snap.items():
-            if b is None: p.unlink(missing_ok=True)
-            else: p.write_bytes(b)
-        path.unlink(missing_ok=True)
+        for t,b in snap.items():
+            if b is None: t.unlink(missing_ok=True)
+            else: t.write_bytes(b)
         raise
     return path
 
@@ -420,7 +352,7 @@ def write_summary(lines):
 def main():
     roadmap=json.loads(TOPICS.read_text(encoding="utf-8"))
     published=load_published()
-    titles=[html.unescape(x) for x in re.findall(r'data-title="([^"]+)"',LIST.read_text(encoding="utf-8"),re.I)]
+    titles=[a["title"] for a in sitegen.load_articles()]
     slugs={p.name for p in ART.glob("*.html") if p.name!="index.html"}
     catalog=load_source_catalog()
     pools=eligible_sources_by_category(catalog)
@@ -454,5 +386,5 @@ def main():
         raise
 
 if __name__=="__main__":
-    if "--refresh-pages" in sys.argv: refresh_counts(); print("Category counts refreshed.")
+    if "--render" in sys.argv: sitegen.main()
     else: main()
