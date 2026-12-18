@@ -5,8 +5,16 @@
     <link>https://preventloss.org/</link>
     <description>Practical loss prevention, inventory, procurement, audit and cost control guides.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 16 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://preventloss.org/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Warehouse Receiving SOP: Step-by-Step Control-Focused Process</title>
+      <link>https://preventloss.org/articles/warehouse-receiving-sop-step-by-step-control-focused-process.html</link>
+      <guid isPermaLink="true">https://preventloss.org/articles/warehouse-receiving-sop-step-by-step-control-focused-process.html</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Operations Excellence</category>
+      <description>Implement a rigorous warehouse receiving SOP with step-by-step controls for dock scheduling, document checks, physical counts, and discrepancy resolution.</description>
+    </item>
     <item>
       <title>Segregation of Duties in Inventory &amp; Purchasing</title>
       <link>https://preventloss.org/articles/segregation-of-duties-inventory-purchasing-examples.html</link>
@@ -238,14 +246,6 @@
       <pubDate>Fri, 19 Jun 2026 00:00:00 +0000</pubDate>
       <category>Inventory Management</category>
       <description>A complete inventory audit checklist covering pre-count prep, count-day procedures, and post-count reconciliation — plus a step-by-step process any business…</description>
-    </item>
-    <item>
-      <title>What Is Internal Audit? A Complete Beginner's Guide</title>
-      <link>https://preventloss.org/articles/what-is-internal-audit.html</link>
-      <guid isPermaLink="true">https://preventloss.org/articles/what-is-internal-audit.html</guid>
-      <pubDate>Thu, 18 Jun 2026 00:00:00 +0000</pubDate>
-      <category>Internal Audit</category>
-      <description>Internal audit explained from scratch — what it actually is, how it's different from external audit, what internal auditors do, real examples, and how…</description>
     </item>
   </channel>
 </rss>
