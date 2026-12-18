@@ -12,6 +12,18 @@
   "legacy": false
  },
  {
+  "slug": "receiving-discrepancy-investigation-case-study",
+  "title": "Receiving Discrepancy Investigation: A Fictional Case Study",
+  "description": "Explore a fictional composite receiving discrepancy investigation, tracing an inventory short delivery from dock receipt to verified root cause.",
+  "excerpt": "A detailed, fictional composite training scenario tracing a receiving discrepancy from an initial short delivery report to its verified root cause.",
+  "category": "real-case-study",
+  "published": "2026-12-18",
+  "modified": "2026-12-18",
+  "minutes": 5,
+  "featured": false,
+  "legacy": false
+ },
+ {
   "slug": "segregation-of-duties-inventory-purchasing-examples",
   "title": "Segregation of Duties in Inventory & Purchasing",
   "description": "Master segregation of duties in inventory and purchasing with practical examples, compensating controls for lean teams, and audit testing strategies.",

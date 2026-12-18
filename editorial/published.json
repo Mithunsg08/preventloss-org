@@ -59,6 +59,12 @@
       "topic": "Warehouse receiving SOP: a step-by-step control-focused process",
       "slug": "warehouse-receiving-sop-step-by-step-control-focused-process",
       "date": "2026-12-18"
+    },
+    {
+      "category": "Real Case Study",
+      "topic": "A hypothetical receiving discrepancy investigation: from short delivery to verified root cause",
+      "slug": "receiving-discrepancy-investigation-case-study",
+      "date": "2026-12-18"
     }
   ]
 }

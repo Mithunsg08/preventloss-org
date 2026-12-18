@@ -16,6 +16,14 @@
       <description>Implement a rigorous warehouse receiving SOP with step-by-step controls for dock scheduling, document checks, physical counts, and discrepancy resolution.</description>
     </item>
     <item>
+      <title>Receiving Discrepancy Investigation: A Fictional Case Study</title>
+      <link>https://preventloss.org/articles/receiving-discrepancy-investigation-case-study.html</link>
+      <guid isPermaLink="true">https://preventloss.org/articles/receiving-discrepancy-investigation-case-study.html</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Case Studies</category>
+      <description>Explore a fictional composite receiving discrepancy investigation, tracing an inventory short delivery from dock receipt to verified root cause.</description>
+    </item>
+    <item>
       <title>Segregation of Duties in Inventory &amp; Purchasing</title>
       <link>https://preventloss.org/articles/segregation-of-duties-inventory-purchasing-examples.html</link>
       <guid isPermaLink="true">https://preventloss.org/articles/segregation-of-duties-inventory-purchasing-examples.html</guid>
@@ -238,14 +246,6 @@
       <pubDate>Sat, 20 Jun 2026 00:00:00 +0000</pubDate>
       <category>Cost Control</category>
       <description>Practical cost control strategies for retail businesses — gross margin, inventory carrying cost, labor cost percentage, and shrinkage formulas with worked…</description>
-    </item>
-    <item>
-      <title>Inventory Audit Checklist: Complete Guide</title>
-      <link>https://preventloss.org/articles/inventory-audit-checklist.html</link>
-      <guid isPermaLink="true">https://preventloss.org/articles/inventory-audit-checklist.html</guid>
-      <pubDate>Fri, 19 Jun 2026 00:00:00 +0000</pubDate>
-      <category>Inventory Management</category>
-      <description>A complete inventory audit checklist covering pre-count prep, count-day procedures, and post-count reconciliation — plus a step-by-step process any business…</description>
     </item>
   </channel>
 </rss>
