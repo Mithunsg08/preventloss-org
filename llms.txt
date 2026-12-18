@@ -29,7 +29,8 @@ Every article lists its sources, includes FAQs and key takeaways, and is free to
 
 ## Inventory Management
 
-- [Inventory Management topic page](https://preventloss.org/categories/inventory-management.html): Inventory management guides: cycle counts, record accuracy, valuation, safety stock, shrinkage and warehouse controls that keep stock records right. (12 articles)
+- [Inventory Management topic page](https://preventloss.org/categories/inventory-management.html): Inventory management guides: cycle counts, record accuracy, valuation, safety stock, shrinkage and warehouse controls that keep stock records right. (13 articles)
+- [Cycle Counting Programs: Variance Analysis and Accuracy Discipline](https://preventloss.org/articles/cycle-counting-programs-variance-analysis-accuracy-discipline.html): Build an effective cycle counting program by mastering ABC stratification, variance investigation, and root-cause analysis for long-term inventory accuracy.
 - [FEFO vs FIFO in Warehouse Operations: Choosing the Right Method](https://preventloss.org/articles/fefo-vs-fifo-in-warehouse-operations.html): Compare FEFO and FIFO inventory methods for warehouses. Learn operational differences, traceability requirements, and implementation checks.
 - [Cycle Counting vs. Wall-to-Wall Physical Counts: Which Inventory Audit System Actually Wins?](https://preventloss.org/articles/cycle-counting-vs-physical-inventory-count.html): Still shutting down operations for a once-a-year count? There's a better way. See how cycle counting beats wall-to-wall physical inventory on accuracy, cost…
 - [Inventory Turnover Ratio: Formula, Free Calculator & Industry Benchmarks (2026)](https://preventloss.org/articles/inventory-turnover-ratio.html): Is your inventory working hard enough? Calculate your inventory turnover ratio in 60 seconds — free calculator, step-by-step formula, industry benchmarks…
@@ -41,7 +42,6 @@ Every article lists its sources, includes FAQs and key takeaways, and is free to
 - [Inventory Accuracy vs Inventory Shrinkage: Understanding the Difference](https://preventloss.org/articles/inventory-accuracy-vs-shrinkage.html): Inventory accuracy and inventory shrinkage sound like the same problem — they're not. Here's the real difference between the two, why confusing them leads to…
 - [How to Calculate Retail Shrinkage Percentage (Step-by-Step With Examples)](https://preventloss.org/articles/how-to-calculate-retail-shrinkage-percentage.html): Exactly how to calculate shrinkage percentage in retail — two formulas, four worked examples across different store types, and clear guidance on what your…
 - [Top 10 Causes of Inventory Shrinkage — and How to Prevent Each One](https://preventloss.org/articles/causes-of-inventory-shrinkage.html): The 10 most common causes of inventory shrinkage — explained with real examples, honest context, and practical prevention steps for every type of business.
-- [Inventory Shrinkage Explained: Causes, Calculation & How to Reduce It](https://preventloss.org/articles/inventory-shrinkage-explained.html): Inventory shrinkage explained in plain English — what it actually is, how to calculate your shrink rate, the real-world causes behind it, and practical steps…
 
 ## Procurement
 

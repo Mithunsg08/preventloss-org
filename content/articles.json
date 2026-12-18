@@ -24,6 +24,18 @@
   "legacy": false
  },
  {
+  "slug": "cycle-counting-programs-variance-analysis-accuracy-discipline",
+  "title": "Cycle Counting Programs: Variance Analysis and Accuracy Discipline",
+  "description": "Build an effective cycle counting program by mastering ABC stratification, variance investigation, and root-cause analysis for long-term inventory accuracy.",
+  "excerpt": "A high-performing cycle counting program relies on consistent frequency, rigorous ABC stratification, and structured variance investigation to solve root causes.",
+  "category": "inventory-management",
+  "published": "2026-12-18",
+  "modified": "2026-12-18",
+  "minutes": 4,
+  "featured": false,
+  "legacy": false
+ },
+ {
   "slug": "segregation-of-duties-inventory-purchasing-examples",
   "title": "Segregation of Duties in Inventory & Purchasing",
   "description": "Master segregation of duties in inventory and purchasing with practical examples, compensating controls for lean teams, and audit testing strategies.",
