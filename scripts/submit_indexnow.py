@@ -62,10 +62,10 @@ def recent_sitemap_urls(sitemap_text, today=None, days=RECENT_DAYS):
     return urls
 
 
-def build_url_list(files, sitemap_text):
+def build_url_list(files, sitemap_text, today=None):
     urls = list(HUBS)
     urls += [u for u in (url_for(f) for f in files) if u]
-    urls += [u for u in recent_sitemap_urls(sitemap_text) if u.startswith(BASE + "/")]
+    urls += [u for u in recent_sitemap_urls(sitemap_text, today) if u.startswith(BASE + "/")]
     return list(dict.fromkeys(urls))  # de-duplicate, keep order
 
 

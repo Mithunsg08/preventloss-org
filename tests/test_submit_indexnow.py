@@ -28,7 +28,7 @@ class IndexNowTests(unittest.TestCase):
         self.assertEqual(urls, ["https://preventloss.org/articles/new.html"])
 
     def test_url_list_always_has_hubs_and_no_duplicates(self):
-        urls = si.build_url_list(["articles/new.html", "articles/index.html", "README.md"], SITEMAP.replace("2026-11-01", "2026-12-15"))
+        urls = si.build_url_list(["articles/new.html", "articles/index.html", "README.md"], SITEMAP.replace("2026-11-01", "2026-12-15"), today=dt.date(2026, 12, 15))
         self.assertEqual(urls[:2], ["https://preventloss.org/", "https://preventloss.org/articles/"])
         self.assertEqual(len(urls), len(set(urls)))
         self.assertIn("https://preventloss.org/articles/new.html", urls)
