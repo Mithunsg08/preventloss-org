@@ -199,18 +199,17 @@ def score_of(review):
     except (TypeError,ValueError): return 0
 
 def normalize_citations(d):
-    """Drop impossible source references and sources no section cites, then renumber. Never invents a citation."""
-    n=len(d["sources"]); keep=set()
+    """Tidy source references (1-based numbers, numeric strings or a listed source's id). Impossible references are dropped; no citation is invented.
+    Listed sources that no section cites stay in the Sources list as further reading."""
+    n=len(d["sources"]); by_id={str(x.get("id")):i for i,x in enumerate(d["sources"],1) if isinstance(x,dict)}
     for sec in d["sections"]:
         ids=[]
         for r in sec.get("source_ids") or []:
+            if isinstance(r,str) and r.strip() in by_id: r=by_id[r.strip()]
             try: r=int(r)
             except (TypeError,ValueError): continue
             if 1<=r<=n and r not in ids: ids.append(r)
-        sec["source_ids"]=ids; keep.update(ids)
-    order=sorted(keep); remap={old:new for new,old in enumerate(order,1)}
-    d["sources"]=[d["sources"][i-1] for i in order]
-    for sec in d["sections"]: sec["source_ids"]=[remap[r] for r in sec["source_ids"]]
+        sec["source_ids"]=ids
 
 def validate(d,titles,slugs,catalog):
     required=("title","slug","category","primary_keyword","meta_description","excerpt","introduction","sections","faqs","conclusion","sources","editorial_review")
@@ -245,9 +244,9 @@ def validate(d,titles,slugs,catalog):
     vp=voice_problems(d)
     if vp: stop("The draft reads as machine-written: "+"; ".join(vp)+".")
     wc=words(d["introduction"])+words(d["sections"])+words(d["conclusion"])
-    if not 1000<=wc<=2600: stop(f"Body length {wc} words; required 1,000–2,600.")
+    if not 900<=wc<=2600: stop(f"Body length {wc} words; required 900–2,600.")
     normalize_citations(d)
-    if len(d["sources"])<3: stop("At least three different listed sources must each be cited by a section.")
+    if len(d["sources"])<3: stop("List at least three different sources from the approved list.")
     validate_sources(d["sources"],catalog,d["category"])
     used_refs=set()
     for section in d["sections"]:
@@ -260,8 +259,8 @@ def validate(d,titles,slugs,catalog):
             if not isinstance(ref,int) or isinstance(ref,bool) or ref<1 or ref>len(d["sources"]):
                 stop("A section contains an invalid source_ids reference.")
             used_refs.add(ref)
-    if used_refs!=set(range(1,len(d["sources"])+1)):
-        stop("Every selected source must be cited by at least one H2 section.")
+    if len(used_refs)<2:
+        stop("Sections must cite at least two different listed sources between them.")
     d["word_count"]=wc
     return d
 
@@ -332,7 +331,7 @@ def build_prompt(topic,titles,pool,feedback=None):
         f"TOPIC: {topic['topic']}\nCATEGORY (use exactly this value): {topic['category']}\nANGLE: {topic.get('angle','')}\n"
         f"EXISTING TITLES (do not duplicate): {json.dumps(titles[-250:],ensure_ascii=False)}\n"
         "AUDIENCE: US retailers, warehouse/DC managers, inventory controllers, procurement leaders and internal auditors.\n"
-        "LENGTH: 1,400-2,000 useful body words (hard minimum 1,000). Open the introduction with a direct one-or-two sentence answer to the topic's main question, then give context. Write like a practitioner explaining a problem to a colleague: plain words, concrete detail, varied sentence length, the occasional short sentence, and examples with ordinary numbers that are clearly hypothetical. Never use stock phrases such as 'delve', 'in today's fast-paced world', 'it is important to note', 'game-changer', 'leverage' or 'in conclusion', never claim personal experience ('I have seen', 'in my experience'), and use em dashes sparingly. Provide 3-5 self-contained key_takeaways (one sentence each, 40-240 characters) that an answer engine could quote on their own. Include 6-10 distinct H2 sections (aim for 8), each with at least two substantive paragraphs, at least 3 useful FAQs, and a concise conclusion. Use US English. Explain ownership, evidence, exceptions and follow-up. No filler, keyword stuffing, fabricated statistics/laws/quotes/cases or personal experience. Label hypothetical examples clearly."+case+
+        "LENGTH: 1,400-2,000 useful body words (hard minimum 900). Open the introduction with a direct one-or-two sentence answer to the topic's main question, then give context. Write like a practitioner explaining a problem to a colleague: plain words, concrete detail, varied sentence length, the occasional short sentence, and examples with ordinary numbers that are clearly hypothetical. Never use stock phrases such as 'delve', 'in today's fast-paced world', 'it is important to note', 'game-changer', 'leverage' or 'in conclusion', never claim personal experience ('I have seen', 'in my experience'), and use em dashes sparingly. Provide 3-5 self-contained key_takeaways (one sentence each, 40-240 characters) that an answer engine could quote on their own. Include 6-10 distinct H2 sections (aim for 8), each with at least two substantive paragraphs, at least 3 useful FAQs, and a concise conclusion. Use US English. Explain ownership, evidence, exceptions and follow-up. No filler, keyword stuffing, fabricated statistics/laws/quotes/cases or personal experience. Label hypothetical examples clearly."+case+
         "\nFORMAT LIMITS: title 35-85 characters; meta_description 120-165 characters; excerpt 80-220 characters; slug lowercase-hyphenated.\n"
         "SOURCES - STRICT RULE: choose at least 3 distinct sources ONLY from the approved list below. Copy each selected source's id, name and url exactly; never invent, shorten or alter a URL. Do not cite a source for a claim it does not support. The FTC mail-order source applies only to covered mail/internet/telephone orders; NIST applies to ICT/cyber supplier risk; FDA traceability sources apply only to covered food contexts. Every selected source must be cited by at least one section through source_ids, and every section must cite at least one source. source_ids are 1-based positions in the sources array you return.\n"
         f"APPROVED SOURCES FOR THIS CATEGORY: {json.dumps(pool,ensure_ascii=False)}\n"

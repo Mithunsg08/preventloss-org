@@ -216,22 +216,30 @@ class PipelineTests(unittest.TestCase):
 
     def test_bad_source_bookkeeping_is_repaired_not_rejected(self):
         article = good_article()
-        article["sections"][0]["source_ids"] = [1, 9, "2", 2]        # one impossible, one duplicate
-        article["sections"][1]["source_ids"] = [2]
+        ids = [s["id"] for s in article["sources"]]
+        article["sections"][0]["source_ids"] = [1, 9, "2", 2]          # one impossible, one duplicate, one numeric string
+        article["sections"][1]["source_ids"] = [ids[2]]                  # a listed source's id instead of its number
         d = daily_publish.validate(article, [], set(), self.catalog)
         for sec in d["sections"]:
             self.assertTrue(sec["source_ids"])
             self.assertTrue(all(1 <= r <= len(d["sources"]) for r in sec["source_ids"]))
-        self.assertEqual(sorted({r for s in d["sections"] for r in s["source_ids"]}), list(range(1, len(d["sources"]) + 1)))
+        self.assertEqual(d["sections"][1]["source_ids"], [3])
 
-    def test_uncited_sources_are_dropped_and_a_section_without_citations_is_rejected(self):
+    def test_uncited_sources_stay_listed_as_further_reading(self):
         article = good_article()
         for sec in article["sections"]:
-            sec["source_ids"] = [1, 2]                                # source 3 never cited -> only 2 left -> too few
+            sec["source_ids"] = [1, 2]
+        d = daily_publish.validate(article, [], set(), self.catalog)
+        self.assertEqual(len(d["sources"]), 3)
+
+    def test_a_section_without_a_valid_citation_or_a_single_source_overall_is_rejected(self):
+        article = good_article()
+        article["sections"][0]["source_ids"] = [9]
         with self.assertRaises(daily_publish.QualityGateError):
             daily_publish.validate(article, [], set(), self.catalog)
         article = good_article()
-        article["sections"][0]["source_ids"] = [9]                    # nothing valid left on this section
+        for sec in article["sections"]:
+            sec["source_ids"] = [1]
         with self.assertRaises(daily_publish.QualityGateError):
             daily_publish.validate(article, [], set(), self.catalog)
 
