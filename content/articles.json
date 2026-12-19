@@ -1,5 +1,17 @@
 [
  {
+  "slug": "retail-waste-reduction-controlling-spoilage",
+  "title": "Retail Waste Reduction: Controlling Spoilage from Dock to Disposal",
+  "description": "Reduce retail waste and improve profit margins with precise controls for receiving, rotation, markdowns, and disposal documentation from dock to register.",
+  "excerpt": "Minimize inventory spoilage and waste through strict receiving protocols, rigorous FEFO rotation, targeted markdown strategies, and auditable disposal documentation.",
+  "category": "cost-control",
+  "published": "2026-12-19",
+  "modified": "2026-12-19",
+  "minutes": 4,
+  "featured": false,
+  "legacy": false
+ },
+ {
   "slug": "how-to-create-a-risk-based-warehouse-audit-checklist",
   "title": "How to Create a Risk-Based Warehouse Audit Checklist",
   "description": "Learn to design a risk-based warehouse audit checklist. Build a scalable system to identify operational gaps, verify inventory accuracy, and prevent loss.",

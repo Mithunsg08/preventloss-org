@@ -8,6 +8,14 @@
     <lastBuildDate>Sat, 19 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://preventloss.org/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Retail Waste Reduction: Controlling Spoilage from Dock to Disposal</title>
+      <link>https://preventloss.org/articles/retail-waste-reduction-controlling-spoilage.html</link>
+      <guid isPermaLink="true">https://preventloss.org/articles/retail-waste-reduction-controlling-spoilage.html</guid>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Cost Control</category>
+      <description>Reduce retail waste and improve profit margins with precise controls for receiving, rotation, markdowns, and disposal documentation from dock to register.</description>
+    </item>
+    <item>
       <title>How to Create a Risk-Based Warehouse Audit Checklist</title>
       <link>https://preventloss.org/articles/how-to-create-a-risk-based-warehouse-audit-checklist.html</link>
       <guid isPermaLink="true">https://preventloss.org/articles/how-to-create-a-risk-based-warehouse-audit-checklist.html</guid>
@@ -238,14 +246,6 @@
       <pubDate>Sun, 21 Jun 2026 00:00:00 +0000</pubDate>
       <category>Cost Control</category>
       <description>The cost control KPIs that matter most — gross margin, labor cost %, carrying cost, budget variance, and more.</description>
-    </item>
-    <item>
-      <title>Best Procurement Software 2026: Free, Affordable &amp; Best Overall (USA)</title>
-      <link>https://preventloss.org/articles/best-procurement-software.html</link>
-      <guid isPermaLink="true">https://preventloss.org/articles/best-procurement-software.html</guid>
-      <pubDate>Sun, 21 Jun 2026 00:00:00 +0000</pubDate>
-      <category>Procurement</category>
-      <description>The best procurement software for US businesses in 2026 — top free tools, the most affordable paid options, the best overall platforms, and our single top…</description>
     </item>
   </channel>
 </rss>
