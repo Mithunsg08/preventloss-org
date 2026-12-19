@@ -5,8 +5,16 @@
     <link>https://preventloss.org/</link>
     <description>Practical loss prevention, inventory, procurement, audit and cost control guides.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 18 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://preventloss.org/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>How to Create a Risk-Based Warehouse Audit Checklist</title>
+      <link>https://preventloss.org/articles/how-to-create-a-risk-based-warehouse-audit-checklist.html</link>
+      <guid isPermaLink="true">https://preventloss.org/articles/how-to-create-a-risk-based-warehouse-audit-checklist.html</guid>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Internal Audit</category>
+      <description>Learn to design a risk-based warehouse audit checklist. Build a scalable system to identify operational gaps, verify inventory accuracy, and prevent loss.</description>
+    </item>
     <item>
       <title>Warehouse Receiving SOP: Step-by-Step Control-Focused Process</title>
       <link>https://preventloss.org/articles/warehouse-receiving-sop-step-by-step-control-focused-process.html</link>
@@ -238,14 +246,6 @@
       <pubDate>Sun, 21 Jun 2026 00:00:00 +0000</pubDate>
       <category>Procurement</category>
       <description>The best procurement software for US businesses in 2026 — top free tools, the most affordable paid options, the best overall platforms, and our single top…</description>
-    </item>
-    <item>
-      <title>Best Inventory Management Software 2026: Free, Affordable &amp; Best Overall (USA)</title>
-      <link>https://preventloss.org/articles/best-inventory-management-software.html</link>
-      <guid isPermaLink="true">https://preventloss.org/articles/best-inventory-management-software.html</guid>
-      <pubDate>Sun, 21 Jun 2026 00:00:00 +0000</pubDate>
-      <category>Inventory Management</category>
-      <description>The best inventory management software for US businesses in 2026 — top free tools, the most affordable paid options, the best overall platforms, and our…</description>
     </item>
   </channel>
 </rss>

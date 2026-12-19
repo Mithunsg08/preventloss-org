@@ -51,7 +51,8 @@ Every article lists its sources, includes FAQs and key takeaways, and is free to
 
 ## Internal Audit
 
-- [Internal Audit topic page](https://preventloss.org/categories/internal-audit.html): Internal audit guides: risk-based planning, control testing, fraud risk assessment, evidence, reporting and follow-up for operations teams. (4 articles)
+- [Internal Audit topic page](https://preventloss.org/categories/internal-audit.html): Internal audit guides: risk-based planning, control testing, fraud risk assessment, evidence, reporting and follow-up for operations teams. (5 articles)
+- [How to Create a Risk-Based Warehouse Audit Checklist](https://preventloss.org/articles/how-to-create-a-risk-based-warehouse-audit-checklist.html): Learn to design a risk-based warehouse audit checklist. Build a scalable system to identify operational gaps, verify inventory accuracy, and prevent loss.
 - [Segregation of Duties in Inventory & Purchasing](https://preventloss.org/articles/segregation-of-duties-inventory-purchasing-examples.html): Master segregation of duties in inventory and purchasing with practical examples, compensating controls for lean teams, and audit testing strategies.
 - [Introducing OpsReveal: Zero-Data-Retention Audit Engine for Operational Leakage](https://preventloss.org/articles/introducing-opsreveal-audit-tool.html): Detect retail operational leakages in seconds with OpsReveal. Run client-side GRN audits, margin erosion checks, write-off cross-audits, and stock ageing…
 - [Three-Way Matching in Procurement: The Complete Audit & Implementation Guide](https://preventloss.org/articles/three-way-matching-procurement-guide.html): Stop overpaying vendor invoices. Learn how to implement three-way matching between Purchase Orders, receiving logs, and invoices to catch procurement fraud.

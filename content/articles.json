@@ -1,5 +1,17 @@
 [
  {
+  "slug": "how-to-create-a-risk-based-warehouse-audit-checklist",
+  "title": "How to Create a Risk-Based Warehouse Audit Checklist",
+  "description": "Learn to design a risk-based warehouse audit checklist. Build a scalable system to identify operational gaps, verify inventory accuracy, and prevent loss.",
+  "excerpt": "A risk-based warehouse audit checklist prioritizes high-value areas to maximize operational accuracy. Learn to build your custom scope, sampling, and evidence process.",
+  "category": "internal-audit",
+  "published": "2026-12-19",
+  "modified": "2026-12-19",
+  "minutes": 5,
+  "featured": false,
+  "legacy": false
+ },
+ {
   "slug": "warehouse-receiving-sop-step-by-step-control-focused-process",
   "title": "Warehouse Receiving SOP: Step-by-Step Control-Focused Process",
   "description": "Implement a rigorous warehouse receiving SOP with step-by-step controls for dock scheduling, document checks, physical counts, and discrepancy resolution.",
