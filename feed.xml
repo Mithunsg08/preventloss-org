@@ -8,6 +8,14 @@
     <lastBuildDate>Sat, 19 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://preventloss.org/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Designing an Effective Warehouse Shift Handover Process</title>
+      <link>https://preventloss.org/articles/warehouse-shift-handover-process-design.html</link>
+      <guid isPermaLink="true">https://preventloss.org/articles/warehouse-shift-handover-process-design.html</guid>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Operations Excellence</category>
+      <description>Learn how to design a structured warehouse shift handover process covering open tasks, equipment, safety, exceptions, and written accountability.</description>
+    </item>
+    <item>
       <title>Retail Waste Reduction: Controlling Spoilage from Dock to Disposal</title>
       <link>https://preventloss.org/articles/retail-waste-reduction-controlling-spoilage.html</link>
       <guid isPermaLink="true">https://preventloss.org/articles/retail-waste-reduction-controlling-spoilage.html</guid>
@@ -238,14 +246,6 @@
       <pubDate>Tue, 23 Jun 2026 00:00:00 +0000</pubDate>
       <category>Inventory Management</category>
       <description>Master cost control in inventory management with proven strategies, essential KPIs, EOQ calculator, ABC analysis, and actionable best practices for US…</description>
-    </item>
-    <item>
-      <title>Cost Control KPIs: The Metrics That Actually Track Profitability</title>
-      <link>https://preventloss.org/articles/cost-control-kpis.html</link>
-      <guid isPermaLink="true">https://preventloss.org/articles/cost-control-kpis.html</guid>
-      <pubDate>Sun, 21 Jun 2026 00:00:00 +0000</pubDate>
-      <category>Cost Control</category>
-      <description>The cost control KPIs that matter most — gross margin, labor cost %, carrying cost, budget variance, and more.</description>
     </item>
   </channel>
 </rss>
