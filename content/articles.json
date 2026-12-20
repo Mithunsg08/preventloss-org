@@ -1,5 +1,17 @@
 [
  {
+  "slug": "duplicate-payment-recovery-hypothetical-case-study",
+  "title": "Duplicate Payment Recovery: A Hypothetical Case Study",
+  "description": "Explore a hypothetical duplicate payment recovery case study. Learn how accounts payable teams find, investigate, and fix billing root causes.",
+  "excerpt": "Walk through a hypothetical duplicate payment recovery case study from trigger to root cause analysis, corrective actions, and prevention lessons.",
+  "category": "real-case-study",
+  "published": "2026-12-20",
+  "modified": "2026-12-20",
+  "minutes": 6,
+  "featured": false,
+  "legacy": false
+ },
+ {
   "slug": "warehouse-shift-handover-process-design",
   "title": "Designing an Effective Warehouse Shift Handover Process",
   "description": "Learn how to design a structured warehouse shift handover process covering open tasks, equipment, safety, exceptions, and written accountability.",

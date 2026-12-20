@@ -89,6 +89,12 @@
       "topic": "How to design an effective warehouse handover process between shifts",
       "slug": "warehouse-shift-handover-process-design",
       "date": "2026-12-19"
+    },
+    {
+      "category": "Real Case Study",
+      "topic": "A hypothetical duplicate payment recovery: how an accounts payable team finds and fixes the cause",
+      "slug": "duplicate-payment-recovery-hypothetical-case-study",
+      "date": "2026-12-20"
     }
   ]
 }

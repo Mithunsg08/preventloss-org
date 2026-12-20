@@ -5,8 +5,16 @@
     <link>https://preventloss.org/</link>
     <description>Practical loss prevention, inventory, procurement, audit and cost control guides.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 19 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://preventloss.org/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Duplicate Payment Recovery: A Hypothetical Case Study</title>
+      <link>https://preventloss.org/articles/duplicate-payment-recovery-hypothetical-case-study.html</link>
+      <guid isPermaLink="true">https://preventloss.org/articles/duplicate-payment-recovery-hypothetical-case-study.html</guid>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Case Studies</category>
+      <description>Explore a hypothetical duplicate payment recovery case study. Learn how accounts payable teams find, investigate, and fix billing root causes.</description>
+    </item>
     <item>
       <title>Designing an Effective Warehouse Shift Handover Process</title>
       <link>https://preventloss.org/articles/warehouse-shift-handover-process-design.html</link>
@@ -238,14 +246,6 @@
       <pubDate>Wed, 24 Jun 2026 00:00:00 +0000</pubDate>
       <category>Loss Prevention</category>
       <description>Employee theft costs US businesses $50 billion annually. Learn the warning signs, root causes, and proven prevention strategies to protect your business in…</description>
-    </item>
-    <item>
-      <title>Cost Control in Inventory Management: Strategies, KPIs &amp; Best Practices (2026)</title>
-      <link>https://preventloss.org/articles/cost-control-in-inventory-management.html</link>
-      <guid isPermaLink="true">https://preventloss.org/articles/cost-control-in-inventory-management.html</guid>
-      <pubDate>Tue, 23 Jun 2026 00:00:00 +0000</pubDate>
-      <category>Inventory Management</category>
-      <description>Master cost control in inventory management with proven strategies, essential KPIs, EOQ calculator, ABC analysis, and actionable best practices for US…</description>
     </item>
   </channel>
 </rss>

@@ -77,7 +77,8 @@ Every article lists its sources, includes FAQs and key takeaways, and is free to
 
 ## Case Studies
 
-- [Case Studies topic page](https://preventloss.org/categories/real-case-study.html): Case studies of fraud, shrink and process failures: how they were found, what caused them and the controls that fixed them. (3 articles)
+- [Case Studies topic page](https://preventloss.org/categories/real-case-study.html): Case studies of fraud, shrink and process failures: how they were found, what caused them and the controls that fixed them. (4 articles)
+- [Duplicate Payment Recovery: A Hypothetical Case Study](https://preventloss.org/articles/duplicate-payment-recovery-hypothetical-case-study.html): Explore a hypothetical duplicate payment recovery case study. Learn how accounts payable teams find, investigate, and fix billing root causes.
 - [Receiving Discrepancy Investigation: A Fictional Case Study](https://preventloss.org/articles/receiving-discrepancy-investigation-case-study.html): Explore a fictional composite receiving discrepancy investigation, tracing an inventory short delivery from dock receipt to verified root cause.
 - [The 1.35M Logistics Billing Leak: What Nobody Was Checking — and How We Got 1.3M Back](https://preventloss.org/articles/logistics-mis-fraud-case-study.html): A real case study: how a logistics team's unchecked MIS billing errors cost a company 1.35M — and how a focused investigation recovered 1.3M through a single…
 - [The Airport Chocolate Store Fraud: How a Manager Turned Promotional Offers into a Personal Business](https://preventloss.org/articles/airport-chocolate-store-fraud-case-study.html): A real loss prevention case study: how a store manager at an airport chocolate retail outlet exploited promotional offers to steal over ₹5 lakh in stock…
