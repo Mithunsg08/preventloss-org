@@ -101,6 +101,12 @@
       "topic": "How to investigate receiving discrepancies between purchase orders and deliveries",
       "slug": "investigating-receiving-discrepancies",
       "date": "2026-12-20"
+    },
+    {
+      "category": "Internal Audit",
+      "topic": "How to write an audit finding that leads to corrective action",
+      "slug": "how-to-write-an-audit-finding-that-leads-to-corrective-action",
+      "date": "2026-12-20"
     }
   ]
 }

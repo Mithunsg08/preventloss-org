@@ -32,7 +32,7 @@
   </url>
   <url>
     <loc>https://preventloss.org/categories/internal-audit.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
@@ -74,6 +74,12 @@
   </url>
   <url>
     <loc>https://preventloss.org/articles/investigating-receiving-discrepancies.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://preventloss.org/articles/how-to-write-an-audit-finding-that-leads-to-corrective-action.html</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

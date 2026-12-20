@@ -12,6 +12,18 @@
   "legacy": false
  },
  {
+  "slug": "how-to-write-an-audit-finding-that-leads-to-corrective-action",
+  "title": "How to Write an Audit Finding That Leads to Corrective Action",
+  "description": "Learn how to write a clear, actionable internal audit finding using condition, criteria, cause, impact, recommendation, owner, due date, and validation.",
+  "excerpt": "Discover the exact anatomy of an audit finding that drives real operational change, featuring condition, criteria, cause, impact, and concrete follow-up steps.",
+  "category": "internal-audit",
+  "published": "2026-12-20",
+  "modified": "2026-12-20",
+  "minutes": 6,
+  "featured": false,
+  "legacy": false
+ },
+ {
   "slug": "duplicate-payment-recovery-hypothetical-case-study",
   "title": "Duplicate Payment Recovery: A Hypothetical Case Study",
   "description": "Explore a hypothetical duplicate payment recovery case study. Learn how accounts payable teams find, investigate, and fix billing root causes.",

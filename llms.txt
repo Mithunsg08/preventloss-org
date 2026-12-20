@@ -51,7 +51,8 @@ Every article lists its sources, includes FAQs and key takeaways, and is free to
 
 ## Internal Audit
 
-- [Internal Audit topic page](https://preventloss.org/categories/internal-audit.html): Internal audit guides: risk-based planning, control testing, fraud risk assessment, evidence, reporting and follow-up for operations teams. (5 articles)
+- [Internal Audit topic page](https://preventloss.org/categories/internal-audit.html): Internal audit guides: risk-based planning, control testing, fraud risk assessment, evidence, reporting and follow-up for operations teams. (6 articles)
+- [How to Write an Audit Finding That Leads to Corrective Action](https://preventloss.org/articles/how-to-write-an-audit-finding-that-leads-to-corrective-action.html): Learn how to write a clear, actionable internal audit finding using condition, criteria, cause, impact, recommendation, owner, due date, and validation.
 - [How to Create a Risk-Based Warehouse Audit Checklist](https://preventloss.org/articles/how-to-create-a-risk-based-warehouse-audit-checklist.html): Learn to design a risk-based warehouse audit checklist. Build a scalable system to identify operational gaps, verify inventory accuracy, and prevent loss.
 - [Segregation of Duties in Inventory & Purchasing](https://preventloss.org/articles/segregation-of-duties-inventory-purchasing-examples.html): Master segregation of duties in inventory and purchasing with practical examples, compensating controls for lean teams, and audit testing strategies.
 - [Introducing OpsReveal: Zero-Data-Retention Audit Engine for Operational Leakage](https://preventloss.org/articles/introducing-opsreveal-audit-tool.html): Detect retail operational leakages in seconds with OpsReveal. Run client-side GRN audits, margin erosion checks, write-off cross-audits, and stock ageing…
