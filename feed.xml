@@ -8,6 +8,14 @@
     <lastBuildDate>Sun, 20 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://preventloss.org/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Investigating Receiving Discrepancies: A Step-by-Step Guide</title>
+      <link>https://preventloss.org/articles/investigating-receiving-discrepancies.html</link>
+      <guid isPermaLink="true">https://preventloss.org/articles/investigating-receiving-discrepancies.html</guid>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Inventory Management</category>
+      <description>Learn how to investigate and resolve receiving discrepancies between purchase orders and deliveries to protect inventory accuracy and margins.</description>
+    </item>
+    <item>
       <title>Duplicate Payment Recovery: A Hypothetical Case Study</title>
       <link>https://preventloss.org/articles/duplicate-payment-recovery-hypothetical-case-study.html</link>
       <guid isPermaLink="true">https://preventloss.org/articles/duplicate-payment-recovery-hypothetical-case-study.html</guid>
@@ -238,14 +246,6 @@
       <pubDate>Sat, 27 Jun 2026 00:00:00 +0000</pubDate>
       <category>Case Studies</category>
       <description>A real case study: how a logistics team's unchecked MIS billing errors cost a company 1.35M — and how a focused investigation recovered 1.3M through a single…</description>
-    </item>
-    <item>
-      <title>Employee Theft Prevention: Signs, Causes &amp; Prevention Strategies (2026)</title>
-      <link>https://preventloss.org/articles/employee-theft-prevention.html</link>
-      <guid isPermaLink="true">https://preventloss.org/articles/employee-theft-prevention.html</guid>
-      <pubDate>Wed, 24 Jun 2026 00:00:00 +0000</pubDate>
-      <category>Loss Prevention</category>
-      <description>Employee theft costs US businesses $50 billion annually. Learn the warning signs, root causes, and proven prevention strategies to protect your business in…</description>
     </item>
   </channel>
 </rss>

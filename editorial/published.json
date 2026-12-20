@@ -95,6 +95,12 @@
       "topic": "A hypothetical duplicate payment recovery: how an accounts payable team finds and fixes the cause",
       "slug": "duplicate-payment-recovery-hypothetical-case-study",
       "date": "2026-12-20"
+    },
+    {
+      "category": "Inventory Management",
+      "topic": "How to investigate receiving discrepancies between purchase orders and deliveries",
+      "slug": "investigating-receiving-discrepancies",
+      "date": "2026-12-20"
     }
   ]
 }

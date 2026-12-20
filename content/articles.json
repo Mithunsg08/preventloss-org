@@ -1,5 +1,17 @@
 [
  {
+  "slug": "investigating-receiving-discrepancies",
+  "title": "Investigating Receiving Discrepancies: A Step-by-Step Guide",
+  "description": "Learn how to investigate and resolve receiving discrepancies between purchase orders and deliveries to protect inventory accuracy and margins.",
+  "excerpt": "A practical guide to investigating receiving discrepancies, covering purchase orders, physical counts, units of measure, damage, and supplier disputes.",
+  "category": "inventory-management",
+  "published": "2026-12-20",
+  "modified": "2026-12-20",
+  "minutes": 5,
+  "featured": false,
+  "legacy": false
+ },
+ {
   "slug": "duplicate-payment-recovery-hypothetical-case-study",
   "title": "Duplicate Payment Recovery: A Hypothetical Case Study",
   "description": "Explore a hypothetical duplicate payment recovery case study. Learn how accounts payable teams find, investigate, and fix billing root causes.",
