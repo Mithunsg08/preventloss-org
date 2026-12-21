@@ -8,6 +8,14 @@
     <lastBuildDate>Mon, 21 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://preventloss.org/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Root Cause Analysis for Warehouse Errors: 5 Whys &amp; Fishbone</title>
+      <link>https://preventloss.org/articles/root-cause-analysis-warehouse-errors.html</link>
+      <guid isPermaLink="true">https://preventloss.org/articles/root-cause-analysis-warehouse-errors.html</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Operations Excellence</category>
+      <description>Stop recurring warehouse errors using 5 Whys and fishbone diagrams. Learn evidence-based root cause analysis, corrective actions, and sustainment.</description>
+    </item>
+    <item>
       <title>How to Build a Useful Operational Loss Dashboard</title>
       <link>https://preventloss.org/articles/how-to-build-a-useful-operational-loss-dashboard.html</link>
       <guid isPermaLink="true">https://preventloss.org/articles/how-to-build-a-useful-operational-loss-dashboard.html</guid>
@@ -238,14 +246,6 @@
       <pubDate>Thu, 02 Jul 2026 00:00:00 +0000</pubDate>
       <category>Inventory Management</category>
       <description>Is your inventory working hard enough? Calculate your inventory turnover ratio in 60 seconds — free calculator, step-by-step formula, industry benchmarks…</description>
-    </item>
-    <item>
-      <title>ABC Inventory Analysis: The Complete Guide with Real Examples (2026)</title>
-      <link>https://preventloss.org/articles/abc-inventory-analysis.html</link>
-      <guid isPermaLink="true">https://preventloss.org/articles/abc-inventory-analysis.html</guid>
-      <pubDate>Wed, 01 Jul 2026 00:00:00 +0000</pubDate>
-      <category>Inventory Management</category>
-      <description>Stop managing every SKU the same way. ABC inventory analysis tells you exactly where 80% of your stock value hides — with step-by-step examples, formulas, a…</description>
     </item>
   </channel>
 </rss>

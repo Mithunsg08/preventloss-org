@@ -72,7 +72,8 @@ Every article lists its sources, includes FAQs and key takeaways, and is free to
 
 ## Operations Excellence
 
-- [Operations Excellence topic page](https://preventloss.org/categories/operations-excellence.html): Operations excellence guides: SOPs, lean methods, KPIs, safety, continuous improvement and standard work for warehouses and stores. (3 articles)
+- [Operations Excellence topic page](https://preventloss.org/categories/operations-excellence.html): Operations excellence guides: SOPs, lean methods, KPIs, safety, continuous improvement and standard work for warehouses and stores. (4 articles)
+- [Root Cause Analysis for Warehouse Errors: 5 Whys & Fishbone](https://preventloss.org/articles/root-cause-analysis-warehouse-errors.html): Stop recurring warehouse errors using 5 Whys and fishbone diagrams. Learn evidence-based root cause analysis, corrective actions, and sustainment.
 - [Designing an Effective Warehouse Shift Handover Process](https://preventloss.org/articles/warehouse-shift-handover-process-design.html): Learn how to design a structured warehouse shift handover process covering open tasks, equipment, safety, exceptions, and written accountability.
 - [Warehouse Receiving SOP: Step-by-Step Control-Focused Process](https://preventloss.org/articles/warehouse-receiving-sop-step-by-step-control-focused-process.html): Implement a rigorous warehouse receiving SOP with step-by-step controls for dock scheduling, document checks, physical counts, and discrepancy resolution.
 - [What Is Operations Excellence? Definition, Examples & How to Build It](https://preventloss.org/articles/operations-excellence.html): Operations excellence explained in plain language — what it actually means, why businesses pursue it, real examples across industries, and the practical…

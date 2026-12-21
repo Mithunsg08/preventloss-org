@@ -1,5 +1,17 @@
 [
  {
+  "slug": "root-cause-analysis-warehouse-errors",
+  "title": "Root Cause Analysis for Warehouse Errors: 5 Whys & Fishbone",
+  "description": "Stop recurring warehouse errors using 5 Whys and fishbone diagrams. Learn evidence-based root cause analysis, corrective actions, and sustainment.",
+  "excerpt": "Discover how to run a rigorous root cause analysis for warehouse errors using 5 Whys and fishbone diagrams to eliminate recurring fulfillment mistakes.",
+  "category": "operations-excellence",
+  "published": "2026-12-21",
+  "modified": "2026-12-21",
+  "minutes": 5,
+  "featured": false,
+  "legacy": false
+ },
+ {
   "slug": "how-to-build-a-useful-operational-loss-dashboard",
   "title": "How to Build a Useful Operational Loss Dashboard",
   "description": "Learn how to build an operational loss dashboard that drives accountability with actionable KPIs, proper denominators, thresholds, and drilldowns.",
