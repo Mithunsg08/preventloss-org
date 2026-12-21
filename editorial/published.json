@@ -107,6 +107,12 @@
       "topic": "How to write an audit finding that leads to corrective action",
       "slug": "how-to-write-an-audit-finding-that-leads-to-corrective-action",
       "date": "2026-12-20"
+    },
+    {
+      "category": "Cost Control",
+      "topic": "How to build a useful operational loss dashboard",
+      "slug": "how-to-build-a-useful-operational-loss-dashboard",
+      "date": "2026-12-21"
     }
   ]
 }

@@ -1,5 +1,17 @@
 [
  {
+  "slug": "how-to-build-a-useful-operational-loss-dashboard",
+  "title": "How to Build a Useful Operational Loss Dashboard",
+  "description": "Learn how to build an operational loss dashboard that drives accountability with actionable KPIs, proper denominators, thresholds, and drilldowns.",
+  "excerpt": "Build a practical operational loss dashboard that avoids vanity metrics, enforces clear ownership, and uses proper denominators to drive cost control.",
+  "category": "cost-control",
+  "published": "2026-12-21",
+  "modified": "2026-12-21",
+  "minutes": 5,
+  "featured": false,
+  "legacy": false
+ },
+ {
   "slug": "investigating-receiving-discrepancies",
   "title": "Investigating Receiving Discrepancies: A Step-by-Step Guide",
   "description": "Learn how to investigate and resolve receiving discrepancies between purchase orders and deliveries to protect inventory accuracy and margins.",

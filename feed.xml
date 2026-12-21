@@ -5,8 +5,16 @@
     <link>https://preventloss.org/</link>
     <description>Practical loss prevention, inventory, procurement, audit and cost control guides.</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 20 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://preventloss.org/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>How to Build a Useful Operational Loss Dashboard</title>
+      <link>https://preventloss.org/articles/how-to-build-a-useful-operational-loss-dashboard.html</link>
+      <guid isPermaLink="true">https://preventloss.org/articles/how-to-build-a-useful-operational-loss-dashboard.html</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Cost Control</category>
+      <description>Learn how to build an operational loss dashboard that drives accountability with actionable KPIs, proper denominators, thresholds, and drilldowns.</description>
+    </item>
     <item>
       <title>Investigating Receiving Discrepancies: A Step-by-Step Guide</title>
       <link>https://preventloss.org/articles/investigating-receiving-discrepancies.html</link>
@@ -238,14 +246,6 @@
       <pubDate>Wed, 01 Jul 2026 00:00:00 +0000</pubDate>
       <category>Inventory Management</category>
       <description>Stop managing every SKU the same way. ABC inventory analysis tells you exactly where 80% of your stock value hides — with step-by-step examples, formulas, a…</description>
-    </item>
-    <item>
-      <title>Loss Prevention Policy Template (Free Download) + How to Write One That Actually Works</title>
-      <link>https://preventloss.org/articles/loss-prevention-policy-template.html</link>
-      <guid isPermaLink="true">https://preventloss.org/articles/loss-prevention-policy-template.html</guid>
-      <pubDate>Tue, 30 Jun 2026 00:00:00 +0000</pubDate>
-      <category>Loss Prevention</category>
-      <description>Free, editable Loss Prevention Policy template (Word doc) — plus the exact 9-section framework US businesses use to cut shrinkage, stop internal theft, and…</description>
     </item>
   </channel>
 </rss>
