@@ -12,6 +12,18 @@
   "legacy": false
  },
  {
+  "slug": "retail-refund-exceptions-fictional-case-study",
+  "title": "Retail Refund Exceptions: A Fictional Case Study in Audit Methodology",
+  "description": "Learn how internal audit teams identify control gaps in refund processes using this fictional retail case study focused on fair investigation and process.",
+  "excerpt": "This fictional training example examines a retail refund exception audit, detailing how auditors identify control gaps and improve operational processes.",
+  "category": "real-case-study",
+  "published": "2026-12-21",
+  "modified": "2026-12-21",
+  "minutes": 5,
+  "featured": false,
+  "legacy": false
+ },
+ {
   "slug": "how-to-build-a-useful-operational-loss-dashboard",
   "title": "How to Build a Useful Operational Loss Dashboard",
   "description": "Learn how to build an operational loss dashboard that drives accountability with actionable KPIs, proper denominators, thresholds, and drilldowns.",

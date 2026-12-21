@@ -119,6 +119,12 @@
       "topic": "Root cause analysis for recurring warehouse errors",
       "slug": "root-cause-analysis-warehouse-errors",
       "date": "2026-12-21"
+    },
+    {
+      "category": "Real Case Study",
+      "topic": "A hypothetical retail refund exception review: how an audit team identifies control gaps",
+      "slug": "retail-refund-exceptions-fictional-case-study",
+      "date": "2026-12-21"
     }
   ]
 }

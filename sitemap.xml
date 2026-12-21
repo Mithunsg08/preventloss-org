@@ -50,7 +50,7 @@
   </url>
   <url>
     <loc>https://preventloss.org/categories/real-case-study.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
@@ -74,6 +74,12 @@
   </url>
   <url>
     <loc>https://preventloss.org/articles/root-cause-analysis-warehouse-errors.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://preventloss.org/articles/retail-refund-exceptions-fictional-case-study.html</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
