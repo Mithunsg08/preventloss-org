@@ -8,6 +8,14 @@
     <lastBuildDate>Tue, 22 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://preventloss.org/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Warehouse Inventory Accuracy: Root Causes &amp; Improvement Plan</title>
+      <link>https://preventloss.org/articles/warehouse-inventory-accuracy-causes-improvement-plan.html</link>
+      <guid isPermaLink="true">https://preventloss.org/articles/warehouse-inventory-accuracy-causes-improvement-plan.html</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Inventory Management</category>
+      <description>Fix warehouse inventory accuracy issues with a practical improvement plan covering location discipline, scanning protocols, and transaction timing.</description>
+    </item>
+    <item>
       <title>Vendor Master Data Controls: Stopping Duplicate &amp; Fake Suppliers</title>
       <link>https://preventloss.org/articles/vendor-master-data-controls-preventing-duplicate-and-unauthorized-suppliers.html</link>
       <guid isPermaLink="true">https://preventloss.org/articles/vendor-master-data-controls-preventing-duplicate-and-unauthorized-suppliers.html</guid>
@@ -238,14 +246,6 @@
       <pubDate>Mon, 27 Jul 2026 00:00:00 +0000</pubDate>
       <category>Loss Prevention</category>
       <description>Self-checkout lanes are a major source of retail shrink. Learn the 5 most common self-checkout theft schemes and how smart video analytics prevent loss.</description>
-    </item>
-    <item>
-      <title>The Death of the Open Aisle: Why Retailers Are Locking Everything Up — and How It's Backfiring</title>
-      <link>https://preventloss.org/articles/retail-shoplifting-crisis-locking-merchandise.html</link>
-      <guid isPermaLink="true">https://preventloss.org/articles/retail-shoplifting-crisis-locking-merchandise.html</guid>
-      <pubDate>Tue, 14 Jul 2026 00:00:00 +0000</pubDate>
-      <category>Loss Prevention</category>
-      <description>Retailers are putting everything behind plexiglass to fight theft—but it's destroying sales.</description>
     </item>
   </channel>
 </rss>

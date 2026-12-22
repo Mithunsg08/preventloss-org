@@ -137,6 +137,12 @@
       "topic": "Vendor master data controls: preventing duplicate and unauthorized suppliers",
       "slug": "vendor-master-data-controls-preventing-duplicate-and-unauthorized-suppliers",
       "date": "2026-12-22"
+    },
+    {
+      "category": "Inventory Management",
+      "topic": "Warehouse inventory accuracy: common causes and a practical improvement plan",
+      "slug": "warehouse-inventory-accuracy-causes-improvement-plan",
+      "date": "2026-12-22"
     }
   ]
 }

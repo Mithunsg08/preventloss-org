@@ -29,7 +29,8 @@ Every article lists its sources, includes FAQs and key takeaways, and is free to
 
 ## Inventory Management
 
-- [Inventory Management topic page](https://preventloss.org/categories/inventory-management.html): Inventory management guides: cycle counts, record accuracy, valuation, safety stock, shrinkage and warehouse controls that keep stock records right. (14 articles)
+- [Inventory Management topic page](https://preventloss.org/categories/inventory-management.html): Inventory management guides: cycle counts, record accuracy, valuation, safety stock, shrinkage and warehouse controls that keep stock records right. (15 articles)
+- [Warehouse Inventory Accuracy: Root Causes & Improvement Plan](https://preventloss.org/articles/warehouse-inventory-accuracy-causes-improvement-plan.html): Fix warehouse inventory accuracy issues with a practical improvement plan covering location discipline, scanning protocols, and transaction timing.
 - [Investigating Receiving Discrepancies: A Step-by-Step Guide](https://preventloss.org/articles/investigating-receiving-discrepancies.html): Learn how to investigate and resolve receiving discrepancies between purchase orders and deliveries to protect inventory accuracy and margins.
 - [Cycle Counting Programs: Variance Analysis and Accuracy Discipline](https://preventloss.org/articles/cycle-counting-programs-variance-analysis-accuracy-discipline.html): Build an effective cycle counting program by mastering ABC stratification, variance investigation, and root-cause analysis for long-term inventory accuracy.
 - [FEFO vs FIFO in Warehouse Operations: Choosing the Right Method](https://preventloss.org/articles/fefo-vs-fifo-in-warehouse-operations.html): Compare FEFO and FIFO inventory methods for warehouses. Learn operational differences, traceability requirements, and implementation checks.
@@ -41,7 +42,6 @@ Every article lists its sources, includes FAQs and key takeaways, and is free to
 - [Inventory Audit Checklist: Complete Guide](https://preventloss.org/articles/inventory-audit-checklist.html): A complete inventory audit checklist covering pre-count prep, count-day procedures, and post-count reconciliation — plus a step-by-step process any business…
 - [How to Record Inventory Shrinkage in Accounting](https://preventloss.org/articles/how-to-record-inventory-shrinkage-accounting.html): Exactly how to record inventory shrinkage in your accounting books — journal entries, adjusting entries, periodic vs perpetual methods, and real examples for…
 - [Inventory Accuracy vs Inventory Shrinkage: Understanding the Difference](https://preventloss.org/articles/inventory-accuracy-vs-shrinkage.html): Inventory accuracy and inventory shrinkage sound like the same problem — they're not. Here's the real difference between the two, why confusing them leads to…
-- [How to Calculate Retail Shrinkage Percentage (Step-by-Step With Examples)](https://preventloss.org/articles/how-to-calculate-retail-shrinkage-percentage.html): Exactly how to calculate shrinkage percentage in retail — two formulas, four worked examples across different store types, and clear guidance on what your…
 
 ## Procurement
 

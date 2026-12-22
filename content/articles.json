@@ -1,5 +1,17 @@
 [
  {
+  "slug": "warehouse-inventory-accuracy-causes-improvement-plan",
+  "title": "Warehouse Inventory Accuracy: Root Causes & Improvement Plan",
+  "description": "Fix warehouse inventory accuracy issues with a practical improvement plan covering location discipline, scanning protocols, and transaction timing.",
+  "excerpt": "Discover the root causes of warehouse inventory discrepancies and implement a structured improvement plan covering scanning, master data, and count controls.",
+  "category": "inventory-management",
+  "published": "2026-12-22",
+  "modified": "2026-12-22",
+  "minutes": 5,
+  "featured": false,
+  "legacy": false
+ },
+ {
   "slug": "vendor-master-data-controls-preventing-duplicate-and-unauthorized-suppliers",
   "title": "Vendor Master Data Controls: Stopping Duplicate & Fake Suppliers",
   "description": "Protect your supply chain with robust vendor master data controls. Learn how to prevent duplicate payments, fake suppliers, and banking fraud.",
