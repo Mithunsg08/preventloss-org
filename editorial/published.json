@@ -131,6 +131,12 @@
       "topic": "How to investigate inventory shrinkage systematically",
       "slug": "how-to-investigate-inventory-shrinkage-systematically",
       "date": "2026-12-22"
+    },
+    {
+      "category": "Procurement",
+      "topic": "Vendor master data controls: preventing duplicate and unauthorized suppliers",
+      "slug": "vendor-master-data-controls-preventing-duplicate-and-unauthorized-suppliers",
+      "date": "2026-12-22"
     }
   ]
 }

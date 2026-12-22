@@ -1,5 +1,17 @@
 [
  {
+  "slug": "vendor-master-data-controls-preventing-duplicate-and-unauthorized-suppliers",
+  "title": "Vendor Master Data Controls: Stopping Duplicate & Fake Suppliers",
+  "description": "Protect your supply chain with robust vendor master data controls. Learn how to prevent duplicate payments, fake suppliers, and banking fraud.",
+  "excerpt": "Master vendor data controls are your primary defense against fraudulent supplier creation, duplicate vendor profiles, and unauthorized bank account modifications.",
+  "category": "procurement",
+  "published": "2026-12-22",
+  "modified": "2026-12-22",
+  "minutes": 5,
+  "featured": false,
+  "legacy": false
+ },
+ {
   "slug": "how-to-investigate-inventory-shrinkage-systematically",
   "title": "How to Investigate Inventory Shrinkage Systematically",
   "description": "Learn how to investigate inventory shrinkage systematically using variance validation, root cause analysis, and evidence-based corrective action.",

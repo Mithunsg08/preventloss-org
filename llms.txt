@@ -45,7 +45,8 @@ Every article lists its sources, includes FAQs and key takeaways, and is free to
 
 ## Procurement
 
-- [Procurement topic page](https://preventloss.org/categories/procurement.html): Procurement guides: purchasing controls, vendor fraud, three-way matching, supplier management and cost-saving practices for buyers. (2 articles)
+- [Procurement topic page](https://preventloss.org/categories/procurement.html): Procurement guides: purchasing controls, vendor fraud, three-way matching, supplier management and cost-saving practices for buyers. (3 articles)
+- [Vendor Master Data Controls: Stopping Duplicate & Fake Suppliers](https://preventloss.org/articles/vendor-master-data-controls-preventing-duplicate-and-unauthorized-suppliers.html): Protect your supply chain with robust vendor master data controls. Learn how to prevent duplicate payments, fake suppliers, and banking fraud.
 - [Best Procurement Software 2026: Free, Affordable & Best Overall (USA)](https://preventloss.org/articles/best-procurement-software.html): The best procurement software for US businesses in 2026 — top free tools, the most affordable paid options, the best overall platforms, and our single top…
 - [Vendor Fraud Prevention: How to Protect Your Supply Chain](https://preventloss.org/articles/vendor-fraud-prevention.html): Vendor fraud quietly drains more money than most businesses realize. Here's how overbilling, short shipments, and kickback schemes actually happen — and the…
 

@@ -8,6 +8,14 @@
     <lastBuildDate>Tue, 22 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://preventloss.org/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Vendor Master Data Controls: Stopping Duplicate &amp; Fake Suppliers</title>
+      <link>https://preventloss.org/articles/vendor-master-data-controls-preventing-duplicate-and-unauthorized-suppliers.html</link>
+      <guid isPermaLink="true">https://preventloss.org/articles/vendor-master-data-controls-preventing-duplicate-and-unauthorized-suppliers.html</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Procurement</category>
+      <description>Protect your supply chain with robust vendor master data controls. Learn how to prevent duplicate payments, fake suppliers, and banking fraud.</description>
+    </item>
+    <item>
       <title>How to Investigate Inventory Shrinkage Systematically</title>
       <link>https://preventloss.org/articles/how-to-investigate-inventory-shrinkage-systematically.html</link>
       <guid isPermaLink="true">https://preventloss.org/articles/how-to-investigate-inventory-shrinkage-systematically.html</guid>
@@ -238,14 +246,6 @@
       <pubDate>Tue, 14 Jul 2026 00:00:00 +0000</pubDate>
       <category>Loss Prevention</category>
       <description>Retailers are putting everything behind plexiglass to fight theft—but it's destroying sales.</description>
-    </item>
-    <item>
-      <title>Retail Store Layout for Loss Prevention: Design to Stop Theft</title>
-      <link>https://preventloss.org/articles/retail-store-layout-loss-prevention.html</link>
-      <guid isPermaLink="true">https://preventloss.org/articles/retail-store-layout-loss-prevention.html</guid>
-      <pubDate>Mon, 06 Jul 2026 00:00:00 +0000</pubDate>
-      <category>Loss Prevention</category>
-      <description>Can your store's design invite shoplifting? Discover how to optimize your retail store layout for loss prevention, eliminate blind spots, and deter external theft.</description>
     </item>
   </channel>
 </rss>
