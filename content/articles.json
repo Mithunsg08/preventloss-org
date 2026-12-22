@@ -1,5 +1,17 @@
 [
  {
+  "slug": "how-to-investigate-inventory-shrinkage-systematically",
+  "title": "How to Investigate Inventory Shrinkage Systematically",
+  "description": "Learn how to investigate inventory shrinkage systematically using variance validation, root cause analysis, and evidence-based corrective action.",
+  "excerpt": "A systematic inventory shrinkage investigation requires variance validation, data-driven root cause analysis, physical evidence collection, and disciplined follow-up.",
+  "category": "loss-prevention",
+  "published": "2026-12-22",
+  "modified": "2026-12-22",
+  "minutes": 5,
+  "featured": false,
+  "legacy": false
+ },
+ {
   "slug": "root-cause-analysis-warehouse-errors",
   "title": "Root Cause Analysis for Warehouse Errors: 5 Whys & Fishbone",
   "description": "Stop recurring warehouse errors using 5 Whys and fishbone diagrams. Learn evidence-based root cause analysis, corrective actions, and sustainment.",
