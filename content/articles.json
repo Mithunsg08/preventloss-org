@@ -1,5 +1,17 @@
 [
  {
+  "slug": "surprise-inventory-audits-planning-execution-evidence",
+  "title": "Surprise Inventory Audits: Planning, Execution and Evidence",
+  "description": "Master surprise inventory audits with rigorous planning, strict independence, blind counts, precise cut-offs, and structured evidence collection.",
+  "excerpt": "Learn how to plan, execute, and document surprise inventory audits with strict independence, blind counts, secure cut-offs, and clear reconciliations.",
+  "category": "internal-audit",
+  "published": "2026-12-23",
+  "modified": "2026-12-23",
+  "minutes": 6,
+  "featured": false,
+  "legacy": false
+ },
+ {
   "slug": "warehouse-inventory-accuracy-causes-improvement-plan",
   "title": "Warehouse Inventory Accuracy: Root Causes & Improvement Plan",
   "description": "Fix warehouse inventory accuracy issues with a practical improvement plan covering location discipline, scanning protocols, and transaction timing.",

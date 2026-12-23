@@ -5,8 +5,16 @@
     <link>https://preventloss.org/</link>
     <description>Practical loss prevention, inventory, procurement, audit and cost control guides.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 22 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://preventloss.org/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Surprise Inventory Audits: Planning, Execution and Evidence</title>
+      <link>https://preventloss.org/articles/surprise-inventory-audits-planning-execution-evidence.html</link>
+      <guid isPermaLink="true">https://preventloss.org/articles/surprise-inventory-audits-planning-execution-evidence.html</guid>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Internal Audit</category>
+      <description>Master surprise inventory audits with rigorous planning, strict independence, blind counts, precise cut-offs, and structured evidence collection.</description>
+    </item>
     <item>
       <title>Warehouse Inventory Accuracy: Root Causes &amp; Improvement Plan</title>
       <link>https://preventloss.org/articles/warehouse-inventory-accuracy-causes-improvement-plan.html</link>
@@ -238,14 +246,6 @@
       <pubDate>Tue, 28 Jul 2026 00:00:00 +0000</pubDate>
       <category>Loss Prevention</category>
       <description>Fitting rooms are major blind spots for retail theft. Learn how to implement fitting room count policies, attendant protocols, and smart EAS tags to stop…</description>
-    </item>
-    <item>
-      <title>Self-Checkout Theft: 5 Common Schemes and How Retailers Stop Them</title>
-      <link>https://preventloss.org/articles/self-checkout-theft.html</link>
-      <guid isPermaLink="true">https://preventloss.org/articles/self-checkout-theft.html</guid>
-      <pubDate>Mon, 27 Jul 2026 00:00:00 +0000</pubDate>
-      <category>Loss Prevention</category>
-      <description>Self-checkout lanes are a major source of retail shrink. Learn the 5 most common self-checkout theft schemes and how smart video analytics prevent loss.</description>
     </item>
   </channel>
 </rss>
