@@ -12,6 +12,18 @@
   "legacy": false
  },
  {
+  "slug": "inventory-carrying-costs-explained",
+  "title": "Inventory Carrying Costs Explained: Capital, Storage and Risk",
+  "description": "Learn how to calculate inventory carrying costs across capital, storage, insurance, obsolescence and handling with clear operational examples.",
+  "excerpt": "Inventory carrying costs represent the total expense of holding stock over time. Learn how capital, storage, insurance, obsolescence and handling impact your bottom line.",
+  "category": "cost-control",
+  "published": "2026-12-23",
+  "modified": "2026-12-23",
+  "minutes": 6,
+  "featured": false,
+  "legacy": false
+ },
+ {
   "slug": "warehouse-inventory-accuracy-causes-improvement-plan",
   "title": "Warehouse Inventory Accuracy: Root Causes & Improvement Plan",
   "description": "Fix warehouse inventory accuracy issues with a practical improvement plan covering location discipline, scanning protocols, and transaction timing.",
