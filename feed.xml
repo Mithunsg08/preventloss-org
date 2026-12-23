@@ -8,6 +8,14 @@
     <lastBuildDate>Wed, 23 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://preventloss.org/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Warehouse KPIs Without Unsafe Incentives: Measuring Performance</title>
+      <link>https://preventloss.org/articles/warehouse-kpi-definitions-safety-productivity.html</link>
+      <guid isPermaLink="true">https://preventloss.org/articles/warehouse-kpi-definitions-safety-productivity.html</guid>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Operations Excellence</category>
+      <description>Learn how to define warehouse KPIs that measure true productivity, throughput, and accuracy without incentivizing dangerous operational shortcuts.</description>
+    </item>
+    <item>
       <title>Surprise Inventory Audits: Planning, Execution and Evidence</title>
       <link>https://preventloss.org/articles/surprise-inventory-audits-planning-execution-evidence.html</link>
       <guid isPermaLink="true">https://preventloss.org/articles/surprise-inventory-audits-planning-execution-evidence.html</guid>
@@ -238,14 +246,6 @@
       <pubDate>Thu, 30 Jul 2026 00:00:00 +0000</pubDate>
       <category>Loss Prevention</category>
       <description>Eliminate register till variances and cashier skimming. Discover standard retail cash handling procedures, till audit checklists, and register balance controls.</description>
-    </item>
-    <item>
-      <title>Retail Return Fraud: 6 Common Scams and How to Stop Them</title>
-      <link>https://preventloss.org/articles/retail-return-fraud-prevention.html</link>
-      <guid isPermaLink="true">https://preventloss.org/articles/retail-return-fraud-prevention.html</guid>
-      <pubDate>Wed, 29 Jul 2026 00:00:00 +0000</pubDate>
-      <category>Loss Prevention</category>
-      <description>Stop letting fake returns and receipt fraud drain your store's profits. Learn the most common retail return scams and how to enforce bulletproof return policies.</description>
     </item>
   </channel>
 </rss>
