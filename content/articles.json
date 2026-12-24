@@ -12,6 +12,18 @@
   "legacy": false
  },
  {
+  "slug": "preventing-pos-discount-and-price-override-abuse",
+  "title": "Preventing POS Discount and Price Override Abuse",
+  "description": "Stop point-of-sale discount and price override abuse using role-based access controls, mandatory reason codes, exception reports, and balanced monitoring.",
+  "excerpt": "Learn how to stop point-of-sale discount and price override abuse through strict role-based access, mandatory reason codes, audit reports, and effective monitoring.",
+  "category": "loss-prevention",
+  "published": "2026-12-24",
+  "modified": "2026-12-24",
+  "minutes": 6,
+  "featured": false,
+  "legacy": false
+ },
+ {
   "slug": "post-migration-inventory-inaccuracies-hypothetical-case-study",
   "title": "Post-Migration Inventory Inaccuracies: A Hypothetical Case Study",
   "description": "Walk through a hypothetical inventory record inaccuracy after a system migration, covering root cause analysis, corrective actions, and key lessons.",

@@ -16,6 +16,14 @@
       <description>Learn how to reduce dead stock and accelerate inventory turnover through ageing segmentation, robust demand signals, and strict markdown governance.</description>
     </item>
     <item>
+      <title>Preventing POS Discount and Price Override Abuse</title>
+      <link>https://preventloss.org/articles/preventing-pos-discount-and-price-override-abuse.html</link>
+      <guid isPermaLink="true">https://preventloss.org/articles/preventing-pos-discount-and-price-override-abuse.html</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Loss Prevention</category>
+      <description>Stop point-of-sale discount and price override abuse using role-based access controls, mandatory reason codes, exception reports, and balanced monitoring.</description>
+    </item>
+    <item>
       <title>Post-Migration Inventory Inaccuracies: A Hypothetical Case Study</title>
       <link>https://preventloss.org/articles/post-migration-inventory-inaccuracies-hypothetical-case-study.html</link>
       <guid isPermaLink="true">https://preventloss.org/articles/post-migration-inventory-inaccuracies-hypothetical-case-study.html</guid>
@@ -238,14 +246,6 @@
       <pubDate>Fri, 14 Aug 2026 00:00:00 +0000</pubDate>
       <category>Internal Audit</category>
       <description>Stop overpaying vendor invoices. Learn how to implement three-way matching between Purchase Orders, receiving logs, and invoices to catch procurement fraud.</description>
-    </item>
-    <item>
-      <title>The $1 Unit Cost Trap: How Micro Purchase Price Variances Destroy Profit Margins</title>
-      <link>https://preventloss.org/articles/dollar-one-unit-cost-procurement-margin-loss.html</link>
-      <guid isPermaLink="true">https://preventloss.org/articles/dollar-one-unit-cost-procurement-margin-loss.html</guid>
-      <pubDate>Thu, 13 Aug 2026 00:00:00 +0000</pubDate>
-      <category>Loss Prevention</category>
-      <description>Discover how an unexamined $1 per unit procurement variance multiplies across volume to destroy gross margins, inflate carrying costs, and generate silent…</description>
     </item>
   </channel>
 </rss>
