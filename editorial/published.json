@@ -161,6 +161,12 @@
       "topic": "Warehouse KPI definitions: measuring productivity without creating unsafe incentives",
       "slug": "warehouse-kpi-definitions-safety-productivity",
       "date": "2026-12-23"
+    },
+    {
+      "category": "Real Case Study",
+      "topic": "A hypothetical inventory record inaccuracy after a system migration: finding the root cause",
+      "slug": "post-migration-inventory-inaccuracies-hypothetical-case-study",
+      "date": "2026-12-24"
     }
   ]
 }

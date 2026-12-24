@@ -84,7 +84,8 @@ Every article lists its sources, includes FAQs and key takeaways, and is free to
 
 ## Case Studies
 
-- [Case Studies topic page](https://preventloss.org/categories/real-case-study.html): Case studies of fraud, shrink and process failures: how they were found, what caused them and the controls that fixed them. (5 articles)
+- [Case Studies topic page](https://preventloss.org/categories/real-case-study.html): Case studies of fraud, shrink and process failures: how they were found, what caused them and the controls that fixed them. (6 articles)
+- [Post-Migration Inventory Inaccuracies: A Hypothetical Case Study](https://preventloss.org/articles/post-migration-inventory-inaccuracies-hypothetical-case-study.html): Walk through a hypothetical inventory record inaccuracy after a system migration, covering root cause analysis, corrective actions, and key lessons.
 - [Retail Refund Exceptions: A Fictional Case Study in Audit Methodology](https://preventloss.org/articles/retail-refund-exceptions-fictional-case-study.html): Learn how internal audit teams identify control gaps in refund processes using this fictional retail case study focused on fair investigation and process.
 - [Duplicate Payment Recovery: A Hypothetical Case Study](https://preventloss.org/articles/duplicate-payment-recovery-hypothetical-case-study.html): Explore a hypothetical duplicate payment recovery case study. Learn how accounts payable teams find, investigate, and fix billing root causes.
 - [Receiving Discrepancy Investigation: A Fictional Case Study](https://preventloss.org/articles/receiving-discrepancy-investigation-case-study.html): Explore a fictional composite receiving discrepancy investigation, tracing an inventory short delivery from dock receipt to verified root cause.

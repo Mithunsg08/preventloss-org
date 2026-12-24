@@ -1,5 +1,17 @@
 [
  {
+  "slug": "post-migration-inventory-inaccuracies-hypothetical-case-study",
+  "title": "Post-Migration Inventory Inaccuracies: A Hypothetical Case Study",
+  "description": "Walk through a hypothetical inventory record inaccuracy after a system migration, covering root cause analysis, corrective actions, and key lessons.",
+  "excerpt": "Explore a hypothetical case study on investigating inventory record inaccuracies following an enterprise system migration, from trigger to root cause.",
+  "category": "real-case-study",
+  "published": "2026-12-24",
+  "modified": "2026-12-24",
+  "minutes": 4,
+  "featured": false,
+  "legacy": false
+ },
+ {
   "slug": "warehouse-kpi-definitions-safety-productivity",
   "title": "Warehouse KPIs Without Unsafe Incentives: Measuring Performance",
   "description": "Learn how to define warehouse KPIs that measure true productivity, throughput, and accuracy without incentivizing dangerous operational shortcuts.",
