@@ -167,6 +167,12 @@
       "topic": "A hypothetical inventory record inaccuracy after a system migration: finding the root cause",
       "slug": "post-migration-inventory-inaccuracies-hypothetical-case-study",
       "date": "2026-12-24"
+    },
+    {
+      "category": "Inventory Management",
+      "topic": "How to reduce dead stock and improve inventory turnover",
+      "slug": "reducing-dead-stock-and-improving-inventory-turnover",
+      "date": "2026-12-24"
     }
   ]
 }

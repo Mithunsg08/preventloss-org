@@ -8,6 +8,14 @@
     <lastBuildDate>Thu, 24 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://preventloss.org/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Reducing Dead Stock and Improving Inventory Turnover</title>
+      <link>https://preventloss.org/articles/reducing-dead-stock-and-improving-inventory-turnover.html</link>
+      <guid isPermaLink="true">https://preventloss.org/articles/reducing-dead-stock-and-improving-inventory-turnover.html</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Inventory Management</category>
+      <description>Learn how to reduce dead stock and accelerate inventory turnover through ageing segmentation, robust demand signals, and strict markdown governance.</description>
+    </item>
+    <item>
       <title>Post-Migration Inventory Inaccuracies: A Hypothetical Case Study</title>
       <link>https://preventloss.org/articles/post-migration-inventory-inaccuracies-hypothetical-case-study.html</link>
       <guid isPermaLink="true">https://preventloss.org/articles/post-migration-inventory-inaccuracies-hypothetical-case-study.html</guid>
@@ -238,14 +246,6 @@
       <pubDate>Thu, 13 Aug 2026 00:00:00 +0000</pubDate>
       <category>Loss Prevention</category>
       <description>Discover how an unexamined $1 per unit procurement variance multiplies across volume to destroy gross margins, inflate carrying costs, and generate silent…</description>
-    </item>
-    <item>
-      <title>Retail Backroom Security: Vendor Receiving and Dock Theft Controls</title>
-      <link>https://preventloss.org/articles/retail-backroom-security-controls.html</link>
-      <guid isPermaLink="true">https://preventloss.org/articles/retail-backroom-security-controls.html</guid>
-      <pubDate>Fri, 31 Jul 2026 00:00:00 +0000</pubDate>
-      <category>Loss Prevention</category>
-      <description>Inventory loss often happens before stock reaches the floor. Learn standard operating procedures for vendor receiving, backdoor security, and trash audit checks.</description>
     </item>
   </channel>
 </rss>

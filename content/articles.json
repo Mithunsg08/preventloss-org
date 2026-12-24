@@ -1,5 +1,17 @@
 [
  {
+  "slug": "reducing-dead-stock-and-improving-inventory-turnover",
+  "title": "Reducing Dead Stock and Improving Inventory Turnover",
+  "description": "Learn how to reduce dead stock and accelerate inventory turnover through ageing segmentation, robust demand signals, and strict markdown governance.",
+  "excerpt": "Reduce dead stock and accelerate inventory turnover using age segmentation, rigorous demand signals, disciplined replenishment, and active markdown governance.",
+  "category": "inventory-management",
+  "published": "2026-12-24",
+  "modified": "2026-12-24",
+  "minutes": 6,
+  "featured": false,
+  "legacy": false
+ },
+ {
   "slug": "post-migration-inventory-inaccuracies-hypothetical-case-study",
   "title": "Post-Migration Inventory Inaccuracies: A Hypothetical Case Study",
   "description": "Walk through a hypothetical inventory record inaccuracy after a system migration, covering root cause analysis, corrective actions, and key lessons.",
