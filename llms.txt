@@ -65,7 +65,8 @@ Every article lists its sources, includes FAQs and key takeaways, and is free to
 
 ## Cost Control
 
-- [Cost Control topic page](https://preventloss.org/categories/cost-control.html): Cost control guides: budgeting, variance analysis, margin protection, cost to serve and practical ways to cut waste without hurting service. (8 articles)
+- [Cost Control topic page](https://preventloss.org/categories/cost-control.html): Cost control guides: budgeting, variance analysis, margin protection, cost to serve and practical ways to cut waste without hurting service. (9 articles)
+- [Building an Operating Budget with Line-Level Accountability](https://preventloss.org/articles/building-an-operating-budget-with-line-level-accountability.html): Learn how to build an operating budget with line-level accountability, strict ownership controls, clear evidence trails, and a regular review cadence.
 - [Inventory Carrying Costs Explained: Capital, Storage and Risk](https://preventloss.org/articles/inventory-carrying-costs-explained.html): Learn how to calculate inventory carrying costs across capital, storage, insurance, obsolescence and handling with clear operational examples.
 - [How to Build a Useful Operational Loss Dashboard](https://preventloss.org/articles/how-to-build-a-useful-operational-loss-dashboard.html): Learn how to build an operational loss dashboard that drives accountability with actionable KPIs, proper denominators, thresholds, and drilldowns.
 - [Retail Waste Reduction: Controlling Spoilage from Dock to Disposal](https://preventloss.org/articles/retail-waste-reduction-controlling-spoilage.html): Reduce retail waste and improve profit margins with precise controls for receiving, rotation, markdowns, and disposal documentation from dock to register.

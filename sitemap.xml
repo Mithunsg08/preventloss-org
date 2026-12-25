@@ -38,7 +38,7 @@
   </url>
   <url>
     <loc>https://preventloss.org/categories/cost-control.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
@@ -80,6 +80,12 @@
   </url>
   <url>
     <loc>https://preventloss.org/articles/how-to-build-a-risk-based-internal-audit-plan.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://preventloss.org/articles/building-an-operating-budget-with-line-level-accountability.html</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
