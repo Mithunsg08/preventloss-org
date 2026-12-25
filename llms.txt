@@ -53,7 +53,8 @@ Every article lists its sources, includes FAQs and key takeaways, and is free to
 
 ## Internal Audit
 
-- [Internal Audit topic page](https://preventloss.org/categories/internal-audit.html): Internal audit guides: risk-based planning, control testing, fraud risk assessment, evidence, reporting and follow-up for operations teams. (7 articles)
+- [Internal Audit topic page](https://preventloss.org/categories/internal-audit.html): Internal audit guides: risk-based planning, control testing, fraud risk assessment, evidence, reporting and follow-up for operations teams. (8 articles)
+- [How to Build a Risk-Based Internal Audit Plan](https://preventloss.org/articles/how-to-build-a-risk-based-internal-audit-plan.html): Learn how to build a practical, risk-based internal audit plan with step-by-step guidance on ownership, control testing, and review cadences.
 - [Surprise Inventory Audits: Planning, Execution and Evidence](https://preventloss.org/articles/surprise-inventory-audits-planning-execution-evidence.html): Master surprise inventory audits with rigorous planning, strict independence, blind counts, precise cut-offs, and structured evidence collection.
 - [How to Write an Audit Finding That Leads to Corrective Action](https://preventloss.org/articles/how-to-write-an-audit-finding-that-leads-to-corrective-action.html): Learn how to write a clear, actionable internal audit finding using condition, criteria, cause, impact, recommendation, owner, due date, and validation.
 - [How to Create a Risk-Based Warehouse Audit Checklist](https://preventloss.org/articles/how-to-create-a-risk-based-warehouse-audit-checklist.html): Learn to design a risk-based warehouse audit checklist. Build a scalable system to identify operational gaps, verify inventory accuracy, and prevent loss.

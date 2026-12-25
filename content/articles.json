@@ -12,6 +12,18 @@
   "legacy": false
  },
  {
+  "slug": "how-to-build-a-risk-based-internal-audit-plan",
+  "title": "How to Build a Risk-Based Internal Audit Plan",
+  "description": "Learn how to build a practical, risk-based internal audit plan with step-by-step guidance on ownership, control testing, and review cadences.",
+  "excerpt": "A risk-based internal audit plan targets operational vulnerabilities where financial or physical loss is most likely to occur.",
+  "category": "internal-audit",
+  "published": "2026-12-25",
+  "modified": "2026-12-25",
+  "minutes": 5,
+  "featured": false,
+  "legacy": false
+ },
+ {
   "slug": "reducing-dead-stock-and-improving-inventory-turnover",
   "title": "Reducing Dead Stock and Improving Inventory Turnover",
   "description": "Learn how to reduce dead stock and accelerate inventory turnover through ageing segmentation, robust demand signals, and strict markdown governance.",
