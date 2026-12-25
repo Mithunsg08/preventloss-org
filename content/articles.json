@@ -1,5 +1,17 @@
 [
  {
+  "slug": "how-to-set-up-purchase-requisition-approval-workflows",
+  "title": "How to Set Up Purchase Requisition Approval Workflows",
+  "description": "Learn how to build a practical purchase requisition approval workflow with clear ownership, controls, audit evidence, and review cadences.",
+  "excerpt": "Set up a robust purchase requisition approval workflow to stop unauthorized spending, enforce segregation of duties, and maintain clean audit trails.",
+  "category": "procurement",
+  "published": "2026-12-25",
+  "modified": "2026-12-25",
+  "minutes": 5,
+  "featured": false,
+  "legacy": false
+ },
+ {
   "slug": "reducing-dead-stock-and-improving-inventory-turnover",
   "title": "Reducing Dead Stock and Improving Inventory Turnover",
   "description": "Learn how to reduce dead stock and accelerate inventory turnover through ageing segmentation, robust demand signals, and strict markdown governance.",

@@ -179,6 +179,12 @@
       "topic": "How to prevent point-of-sale discount and price override abuse",
       "slug": "preventing-pos-discount-and-price-override-abuse",
       "date": "2026-12-24"
+    },
+    {
+      "category": "Procurement",
+      "topic": "How to set up purchase requisition approval workflows",
+      "slug": "how-to-set-up-purchase-requisition-approval-workflows",
+      "date": "2026-12-25"
     }
   ]
 }
