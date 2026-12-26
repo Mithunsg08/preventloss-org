@@ -5,8 +5,16 @@
     <link>https://preventloss.org/</link>
     <description>Practical loss prevention, inventory, procurement, audit and cost control guides.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 25 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://preventloss.org/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>How to Train Staff on SOPs and Verify Understanding</title>
+      <link>https://preventloss.org/articles/how-to-train-staff-on-sops-and-verify-understanding.html</link>
+      <guid isPermaLink="true">https://preventloss.org/articles/how-to-train-staff-on-sops-and-verify-understanding.html</guid>
+      <pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Operations Excellence</category>
+      <description>Learn how to train staff on standard operating procedures, verify comprehension, maintain audit evidence, and handle operational exceptions effectively.</description>
+    </item>
     <item>
       <title>How to Set Up Purchase Requisition Approval Workflows</title>
       <link>https://preventloss.org/articles/how-to-set-up-purchase-requisition-approval-workflows.html</link>
@@ -238,14 +246,6 @@
       <pubDate>Wed, 02 Sep 2026 00:00:00 +0000</pubDate>
       <category>Internal Audit</category>
       <description>Detect retail operational leakages in seconds with OpsReveal. Run client-side GRN audits, margin erosion checks, write-off cross-audits, and stock ageing…</description>
-    </item>
-    <item>
-      <title>Scrap &amp; Waste Theft in Manufacturing: Stopping Raw Material Diversion</title>
-      <link>https://preventloss.org/articles/preventing-scrap-and-waste-theft.html</link>
-      <guid isPermaLink="true">https://preventloss.org/articles/preventing-scrap-and-waste-theft.html</guid>
-      <pubDate>Mon, 17 Aug 2026 00:00:00 +0000</pubDate>
-      <category>Loss Prevention</category>
-      <description>Are your scrap and write-off logs hiding internal theft? Discover how to track material yield, audit scrap bins, and prevent raw material theft in production.</description>
     </item>
   </channel>
 </rss>

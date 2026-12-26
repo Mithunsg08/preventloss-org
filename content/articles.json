@@ -1,5 +1,17 @@
 [
  {
+  "slug": "how-to-train-staff-on-sops-and-verify-understanding",
+  "title": "How to Train Staff on SOPs and Verify Understanding",
+  "description": "Learn how to train staff on standard operating procedures, verify comprehension, maintain audit evidence, and handle operational exceptions effectively.",
+  "excerpt": "A practical guide for operations leaders on training staff on SOPs, verifying actual understanding, keeping evidence, and managing exceptions.",
+  "category": "operations-excellence",
+  "published": "2026-12-26",
+  "modified": "2026-12-26",
+  "minutes": 4,
+  "featured": false,
+  "legacy": false
+ },
+ {
   "slug": "how-to-set-up-purchase-requisition-approval-workflows",
   "title": "How to Set Up Purchase Requisition Approval Workflows",
   "description": "Learn how to build a practical purchase requisition approval workflow with clear ownership, controls, audit evidence, and review cadences.",
