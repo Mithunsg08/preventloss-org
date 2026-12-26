@@ -13,7 +13,8 @@ Every article lists its sources, includes FAQs and key takeaways, and is free to
 
 ## Loss Prevention
 
-- [Loss Prevention topic page](https://preventloss.org/categories/loss-prevention.html): Loss prevention guides for retailers and operators: employee theft, shrinkage, fraud controls, investigations, cash handling and policies. (21 articles)
+- [Loss Prevention topic page](https://preventloss.org/categories/loss-prevention.html): Loss prevention guides for retailers and operators: employee theft, shrinkage, fraud controls, investigations, cash handling and policies. (22 articles)
+- [How to Run a Loss Prevention Awareness Training Program](https://preventloss.org/articles/how-to-run-a-loss-prevention-awareness-training-program.html): A step-by-step guide to running a store staff loss prevention awareness program, covering ownership, controls, and compliance evidence.
 - [Preventing POS Discount and Price Override Abuse](https://preventloss.org/articles/preventing-pos-discount-and-price-override-abuse.html): Stop point-of-sale discount and price override abuse using role-based access controls, mandatory reason codes, exception reports, and balanced monitoring.
 - [How to Investigate Inventory Shrinkage Systematically](https://preventloss.org/articles/how-to-investigate-inventory-shrinkage-systematically.html): Learn how to investigate inventory shrinkage systematically using variance validation, root cause analysis, and evidence-based corrective action.
 - [SOC 2 vs. ISO 27001: Which Compliance Prevents More Security Losses?](https://preventloss.org/articles/soc2-vs-iso27001-security-loss-prevention.html): Compare SOC 2 Type II and ISO 27001 to determine which compliance framework effectively prevents data breach losses, financial penalties, and operational downtime.
@@ -25,7 +26,6 @@ Every article lists its sources, includes FAQs and key takeaways, and is free to
 - [Retail Return Fraud: 6 Common Scams and How to Stop Them](https://preventloss.org/articles/retail-return-fraud-prevention.html): Stop letting fake returns and receipt fraud drain your store's profits. Learn the most common retail return scams and how to enforce bulletproof return policies.
 - [Fitting Room Theft Prevention: Best Operational Policies for Clothing Stores](https://preventloss.org/articles/fitting-room-theft-prevention.html): Fitting rooms are major blind spots for retail theft. Learn how to implement fitting room count policies, attendant protocols, and smart EAS tags to stop…
 - [Self-Checkout Theft: 5 Common Schemes and How Retailers Stop Them](https://preventloss.org/articles/self-checkout-theft.html): Self-checkout lanes are a major source of retail shrink. Learn the 5 most common self-checkout theft schemes and how smart video analytics prevent loss.
-- [The Death of the Open Aisle: Why Retailers Are Locking Everything Up — and How It's Backfiring](https://preventloss.org/articles/retail-shoplifting-crisis-locking-merchandise.html): Retailers are putting everything behind plexiglass to fight theft—but it's destroying sales.
 
 ## Inventory Management
 
