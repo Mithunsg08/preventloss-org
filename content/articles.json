@@ -1,5 +1,17 @@
 [
  {
+  "slug": "multi-register-cash-shortage-review-case-study",
+  "title": "Investigating a Cash Shortage: A Hypothetical Multi-Register Case Study",
+  "description": "Walk through a hypothetical cash shortage review at a multi-register retail store, covering triggers, investigation steps, and corrective action.",
+  "excerpt": "A step-by-step hypothetical case study of investigating a multi-register cash shortage, from initial trigger to root cause and corrective controls.",
+  "category": "real-case-study",
+  "published": "2026-12-26",
+  "modified": "2026-12-26",
+  "minutes": 5,
+  "featured": false,
+  "legacy": false
+ },
+ {
   "slug": "how-to-train-staff-on-sops-and-verify-understanding",
   "title": "How to Train Staff on SOPs and Verify Understanding",
   "description": "Learn how to train staff on standard operating procedures, verify comprehension, maintain audit evidence, and handle operational exceptions effectively.",
