@@ -12,6 +12,18 @@
   "legacy": false
  },
  {
+  "slug": "building-purchasing-policy-approval-limits",
+  "title": "Building a Robust Purchasing Policy with Clear Approval Limits",
+  "description": "Create a secure procurement workflow with defined approval limits, clear ownership, and audit-ready documentation to prevent financial leakage and fraud.",
+  "excerpt": "A well-structured purchasing policy prevents unauthorized spending by setting strict approval limits, defining clear ownership, and maintaining verifiable records.",
+  "category": "procurement",
+  "published": "2026-12-27",
+  "modified": "2026-12-27",
+  "minutes": 5,
+  "featured": false,
+  "legacy": false
+ },
+ {
   "slug": "multi-register-cash-shortage-review-case-study",
   "title": "Investigating a Cash Shortage: A Hypothetical Multi-Register Case Study",
   "description": "Walk through a hypothetical cash shortage review at a multi-register retail store, covering triggers, investigation steps, and corrective action.",

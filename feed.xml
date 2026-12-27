@@ -16,6 +16,14 @@
       <description>Learn how to build a reliable inventory receiving process with clear ownership, physical controls, discrepancy workflows, and review cadences.</description>
     </item>
     <item>
+      <title>Building a Robust Purchasing Policy with Clear Approval Limits</title>
+      <link>https://preventloss.org/articles/building-purchasing-policy-approval-limits.html</link>
+      <guid isPermaLink="true">https://preventloss.org/articles/building-purchasing-policy-approval-limits.html</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Procurement</category>
+      <description>Create a secure procurement workflow with defined approval limits, clear ownership, and audit-ready documentation to prevent financial leakage and fraud.</description>
+    </item>
+    <item>
       <title>Investigating a Cash Shortage: A Hypothetical Multi-Register Case Study</title>
       <link>https://preventloss.org/articles/multi-register-cash-shortage-review-case-study.html</link>
       <guid isPermaLink="true">https://preventloss.org/articles/multi-register-cash-shortage-review-case-study.html</guid>
@@ -238,14 +246,6 @@
       <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
       <category>Internal Audit</category>
       <description>Master segregation of duties in inventory and purchasing with practical examples, compensating controls for lean teams, and audit testing strategies.</description>
-    </item>
-    <item>
-      <title>How to Calculate and Investigate Product Margin Erosion</title>
-      <link>https://preventloss.org/articles/how-to-calculate-and-investigate-product-margin-erosion.html</link>
-      <guid isPermaLink="true">https://preventloss.org/articles/how-to-calculate-and-investigate-product-margin-erosion.html</guid>
-      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
-      <category>Cost Control</category>
-      <description>Learn how to calculate product margin erosion, investigate hidden costs like freight and returns, and protect your profitability using strict controls.</description>
     </item>
   </channel>
 </rss>
