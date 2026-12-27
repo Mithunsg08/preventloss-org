@@ -5,8 +5,16 @@
     <link>https://preventloss.org/</link>
     <description>Practical loss prevention, inventory, procurement, audit and cost control guides.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 26 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://preventloss.org/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>How to Set Up a Reliable Inventory Receiving Process</title>
+      <link>https://preventloss.org/articles/how-to-set-up-a-reliable-inventory-receiving-process.html</link>
+      <guid isPermaLink="true">https://preventloss.org/articles/how-to-set-up-a-reliable-inventory-receiving-process.html</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Inventory Management</category>
+      <description>Learn how to build a reliable inventory receiving process with clear ownership, physical controls, discrepancy workflows, and review cadences.</description>
+    </item>
     <item>
       <title>Investigating a Cash Shortage: A Hypothetical Multi-Register Case Study</title>
       <link>https://preventloss.org/articles/multi-register-cash-shortage-review-case-study.html</link>
@@ -238,14 +246,6 @@
       <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
       <category>Cost Control</category>
       <description>Learn how to calculate product margin erosion, investigate hidden costs like freight and returns, and protect your profitability using strict controls.</description>
-    </item>
-    <item>
-      <title>FEFO vs FIFO in Warehouse Operations: Choosing the Right Method</title>
-      <link>https://preventloss.org/articles/fefo-vs-fifo-in-warehouse-operations.html</link>
-      <guid isPermaLink="true">https://preventloss.org/articles/fefo-vs-fifo-in-warehouse-operations.html</guid>
-      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
-      <category>Inventory Management</category>
-      <description>Compare FEFO and FIFO inventory methods for warehouses. Learn operational differences, traceability requirements, and implementation checks.</description>
     </item>
   </channel>
 </rss>

@@ -1,5 +1,17 @@
 [
  {
+  "slug": "how-to-set-up-a-reliable-inventory-receiving-process",
+  "title": "How to Set Up a Reliable Inventory Receiving Process",
+  "description": "Learn how to build a reliable inventory receiving process with clear ownership, physical controls, discrepancy workflows, and review cadences.",
+  "excerpt": "A reliable inventory receiving process stops supply chain leaks before stock ever enters your warehouse or retail sales floor.",
+  "category": "inventory-management",
+  "published": "2026-12-27",
+  "modified": "2026-12-27",
+  "minutes": 5,
+  "featured": false,
+  "legacy": false
+ },
+ {
   "slug": "multi-register-cash-shortage-review-case-study",
   "title": "Investigating a Cash Shortage: A Hypothetical Multi-Register Case Study",
   "description": "Walk through a hypothetical cash shortage review at a multi-register retail store, covering triggers, investigation steps, and corrective action.",
