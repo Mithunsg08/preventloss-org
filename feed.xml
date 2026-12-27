@@ -16,6 +16,14 @@
       <description>Learn how to build a reliable inventory receiving process with clear ownership, physical controls, discrepancy workflows, and review cadences.</description>
     </item>
     <item>
+      <title>How to Perform an Internal Control Risk Assessment</title>
+      <link>https://preventloss.org/articles/how-to-perform-an-internal-control-risk-assessment.html</link>
+      <guid isPermaLink="true">https://preventloss.org/articles/how-to-perform-an-internal-control-risk-assessment.html</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Internal Audit</category>
+      <description>Learn how to perform an internal control risk assessment with a step-by-step guide covering ownership, evidence retention, exceptions, and reviews.</description>
+    </item>
+    <item>
       <title>Building a Robust Purchasing Policy with Clear Approval Limits</title>
       <link>https://preventloss.org/articles/building-purchasing-policy-approval-limits.html</link>
       <guid isPermaLink="true">https://preventloss.org/articles/building-purchasing-policy-approval-limits.html</guid>
@@ -238,14 +246,6 @@
       <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
       <category>Inventory Management</category>
       <description>Build an effective cycle counting program by mastering ABC stratification, variance investigation, and root-cause analysis for long-term inventory accuracy.</description>
-    </item>
-    <item>
-      <title>Segregation of Duties in Inventory &amp; Purchasing</title>
-      <link>https://preventloss.org/articles/segregation-of-duties-inventory-purchasing-examples.html</link>
-      <guid isPermaLink="true">https://preventloss.org/articles/segregation-of-duties-inventory-purchasing-examples.html</guid>
-      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
-      <category>Internal Audit</category>
-      <description>Master segregation of duties in inventory and purchasing with practical examples, compensating controls for lean teams, and audit testing strategies.</description>
     </item>
   </channel>
 </rss>

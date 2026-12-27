@@ -12,6 +12,18 @@
   "legacy": false
  },
  {
+  "slug": "how-to-perform-an-internal-control-risk-assessment",
+  "title": "How to Perform an Internal Control Risk Assessment",
+  "description": "Learn how to perform an internal control risk assessment with a step-by-step guide covering ownership, evidence retention, exceptions, and reviews.",
+  "excerpt": "A practical step-by-step guide to conducting an internal control risk assessment, covering ownership, control design, evidence collection, and review cadence.",
+  "category": "internal-audit",
+  "published": "2026-12-27",
+  "modified": "2026-12-27",
+  "minutes": 5,
+  "featured": false,
+  "legacy": false
+ },
+ {
   "slug": "building-purchasing-policy-approval-limits",
   "title": "Building a Robust Purchasing Policy with Clear Approval Limits",
   "description": "Create a secure procurement workflow with defined approval limits, clear ownership, and audit-ready documentation to prevent financial leakage and fraud.",
