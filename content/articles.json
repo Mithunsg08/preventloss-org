@@ -24,6 +24,18 @@
   "legacy": false
  },
  {
+  "slug": "dock-theft-investigation-case-study",
+  "title": "Dock Theft Investigation: From Seal Discrepancy to Controls",
+  "description": "Walk through a hypothetical dock theft investigation, tracing a seal discrepancy to root causes, corrective actions, and supply chain control updates.",
+  "excerpt": "A hypothetical case study walking warehouse managers through a dock theft investigation triggered by a seal discrepancy, root cause analysis, and corrective controls.",
+  "category": "real-case-study",
+  "published": "2026-12-28",
+  "modified": "2026-12-28",
+  "minutes": 5,
+  "featured": false,
+  "legacy": false
+ },
+ {
   "slug": "how-to-set-up-a-reliable-inventory-receiving-process",
   "title": "How to Set Up a Reliable Inventory Receiving Process",
   "description": "Learn how to build a reliable inventory receiving process with clear ownership, physical controls, discrepancy workflows, and review cadences.",

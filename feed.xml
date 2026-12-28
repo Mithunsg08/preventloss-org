@@ -24,6 +24,14 @@
       <description>Learn how to implement zero-based budgeting for warehouse and retail operations with a step-by-step framework for ownership, controls, and evidence.</description>
     </item>
     <item>
+      <title>Dock Theft Investigation: From Seal Discrepancy to Controls</title>
+      <link>https://preventloss.org/articles/dock-theft-investigation-case-study.html</link>
+      <guid isPermaLink="true">https://preventloss.org/articles/dock-theft-investigation-case-study.html</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Case Studies</category>
+      <description>Walk through a hypothetical dock theft investigation, tracing a seal discrepancy to root causes, corrective actions, and supply chain control updates.</description>
+    </item>
+    <item>
       <title>How to Set Up a Reliable Inventory Receiving Process</title>
       <link>https://preventloss.org/articles/how-to-set-up-a-reliable-inventory-receiving-process.html</link>
       <guid isPermaLink="true">https://preventloss.org/articles/how-to-set-up-a-reliable-inventory-receiving-process.html</guid>
@@ -238,14 +246,6 @@
       <pubDate>Sat, 19 Dec 2026 00:00:00 +0000</pubDate>
       <category>Internal Audit</category>
       <description>Learn to design a risk-based warehouse audit checklist. Build a scalable system to identify operational gaps, verify inventory accuracy, and prevent loss.</description>
-    </item>
-    <item>
-      <title>Warehouse Receiving SOP: Step-by-Step Control-Focused Process</title>
-      <link>https://preventloss.org/articles/warehouse-receiving-sop-step-by-step-control-focused-process.html</link>
-      <guid isPermaLink="true">https://preventloss.org/articles/warehouse-receiving-sop-step-by-step-control-focused-process.html</guid>
-      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
-      <category>Operations Excellence</category>
-      <description>Implement a rigorous warehouse receiving SOP with step-by-step controls for dock scheduling, document checks, physical counts, and discrepancy resolution.</description>
     </item>
   </channel>
 </rss>
