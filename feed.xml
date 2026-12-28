@@ -8,6 +8,14 @@
     <lastBuildDate>Mon, 28 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://preventloss.org/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>How to Document Standard Operating Procedures That People Follow</title>
+      <link>https://preventloss.org/articles/how-to-document-standard-operating-procedures.html</link>
+      <guid isPermaLink="true">https://preventloss.org/articles/how-to-document-standard-operating-procedures.html</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Operations Excellence</category>
+      <description>Learn how to document standard operating procedures that employees actually follow through clear ownership, practical controls, and strict review cadences.</description>
+    </item>
+    <item>
       <title>How to Do Zero-Based Budgeting for Operations</title>
       <link>https://preventloss.org/articles/how-to-do-zero-based-budgeting-for-operations.html</link>
       <guid isPermaLink="true">https://preventloss.org/articles/how-to-do-zero-based-budgeting-for-operations.html</guid>
@@ -238,14 +246,6 @@
       <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
       <category>Operations Excellence</category>
       <description>Implement a rigorous warehouse receiving SOP with step-by-step controls for dock scheduling, document checks, physical counts, and discrepancy resolution.</description>
-    </item>
-    <item>
-      <title>Receiving Discrepancy Investigation: A Fictional Case Study</title>
-      <link>https://preventloss.org/articles/receiving-discrepancy-investigation-case-study.html</link>
-      <guid isPermaLink="true">https://preventloss.org/articles/receiving-discrepancy-investigation-case-study.html</guid>
-      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
-      <category>Case Studies</category>
-      <description>Explore a fictional composite receiving discrepancy investigation, tracing an inventory short delivery from dock receipt to verified root cause.</description>
     </item>
   </channel>
 </rss>
