@@ -5,8 +5,16 @@
     <link>https://preventloss.org/</link>
     <description>Practical loss prevention, inventory, procurement, audit and cost control guides.</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 27 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://preventloss.org/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>How to Do Zero-Based Budgeting for Operations</title>
+      <link>https://preventloss.org/articles/how-to-do-zero-based-budgeting-for-operations.html</link>
+      <guid isPermaLink="true">https://preventloss.org/articles/how-to-do-zero-based-budgeting-for-operations.html</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Cost Control</category>
+      <description>Learn how to implement zero-based budgeting for warehouse and retail operations with a step-by-step framework for ownership, controls, and evidence.</description>
+    </item>
     <item>
       <title>How to Set Up a Reliable Inventory Receiving Process</title>
       <link>https://preventloss.org/articles/how-to-set-up-a-reliable-inventory-receiving-process.html</link>
@@ -238,14 +246,6 @@
       <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
       <category>Case Studies</category>
       <description>Explore a fictional composite receiving discrepancy investigation, tracing an inventory short delivery from dock receipt to verified root cause.</description>
-    </item>
-    <item>
-      <title>Cycle Counting Programs: Variance Analysis and Accuracy Discipline</title>
-      <link>https://preventloss.org/articles/cycle-counting-programs-variance-analysis-accuracy-discipline.html</link>
-      <guid isPermaLink="true">https://preventloss.org/articles/cycle-counting-programs-variance-analysis-accuracy-discipline.html</guid>
-      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
-      <category>Inventory Management</category>
-      <description>Build an effective cycle counting program by mastering ABC stratification, variance investigation, and root-cause analysis for long-term inventory accuracy.</description>
     </item>
   </channel>
 </rss>

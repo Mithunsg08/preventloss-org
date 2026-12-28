@@ -1,5 +1,17 @@
 [
  {
+  "slug": "how-to-do-zero-based-budgeting-for-operations",
+  "title": "How to Do Zero-Based Budgeting for Operations",
+  "description": "Learn how to implement zero-based budgeting for warehouse and retail operations with a step-by-step framework for ownership, controls, and evidence.",
+  "excerpt": "A practical guide to zero-based budgeting for operational expenses, featuring steps for baseline justification, ownership assignment, and control mechanisms.",
+  "category": "cost-control",
+  "published": "2026-12-28",
+  "modified": "2026-12-28",
+  "minutes": 4,
+  "featured": false,
+  "legacy": false
+ },
+ {
   "slug": "how-to-set-up-a-reliable-inventory-receiving-process",
   "title": "How to Set Up a Reliable Inventory Receiving Process",
   "description": "Learn how to build a reliable inventory receiving process with clear ownership, physical controls, discrepancy workflows, and review cadences.",
