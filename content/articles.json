@@ -12,6 +12,18 @@
   "legacy": false
  },
  {
+  "slug": "perpetual-vs-periodic-inventory-systems",
+  "title": "Perpetual vs Periodic Inventory Systems: Differences & Selection",
+  "description": "Compare perpetual and periodic inventory systems. Learn definitions, operational differences, cost impacts, and how to choose the right model.",
+  "excerpt": "A perpetual inventory system updates stock levels in real time with every transaction, whereas a periodic system relies on scheduled physical counts to determine ending inventory.",
+  "category": "inventory-management",
+  "published": "2026-12-29",
+  "modified": "2026-12-29",
+  "minutes": 6,
+  "featured": false,
+  "legacy": false
+ },
+ {
   "slug": "how-to-document-standard-operating-procedures",
   "title": "How to Document Standard Operating Procedures That People Follow",
   "description": "Learn how to document standard operating procedures that employees actually follow through clear ownership, practical controls, and strict review cadences.",

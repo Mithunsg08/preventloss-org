@@ -29,7 +29,8 @@ Every article lists its sources, includes FAQs and key takeaways, and is free to
 
 ## Inventory Management
 
-- [Inventory Management topic page](https://preventloss.org/categories/inventory-management.html): Inventory management guides: cycle counts, record accuracy, valuation, safety stock, shrinkage and warehouse controls that keep stock records right. (17 articles)
+- [Inventory Management topic page](https://preventloss.org/categories/inventory-management.html): Inventory management guides: cycle counts, record accuracy, valuation, safety stock, shrinkage and warehouse controls that keep stock records right. (18 articles)
+- [Perpetual vs Periodic Inventory Systems: Differences & Selection](https://preventloss.org/articles/perpetual-vs-periodic-inventory-systems.html): Compare perpetual and periodic inventory systems. Learn definitions, operational differences, cost impacts, and how to choose the right model.
 - [How to Set Up a Reliable Inventory Receiving Process](https://preventloss.org/articles/how-to-set-up-a-reliable-inventory-receiving-process.html): Learn how to build a reliable inventory receiving process with clear ownership, physical controls, discrepancy workflows, and review cadences.
 - [Reducing Dead Stock and Improving Inventory Turnover](https://preventloss.org/articles/reducing-dead-stock-and-improving-inventory-turnover.html): Learn how to reduce dead stock and accelerate inventory turnover through ageing segmentation, robust demand signals, and strict markdown governance.
 - [Warehouse Inventory Accuracy: Root Causes & Improvement Plan](https://preventloss.org/articles/warehouse-inventory-accuracy-causes-improvement-plan.html): Fix warehouse inventory accuracy issues with a practical improvement plan covering location discipline, scanning protocols, and transaction timing.
@@ -41,7 +42,6 @@ Every article lists its sources, includes FAQs and key takeaways, and is free to
 - [ABC Inventory Analysis: The Complete Guide with Real Examples (2026)](https://preventloss.org/articles/abc-inventory-analysis.html): Stop managing every SKU the same way. ABC inventory analysis tells you exactly where 80% of your stock value hides — with step-by-step examples, formulas, a…
 - [Cost Control in Inventory Management: Strategies, KPIs & Best Practices (2026)](https://preventloss.org/articles/cost-control-in-inventory-management.html): Master cost control in inventory management with proven strategies, essential KPIs, EOQ calculator, ABC analysis, and actionable best practices for US…
 - [Best Inventory Management Software 2026: Free, Affordable & Best Overall (USA)](https://preventloss.org/articles/best-inventory-management-software.html): The best inventory management software for US businesses in 2026 — top free tools, the most affordable paid options, the best overall platforms, and our…
-- [Inventory Audit Checklist: Complete Guide](https://preventloss.org/articles/inventory-audit-checklist.html): A complete inventory audit checklist covering pre-count prep, count-day procedures, and post-count reconciliation — plus a step-by-step process any business…
 
 ## Procurement
 
