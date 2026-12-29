@@ -5,8 +5,16 @@
     <link>https://preventloss.org/</link>
     <description>Practical loss prevention, inventory, procurement, audit and cost control guides.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 28 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://preventloss.org/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Spotting Register Sweethearting: Red Flags, Evidence and Verification</title>
+      <link>https://preventloss.org/articles/warning-signs-of-sweethearting-at-the-register.html</link>
+      <guid isPermaLink="true">https://preventloss.org/articles/warning-signs-of-sweethearting-at-the-register.html</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Loss Prevention</category>
+      <description>Learn how to spot register sweethearting red flags, collect objective point-of-sale evidence, and conduct fair internal investigations.</description>
+    </item>
     <item>
       <title>How to Document Standard Operating Procedures That People Follow</title>
       <link>https://preventloss.org/articles/how-to-document-standard-operating-procedures.html</link>
@@ -238,14 +246,6 @@
       <pubDate>Sat, 19 Dec 2026 00:00:00 +0000</pubDate>
       <category>Cost Control</category>
       <description>Reduce retail waste and improve profit margins with precise controls for receiving, rotation, markdowns, and disposal documentation from dock to register.</description>
-    </item>
-    <item>
-      <title>How to Create a Risk-Based Warehouse Audit Checklist</title>
-      <link>https://preventloss.org/articles/how-to-create-a-risk-based-warehouse-audit-checklist.html</link>
-      <guid isPermaLink="true">https://preventloss.org/articles/how-to-create-a-risk-based-warehouse-audit-checklist.html</guid>
-      <pubDate>Sat, 19 Dec 2026 00:00:00 +0000</pubDate>
-      <category>Internal Audit</category>
-      <description>Learn to design a risk-based warehouse audit checklist. Build a scalable system to identify operational gaps, verify inventory accuracy, and prevent loss.</description>
     </item>
   </channel>
 </rss>

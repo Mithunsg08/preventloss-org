@@ -13,7 +13,8 @@ Every article lists its sources, includes FAQs and key takeaways, and is free to
 
 ## Loss Prevention
 
-- [Loss Prevention topic page](https://preventloss.org/categories/loss-prevention.html): Loss prevention guides for retailers and operators: employee theft, shrinkage, fraud controls, investigations, cash handling and policies. (22 articles)
+- [Loss Prevention topic page](https://preventloss.org/categories/loss-prevention.html): Loss prevention guides for retailers and operators: employee theft, shrinkage, fraud controls, investigations, cash handling and policies. (23 articles)
+- [Spotting Register Sweethearting: Red Flags, Evidence and Verification](https://preventloss.org/articles/warning-signs-of-sweethearting-at-the-register.html): Learn how to spot register sweethearting red flags, collect objective point-of-sale evidence, and conduct fair internal investigations.
 - [How to Run a Loss Prevention Awareness Training Program](https://preventloss.org/articles/how-to-run-a-loss-prevention-awareness-training-program.html): A step-by-step guide to running a store staff loss prevention awareness program, covering ownership, controls, and compliance evidence.
 - [Preventing POS Discount and Price Override Abuse](https://preventloss.org/articles/preventing-pos-discount-and-price-override-abuse.html): Stop point-of-sale discount and price override abuse using role-based access controls, mandatory reason codes, exception reports, and balanced monitoring.
 - [How to Investigate Inventory Shrinkage Systematically](https://preventloss.org/articles/how-to-investigate-inventory-shrinkage-systematically.html): Learn how to investigate inventory shrinkage systematically using variance validation, root cause analysis, and evidence-based corrective action.
@@ -25,7 +26,6 @@ Every article lists its sources, includes FAQs and key takeaways, and is free to
 - [Retail Cash Handling Procedures: A Step-by-Step Guide to Stopping Register Shortages](https://preventloss.org/articles/retail-cash-handling-procedures.html): Eliminate register till variances and cashier skimming. Discover standard retail cash handling procedures, till audit checklists, and register balance controls.
 - [Retail Return Fraud: 6 Common Scams and How to Stop Them](https://preventloss.org/articles/retail-return-fraud-prevention.html): Stop letting fake returns and receipt fraud drain your store's profits. Learn the most common retail return scams and how to enforce bulletproof return policies.
 - [Fitting Room Theft Prevention: Best Operational Policies for Clothing Stores](https://preventloss.org/articles/fitting-room-theft-prevention.html): Fitting rooms are major blind spots for retail theft. Learn how to implement fitting room count policies, attendant protocols, and smart EAS tags to stop…
-- [Self-Checkout Theft: 5 Common Schemes and How Retailers Stop Them](https://preventloss.org/articles/self-checkout-theft.html): Self-checkout lanes are a major source of retail shrink. Learn the 5 most common self-checkout theft schemes and how smart video analytics prevent loss.
 
 ## Inventory Management
 
