@@ -5,8 +5,16 @@
     <link>https://preventloss.org/</link>
     <description>Practical loss prevention, inventory, procurement, audit and cost control guides.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 29 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://preventloss.org/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>How to Prevent Maverick Spend: A Step-by-Step Procurement Guide</title>
+      <link>https://preventloss.org/articles/how-to-prevent-maverick-spend.html</link>
+      <guid isPermaLink="true">https://preventloss.org/articles/how-to-prevent-maverick-spend.html</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Procurement</category>
+      <description>Learn how to prevent maverick spend with a step-by-step framework covering ownership, controls, evidence retention, exceptions, and review cadence.</description>
+    </item>
     <item>
       <title>Spotting Register Sweethearting: Red Flags, Evidence and Verification</title>
       <link>https://preventloss.org/articles/warning-signs-of-sweethearting-at-the-register.html</link>
@@ -238,14 +246,6 @@
       <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
       <category>Case Studies</category>
       <description>Explore a hypothetical duplicate payment recovery case study. Learn how accounts payable teams find, investigate, and fix billing root causes.</description>
-    </item>
-    <item>
-      <title>Designing an Effective Warehouse Shift Handover Process</title>
-      <link>https://preventloss.org/articles/warehouse-shift-handover-process-design.html</link>
-      <guid isPermaLink="true">https://preventloss.org/articles/warehouse-shift-handover-process-design.html</guid>
-      <pubDate>Sat, 19 Dec 2026 00:00:00 +0000</pubDate>
-      <category>Operations Excellence</category>
-      <description>Learn how to design a structured warehouse shift handover process covering open tasks, equipment, safety, exceptions, and written accountability.</description>
     </item>
   </channel>
 </rss>

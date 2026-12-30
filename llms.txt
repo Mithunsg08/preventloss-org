@@ -45,7 +45,8 @@ Every article lists its sources, includes FAQs and key takeaways, and is free to
 
 ## Procurement
 
-- [Procurement topic page](https://preventloss.org/categories/procurement.html): Procurement guides: purchasing controls, vendor fraud, three-way matching, supplier management and cost-saving practices for buyers. (5 articles)
+- [Procurement topic page](https://preventloss.org/categories/procurement.html): Procurement guides: purchasing controls, vendor fraud, three-way matching, supplier management and cost-saving practices for buyers. (6 articles)
+- [How to Prevent Maverick Spend: A Step-by-Step Procurement Guide](https://preventloss.org/articles/how-to-prevent-maverick-spend.html): Learn how to prevent maverick spend with a step-by-step framework covering ownership, controls, evidence retention, exceptions, and review cadence.
 - [Building a Robust Purchasing Policy with Clear Approval Limits](https://preventloss.org/articles/building-purchasing-policy-approval-limits.html): Create a secure procurement workflow with defined approval limits, clear ownership, and audit-ready documentation to prevent financial leakage and fraud.
 - [How to Set Up Purchase Requisition Approval Workflows](https://preventloss.org/articles/how-to-set-up-purchase-requisition-approval-workflows.html): Learn how to build a practical purchase requisition approval workflow with clear ownership, controls, audit evidence, and review cadences.
 - [Vendor Master Data Controls: Stopping Duplicate & Fake Suppliers](https://preventloss.org/articles/vendor-master-data-controls-preventing-duplicate-and-unauthorized-suppliers.html): Protect your supply chain with robust vendor master data controls. Learn how to prevent duplicate payments, fake suppliers, and banking fraud.
