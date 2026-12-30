@@ -1,5 +1,17 @@
 [
  {
+  "slug": "how-to-write-an-audit-charter-for-small-organization",
+  "title": "How to Write an Audit Charter for a Small Organization",
+  "description": "Learn how to write a practical audit charter for a small organization, defining scope, authority, ownership, and review cadences without enterprise bloat.",
+  "excerpt": "A practical, step-by-step guide to writing an audit charter for a small organization, covering authority, independence, evidence, and annual reviews.",
+  "category": "internal-audit",
+  "published": "2026-12-30",
+  "modified": "2026-12-30",
+  "minutes": 4,
+  "featured": false,
+  "legacy": false
+ },
+ {
   "slug": "how-to-prevent-maverick-spend",
   "title": "How to Prevent Maverick Spend: A Step-by-Step Procurement Guide",
   "description": "Learn how to prevent maverick spend with a step-by-step framework covering ownership, controls, evidence retention, exceptions, and review cadence.",
