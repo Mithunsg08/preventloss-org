@@ -1,5 +1,17 @@
 [
  {
+  "slug": "how-to-write-warehouse-sops-with-checklists",
+  "title": "Writing Warehouse SOPs and Checklists: A Practical Guide",
+  "description": "Learn how to write practical warehouse SOPs paired with task checklists. Discover ownership, controls, evidence retention, and review cadences.",
+  "excerpt": "Discover how to draft effective standard operating procedures and task checklists for warehouse operations, featuring step-by-step guidance on controls and reviews.",
+  "category": "operations-excellence",
+  "published": "2026-12-31",
+  "modified": "2026-12-31",
+  "minutes": 5,
+  "featured": false,
+  "legacy": false
+ },
+ {
   "slug": "how-to-write-an-audit-charter-for-small-organization",
   "title": "How to Write an Audit Charter for a Small Organization",
   "description": "Learn how to write a practical audit charter for a small organization, defining scope, authority, ownership, and review cadences without enterprise bloat.",

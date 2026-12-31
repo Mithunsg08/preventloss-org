@@ -5,8 +5,16 @@
     <link>https://preventloss.org/</link>
     <description>Practical loss prevention, inventory, procurement, audit and cost control guides.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 30 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://preventloss.org/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Writing Warehouse SOPs and Checklists: A Practical Guide</title>
+      <link>https://preventloss.org/articles/how-to-write-warehouse-sops-with-checklists.html</link>
+      <guid isPermaLink="true">https://preventloss.org/articles/how-to-write-warehouse-sops-with-checklists.html</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Operations Excellence</category>
+      <description>Learn how to write practical warehouse SOPs paired with task checklists. Discover ownership, controls, evidence retention, and review cadences.</description>
+    </item>
     <item>
       <title>How to Write an Audit Charter for a Small Organization</title>
       <link>https://preventloss.org/articles/how-to-write-an-audit-charter-for-small-organization.html</link>
@@ -238,14 +246,6 @@
       <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
       <category>Cost Control</category>
       <description>Learn how to build an operational loss dashboard that drives accountability with actionable KPIs, proper denominators, thresholds, and drilldowns.</description>
-    </item>
-    <item>
-      <title>Investigating Receiving Discrepancies: A Step-by-Step Guide</title>
-      <link>https://preventloss.org/articles/investigating-receiving-discrepancies.html</link>
-      <guid isPermaLink="true">https://preventloss.org/articles/investigating-receiving-discrepancies.html</guid>
-      <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
-      <category>Inventory Management</category>
-      <description>Learn how to investigate and resolve receiving discrepancies between purchase orders and deliveries to protect inventory accuracy and margins.</description>
     </item>
   </channel>
 </rss>

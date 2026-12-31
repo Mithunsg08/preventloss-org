@@ -84,7 +84,8 @@ Every article lists its sources, includes FAQs and key takeaways, and is free to
 
 ## Operations Excellence
 
-- [Operations Excellence topic page](https://preventloss.org/categories/operations-excellence.html): Operations excellence guides: SOPs, lean methods, KPIs, safety, continuous improvement and standard work for warehouses and stores. (7 articles)
+- [Operations Excellence topic page](https://preventloss.org/categories/operations-excellence.html): Operations excellence guides: SOPs, lean methods, KPIs, safety, continuous improvement and standard work for warehouses and stores. (8 articles)
+- [Writing Warehouse SOPs and Checklists: A Practical Guide](https://preventloss.org/articles/how-to-write-warehouse-sops-with-checklists.html): Learn how to write practical warehouse SOPs paired with task checklists. Discover ownership, controls, evidence retention, and review cadences.
 - [How to Document Standard Operating Procedures That People Follow](https://preventloss.org/articles/how-to-document-standard-operating-procedures.html): Learn how to document standard operating procedures that employees actually follow through clear ownership, practical controls, and strict review cadences.
 - [How to Train Staff on SOPs and Verify Understanding](https://preventloss.org/articles/how-to-train-staff-on-sops-and-verify-understanding.html): Learn how to train staff on standard operating procedures, verify comprehension, maintain audit evidence, and handle operational exceptions effectively.
 - [Warehouse KPIs Without Unsafe Incentives: Measuring Performance](https://preventloss.org/articles/warehouse-kpi-definitions-safety-productivity.html): Learn how to define warehouse KPIs that measure true productivity, throughput, and accuracy without incentivizing dangerous operational shortcuts.
