@@ -1,5 +1,17 @@
 [
  {
+  "slug": "vendor-price-creep-audit-hypothetical-case-study",
+  "title": "Vendor Price Creep Audit: A Hypothetical Investigation Guide",
+  "description": "Learn how a buyer team detects, investigates, and corrects vendor price creep using a structured hypothetical scenario and internal controls.",
+  "excerpt": "A step-by-step hypothetical walkthrough of how a buying team detects, investigates, and corrects vendor price creep to protect gross margins.",
+  "category": "real-case-study",
+  "published": "2026-12-31",
+  "modified": "2026-12-31",
+  "minutes": 5,
+  "featured": false,
+  "legacy": false
+ },
+ {
   "slug": "how-to-write-warehouse-sops-with-checklists",
   "title": "Writing Warehouse SOPs and Checklists: A Practical Guide",
   "description": "Learn how to write practical warehouse SOPs paired with task checklists. Discover ownership, controls, evidence retention, and review cadences.",

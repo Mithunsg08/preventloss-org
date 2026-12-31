@@ -96,7 +96,8 @@ Every article lists its sources, includes FAQs and key takeaways, and is free to
 
 ## Case Studies
 
-- [Case Studies topic page](https://preventloss.org/categories/real-case-study.html): Case studies of fraud, shrink and process failures: how they were found, what caused them and the controls that fixed them. (8 articles)
+- [Case Studies topic page](https://preventloss.org/categories/real-case-study.html): Case studies of fraud, shrink and process failures: how they were found, what caused them and the controls that fixed them. (9 articles)
+- [Vendor Price Creep Audit: A Hypothetical Investigation Guide](https://preventloss.org/articles/vendor-price-creep-audit-hypothetical-case-study.html): Learn how a buyer team detects, investigates, and corrects vendor price creep using a structured hypothetical scenario and internal controls.
 - [Dock Theft Investigation: From Seal Discrepancy to Controls](https://preventloss.org/articles/dock-theft-investigation-case-study.html): Walk through a hypothetical dock theft investigation, tracing a seal discrepancy to root causes, corrective actions, and supply chain control updates.
 - [Investigating a Cash Shortage: A Hypothetical Multi-Register Case Study](https://preventloss.org/articles/multi-register-cash-shortage-review-case-study.html): Walk through a hypothetical cash shortage review at a multi-register retail store, covering triggers, investigation steps, and corrective action.
 - [Post-Migration Inventory Inaccuracies: A Hypothetical Case Study](https://preventloss.org/articles/post-migration-inventory-inaccuracies-hypothetical-case-study.html): Walk through a hypothetical inventory record inaccuracy after a system migration, covering root cause analysis, corrective actions, and key lessons.

@@ -287,6 +287,12 @@
       "topic": "How to write SOPs with checklists for warehouse tasks",
       "slug": "how-to-write-warehouse-sops-with-checklists",
       "date": "2026-12-31"
+    },
+    {
+      "category": "Real Case Study",
+      "topic": "A hypothetical vendor price creep audit: how a buyer team detects and corrects it",
+      "slug": "vendor-price-creep-audit-hypothetical-case-study",
+      "date": "2026-12-31"
     }
   ]
 }
