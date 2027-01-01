@@ -12,6 +12,18 @@
   "legacy": false
  },
  {
+  "slug": "how-to-document-processes-with-flowcharts-for-internal-audit",
+  "title": "How to Document Processes with Flowcharts for Internal Audit",
+  "description": "Learn how to document operational processes using flowcharts for internal audit readiness, covering ownership, controls, exceptions, and review cadence.",
+  "excerpt": "A practical, step-by-step guide to documenting operational processes with flowcharts for internal audit, including ownership, control points, and review cadences.",
+  "category": "internal-audit",
+  "published": "2027-01-01",
+  "modified": "2027-01-01",
+  "minutes": 5,
+  "featured": false,
+  "legacy": false
+ },
+ {
   "slug": "how-to-calculate-safety-stock-practical-guide",
   "title": "How to Calculate Safety Stock: A Step-by-Step Practical Guide",
   "description": "Learn how to calculate safety stock using a practical step-by-step method, clear formulas, ownership controls, and a regular review cadence.",

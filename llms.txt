@@ -56,7 +56,8 @@ Every article lists its sources, includes FAQs and key takeaways, and is free to
 
 ## Internal Audit
 
-- [Internal Audit topic page](https://preventloss.org/categories/internal-audit.html): Internal audit guides: risk-based planning, control testing, fraud risk assessment, evidence, reporting and follow-up for operations teams. (10 articles)
+- [Internal Audit topic page](https://preventloss.org/categories/internal-audit.html): Internal audit guides: risk-based planning, control testing, fraud risk assessment, evidence, reporting and follow-up for operations teams. (11 articles)
+- [How to Document Processes with Flowcharts for Internal Audit](https://preventloss.org/articles/how-to-document-processes-with-flowcharts-for-internal-audit.html): Learn how to document operational processes using flowcharts for internal audit readiness, covering ownership, controls, exceptions, and review cadence.
 - [How to Write an Audit Charter for a Small Organization](https://preventloss.org/articles/how-to-write-an-audit-charter-for-small-organization.html): Learn how to write a practical audit charter for a small organization, defining scope, authority, ownership, and review cadences without enterprise bloat.
 - [How to Perform an Internal Control Risk Assessment](https://preventloss.org/articles/how-to-perform-an-internal-control-risk-assessment.html): Learn how to perform an internal control risk assessment with a step-by-step guide covering ownership, evidence retention, exceptions, and reviews.
 - [How to Build a Risk-Based Internal Audit Plan](https://preventloss.org/articles/how-to-build-a-risk-based-internal-audit-plan.html): Learn how to build a practical, risk-based internal audit plan with step-by-step guidance on ownership, control testing, and review cadences.
