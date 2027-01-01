@@ -1,5 +1,17 @@
 [
  {
+  "slug": "how-to-calculate-safety-stock-practical-guide",
+  "title": "How to Calculate Safety Stock: A Step-by-Step Practical Guide",
+  "description": "Learn how to calculate safety stock using a practical step-by-step method, clear formulas, ownership controls, and a regular review cadence.",
+  "excerpt": "Master safety stock calculation with practical examples, clear ownership rules, evidentiary controls, and a robust review cadence for your inventory.",
+  "category": "inventory-management",
+  "published": "2027-01-01",
+  "modified": "2027-01-01",
+  "minutes": 4,
+  "featured": false,
+  "legacy": false
+ },
+ {
   "slug": "vendor-price-creep-audit-hypothetical-case-study",
   "title": "Vendor Price Creep Audit: A Hypothetical Investigation Guide",
   "description": "Learn how a buyer team detects, investigates, and corrects vendor price creep using a structured hypothetical scenario and internal controls.",
