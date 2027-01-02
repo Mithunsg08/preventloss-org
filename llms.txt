@@ -87,7 +87,8 @@ Every article lists its sources, includes FAQs and key takeaways, and is free to
 
 ## Operations Excellence
 
-- [Operations Excellence topic page](https://preventloss.org/categories/operations-excellence.html): Operations excellence guides: SOPs, lean methods, KPIs, safety, continuous improvement and standard work for warehouses and stores. (8 articles)
+- [Operations Excellence topic page](https://preventloss.org/categories/operations-excellence.html): Operations excellence guides: SOPs, lean methods, KPIs, safety, continuous improvement and standard work for warehouses and stores. (9 articles)
+- [How to Run SOP Reviews and Keep Procedures Current](https://preventloss.org/articles/how-to-run-sop-reviews-and-keep-procedures-current.html): Learn how to run effective SOP reviews, establish procedure ownership, track version control, and keep operational documents current and practical.
 - [Writing Warehouse SOPs and Checklists: A Practical Guide](https://preventloss.org/articles/how-to-write-warehouse-sops-with-checklists.html): Learn how to write practical warehouse SOPs paired with task checklists. Discover ownership, controls, evidence retention, and review cadences.
 - [How to Document Standard Operating Procedures That People Follow](https://preventloss.org/articles/how-to-document-standard-operating-procedures.html): Learn how to document standard operating procedures that employees actually follow through clear ownership, practical controls, and strict review cadences.
 - [How to Train Staff on SOPs and Verify Understanding](https://preventloss.org/articles/how-to-train-staff-on-sops-and-verify-understanding.html): Learn how to train staff on standard operating procedures, verify comprehension, maintain audit evidence, and handle operational exceptions effectively.

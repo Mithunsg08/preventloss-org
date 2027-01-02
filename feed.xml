@@ -8,6 +8,14 @@
     <lastBuildDate>Sat, 02 Jan 2027 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://preventloss.org/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>How to Run SOP Reviews and Keep Procedures Current</title>
+      <link>https://preventloss.org/articles/how-to-run-sop-reviews-and-keep-procedures-current.html</link>
+      <guid isPermaLink="true">https://preventloss.org/articles/how-to-run-sop-reviews-and-keep-procedures-current.html</guid>
+      <pubDate>Sat, 02 Jan 2027 00:00:00 +0000</pubDate>
+      <category>Operations Excellence</category>
+      <description>Learn how to run effective SOP reviews, establish procedure ownership, track version control, and keep operational documents current and practical.</description>
+    </item>
+    <item>
       <title>Analyzing Cost Variances: Price, Volume and Mix</title>
       <link>https://preventloss.org/articles/analyzing-cost-variances-price-volume-and-mix.html</link>
       <guid isPermaLink="true">https://preventloss.org/articles/analyzing-cost-variances-price-volume-and-mix.html</guid>
@@ -238,14 +246,6 @@
       <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
       <category>Internal Audit</category>
       <description>Master surprise inventory audits with rigorous planning, strict independence, blind counts, precise cut-offs, and structured evidence collection.</description>
-    </item>
-    <item>
-      <title>Inventory Carrying Costs Explained: Capital, Storage and Risk</title>
-      <link>https://preventloss.org/articles/inventory-carrying-costs-explained.html</link>
-      <guid isPermaLink="true">https://preventloss.org/articles/inventory-carrying-costs-explained.html</guid>
-      <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
-      <category>Cost Control</category>
-      <description>Learn how to calculate inventory carrying costs across capital, storage, insurance, obsolescence and handling with clear operational examples.</description>
     </item>
   </channel>
 </rss>
