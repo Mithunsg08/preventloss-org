@@ -1,5 +1,17 @@
 [
  {
+  "slug": "analyzing-cost-variances-price-volume-and-mix",
+  "title": "Analyzing Cost Variances: Price, Volume and Mix",
+  "description": "Learn how to break down financial variances into price, volume and mix factors with a practical, step-by-step guide for inventory controllers.",
+  "excerpt": "A practical guide for inventory controllers and procurement leaders on how to analyze cost variances by separating price, volume and mix drivers.",
+  "category": "cost-control",
+  "published": "2027-01-02",
+  "modified": "2027-01-02",
+  "minutes": 5,
+  "featured": false,
+  "legacy": false
+ },
+ {
   "slug": "how-to-run-a-fair-competitive-bidding-process",
   "title": "How to Run a Fair Competitive Bidding Process",
   "description": "Learn how to run a fair competitive bidding process with clear ownership, documented controls, audit-ready evidence, and standard review cadences.",

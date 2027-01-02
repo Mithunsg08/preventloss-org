@@ -71,7 +71,8 @@ Every article lists its sources, includes FAQs and key takeaways, and is free to
 
 ## Cost Control
 
-- [Cost Control topic page](https://preventloss.org/categories/cost-control.html): Cost control guides: budgeting, variance analysis, margin protection, cost to serve and practical ways to cut waste without hurting service. (11 articles)
+- [Cost Control topic page](https://preventloss.org/categories/cost-control.html): Cost control guides: budgeting, variance analysis, margin protection, cost to serve and practical ways to cut waste without hurting service. (12 articles)
+- [Analyzing Cost Variances: Price, Volume and Mix](https://preventloss.org/articles/analyzing-cost-variances-price-volume-and-mix.html): Learn how to break down financial variances into price, volume and mix factors with a practical, step-by-step guide for inventory controllers.
 - [How to Run Monthly Budget-Versus-Actual Reviews](https://preventloss.org/articles/how-to-run-monthly-budget-versus-actual-reviews.html): Learn how to run structured monthly budget-versus-actual reviews with clear ownership, evidence standards, and exception follow-up protocols.
 - [How to Do Zero-Based Budgeting for Operations](https://preventloss.org/articles/how-to-do-zero-based-budgeting-for-operations.html): Learn how to implement zero-based budgeting for warehouse and retail operations with a step-by-step framework for ownership, controls, and evidence.
 - [Building an Operating Budget with Line-Level Accountability](https://preventloss.org/articles/building-an-operating-budget-with-line-level-accountability.html): Learn how to build an operating budget with line-level accountability, strict ownership controls, clear evidence trails, and a regular review cadence.

@@ -5,8 +5,16 @@
     <link>https://preventloss.org/</link>
     <description>Practical loss prevention, inventory, procurement, audit and cost control guides.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 01 Jan 2027 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://preventloss.org/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Analyzing Cost Variances: Price, Volume and Mix</title>
+      <link>https://preventloss.org/articles/analyzing-cost-variances-price-volume-and-mix.html</link>
+      <guid isPermaLink="true">https://preventloss.org/articles/analyzing-cost-variances-price-volume-and-mix.html</guid>
+      <pubDate>Sat, 02 Jan 2027 00:00:00 +0000</pubDate>
+      <category>Cost Control</category>
+      <description>Learn how to break down financial variances into price, volume and mix factors with a practical, step-by-step guide for inventory controllers.</description>
+    </item>
     <item>
       <title>How to Run a Fair Competitive Bidding Process</title>
       <link>https://preventloss.org/articles/how-to-run-a-fair-competitive-bidding-process.html</link>
@@ -238,14 +246,6 @@
       <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
       <category>Cost Control</category>
       <description>Learn how to calculate inventory carrying costs across capital, storage, insurance, obsolescence and handling with clear operational examples.</description>
-    </item>
-    <item>
-      <title>Warehouse Inventory Accuracy: Root Causes &amp; Improvement Plan</title>
-      <link>https://preventloss.org/articles/warehouse-inventory-accuracy-causes-improvement-plan.html</link>
-      <guid isPermaLink="true">https://preventloss.org/articles/warehouse-inventory-accuracy-causes-improvement-plan.html</guid>
-      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
-      <category>Inventory Management</category>
-      <description>Fix warehouse inventory accuracy issues with a practical improvement plan covering location discipline, scanning protocols, and transaction timing.</description>
     </item>
   </channel>
 </rss>
